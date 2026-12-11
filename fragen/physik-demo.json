@@ -1,0 +1,42 @@
+{
+  "title": "Physik-Abenteuer",
+  "description": "Beispielfragen – ersetze diese Datei durch deine eigene Fragensammlung.",
+  "questions": [
+    {
+      "id": "p1",
+      "question": "Welche Kraft hält einen Satelliten auf seiner Kreisbahn?",
+      "answers": [
+        "Gravitationskraft",
+        "Reibungskraft",
+        "Auftriebskraft",
+        "Magnetkraft"
+      ],
+      "correct": 0,
+      "explanation": "Die Gravitationskraft wirkt als Zentripetalkraft."
+    },
+    {
+      "id": "p2",
+      "question": "Welche Einheit hat die Kraft?",
+      "answers": [
+        "Newton",
+        "Joule",
+        "Watt",
+        "Pascal"
+      ],
+      "correct": 0,
+      "explanation": "Die Einheit der Kraft ist Newton (N)."
+    },
+    {
+      "id": "p3",
+      "question": "Was geschieht mit der Gewichtskraft, wenn die Masse größer wird?",
+      "answers": [
+        "Sie wird größer",
+        "Sie wird kleiner",
+        "Sie bleibt gleich",
+        "Sie wird null"
+      ],
+      "correct": 0,
+      "explanation": "Die Gewichtskraft ist proportional zur Masse: F_G = m · g."
+    }
+  ]
+}
