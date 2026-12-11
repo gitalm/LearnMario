@@ -1,62 +1,120 @@
-# Super-Mario-World
-Recreating a level of Super Mario World with Vanilla Javascript and HTML Canvas
+# LearnMario – das Mario-Quiz-Lernspiel 🍄
 
-[Live Link](https://jipham510.github.io/Super-Mario-World/dist/)
+LearnMario verbindet ein klassisches Jump'n'Run mit kurzen Multiple-Choice-Fragen:
+Mario trifft einen Frageblock, eine Quizfrage erscheint und bei richtiger Antwort
+wird Mario groß.
 
-![](https://media.giphy.com/media/mCP59MqYjuxwGOVm88/giphy.gif)
-## Technologies
+## ▶️ Spiel starten
 
-* Javascript
-* CSS and HTML5 Canvas
+**Aktuelle Spielversion:**  
+https://gitalm.github.io/LearnMario/
 
-## Features
-### OOP Design
-Incorporated Object oriented programming principles to create fun and interactive world where objects have different interactions with Mario. Everything is class based, so all moving objects inherit from the base class of "GameObject". Any unique behaviors get implemented in the specific objects that they belong to. For example, the Koopa class is very unique since it is the only object that turns into a lethal shell when Mario stomps on it.
-![](https://media.giphy.com/media/KG4JbabIH20tuclwfq/giphy.gif)
+Die Website wird automatisch aus dem Ordner `dist/` veröffentlicht. Nach einem
+Commit auf dem Branch `main` baut GitHub Actions das Spiel und veröffentlicht
+die neue Version.
 
-### AABB Tile Based Collision
-Used axis-aligned bounding box to check if objects or tiles were colliding with each other. For a platformer, this can be tricky since there are many objects and tiles. My first approach was checking collisions for every tile and object in my game. As I added more to my level, I quicky realized how inefficient that was and optimized my code by only checking for the collisions around my objects. The code below checks the X axis of an object and finds all the matching tiles around it. Then it will handle the tiles based on whether or not it is an actual collision tile that the object needs to respond to.
-``` 
-   checkX(gameObj) {
-        if(gameObj.status === "ignoreCollisions") return;
-        
-        if (gameObj.pos.x < 0) {
-            gameObj.pos.x = 0;
-            gameObj.vel.x = 0;
-        }
-        let x;
-        if (gameObj.vel.x > 0) {
-            x = gameObj.getRight(); //mario right side
-        } else if (gameObj.vel.x < 0) {
-            x = gameObj.pos.x; //mario bottom side
-        } else {
-            return;
-        }
-        const matchingTiles = this.findMatchingTiles(x, x,
-            gameObj.pos.y, gameObj.getBottom());
-        this.handleMatchingTilesX(gameObj, matchingTiles);
+## 🎮 Steuerung
+
+### Touchscreen, Tablet und Smartphone
+- **◀ / ▶**: Mario nach links und rechts bewegen – Taste gedrückt halten.
+- **JUMP**: Springen.
+- Die großen Bildschirmtasten erscheinen auf Geräten mit Touch-Eingabe.
+- Das Spiel am besten im **Querformat** spielen.
+- Quizantworten und „Weiter spielen“ lassen sich direkt antippen.
+
+### Tastatur
+- **← / →** oder **A / D**: bewegen
+- **↑**, **W** oder **Leertaste**: springen
+- **↓** oder **S**: ducken (falls im Level aktiviert)
+
+## 📚 Eigene Fragen hinzufügen
+
+Die Fragen liegen im Ordner `fragen/`. Jede Quizsammlung ist eine eigene
+JSON-Datei, zum Beispiel:
+
+`fragen/physik-klasse-8.json`
+
+Beispiel:
+
+```json
+{
+  "id": "physik-klasse-8",
+  "title": "Physik – Klasse 8",
+  "subject": "Physik",
+  "grade": "8",
+  "questions": [
+    {
+      "id": "kraft-01",
+      "question": "Welche Einheit hat die Kraft?",
+      "answers": ["Newton", "Joule", "Watt", "Pascal"],
+      "correct": 0,
+      "explanation": "Die Einheit der Kraft ist Newton (N)."
     }
-```
-### JSON Level Parser
-Organized level tiles by putting them in an object file that maps where they belong in the level and how many there should be. This allows for easy level editing as I would just need to specifiy the x and y grid coordinates of where I want a tile to be in order to place it somewhere. For the first range array in the code below, 0 and 125 mean that I want to place a "groundTop" tile at the x-grid coordinate of 0 and have 125 of them in a row, letting me easily place all the ground tiles I want for the whole level. 12 and 1 correspond to the y axis, saying that I want to only place a single tile at the y-coordinate of 12.
-```
-export default {
-    "backgrounds": [
-        {
-            "tile": "groundTop",
-            "type": "ground",
-            "ranges": [
-                [
-                   0, 125,
-                   12, 1
-                ],
-                [
-                   130, 18,
-                   10, 1
-                ], .....
-            ]
-                
-         }
-   ]
+  ]
 }
 ```
+
+Wichtig:
+- `id` muss innerhalb der Quizsammlung eindeutig sein.
+- `answers` enthält mindestens zwei Antwortmöglichkeiten.
+- `correct` ist der **Index** der richtigen Antwort: `0` bedeutet die erste,
+  `1` die zweite Antwort usw.
+- `explanation` ist optional und wird nach einer falschen Antwort angezeigt.
+
+### Neue Fragen hochladen
+
+1. Im GitHub-Repository den Ordner `fragen/` öffnen.
+2. **Add file → Upload files** auswählen.
+3. Die neue JSON-Datei hochladen und committen.
+4. GitHub Actions prüft die Datei, erzeugt den Fragenkatalog und veröffentlicht
+   anschließend die Website.
+
+Die Datei `fragen/index.json` wird automatisch erzeugt. Bitte nicht von Hand
+bearbeiten.
+
+Alternativ können Lernende oder Lehrkräfte im Spiel über **JSON lokal laden**
+eine JSON-Datei vom eigenen Gerät auswählen. Diese lokale Auswahl verändert
+nicht den veröffentlichten Fragenkatalog.
+
+## ⚙️ Veröffentlichung und GitHub Actions
+
+Der Workflow unter `.github/workflows/pages.yml` erledigt automatisch:
+
+1. JSON-Fragen prüfen,
+2. den Katalog `fragen/index.json` erzeugen,
+3. das JavaScript-Spiel mit Webpack bauen,
+4. den Fragenordner nach `dist/fragen/` kopieren,
+5. den Inhalt von `dist/` mit GitHub Pages veröffentlichen.
+
+Ein fehlerhaftes JSON stoppt die Veröffentlichung. Die Fehlermeldung steht im
+GitHub-Reiter **Actions**.
+
+### Einmalige GitHub-Pages-Einstellung
+
+Im Repository unter **Settings → Pages → Build and deployment** als Source
+**GitHub Actions** auswählen.
+
+## 🖥️ Lokal entwickeln
+
+Voraussetzung: Node.js 18.
+
+```bash
+npm install
+npm run build
+```
+
+Danach liegt die gebaute Version im Ordner `dist/`. Für die Entwicklung kann
+`npm start` verwendet werden.
+
+## Hinweis zum Datei-Upload
+
+GitHub Pages ist ein statischer Webhost. Das Spiel kann deshalb keine JSON-Datei
+dauerhaft in das Repository hochladen. Der Upload in den Fragenordner erfolgt
+über GitHub. Das Feld **JSON lokal laden** lädt eine Datei nur für die aktuelle
+Spielsitzung im Browser.
+
+## Credits
+
+Das Spiel basiert auf dem Open-Source-Projekt
+[Super-Mario-World von jipham510](https://github.com/jipham510/Super-Mario-World).
+LearnMario ergänzt es um Quizfragen und eine Lernspiel-Oberfläche.
