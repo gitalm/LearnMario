@@ -1,0 +1,32 @@
+{
+  "id": "physik-klasse-8",
+  "title": "Physik – Klasse 8",
+  "subject": "Physik",
+  "grade": "8",
+  "questions": [
+    {
+      "id": "kraft-01",
+      "question": "Welche Einheit hat die Kraft?",
+      "answers": [
+        "Newton",
+        "Joule",
+        "Watt",
+        "Pascal"
+      ],
+      "correct": 0,
+      "explanation": "Die Einheit der Kraft ist Newton (N)."
+    },
+    {
+      "id": "energie-01",
+      "question": "Welche Energie besitzt ein angehobener Gegenstand?",
+      "answers": [
+        "Lageenergie",
+        "Schallenergie",
+        "Kernenergie",
+        "elektrische Ladung"
+      ],
+      "correct": 0,
+      "explanation": "Durch seine Höhe besitzt der Gegenstand Lageenergie."
+    }
+  ]
+}

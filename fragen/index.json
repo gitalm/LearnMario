@@ -1,8 +1,10 @@
-{
-  "sets": [
-    {
-      "file": "physik-demo.json",
-      "title": "Physik-Abenteuer (Demo)"
-    }
-  ]
-}
+[
+  {
+    "id": "physik-klasse-8",
+    "title": "Physik – Klasse 8",
+    "subject": "Physik",
+    "grade": "8",
+    "file": "physik-klasse-8.json",
+    "questionCount": 2
+  }
+]
