@@ -38,5 +38,8 @@
       "correct": 0,
       "explanation": "Die Gewichtskraft ist proportional zur Masse: F_G = m · g."
     }
-  ]
+  ],
+  "id": "physik-demo",
+  "subject": "Physik",
+  "grade": "Demo"
 }
