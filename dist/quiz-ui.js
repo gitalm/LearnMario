@@ -10,6 +10,8 @@
   const fileInput = $('#question-file');
   const status = $('#question-status');
   const typeLabel = $('#quiz-type');
+  const hintButton = $('#quiz-show-hint');
+  const hintBox = $('#quiz-hint');
   let bank = null, pool = [], wrongPool = [], current = null, currentMario = null, answered = false;
   let correctCount = 0, askedCount = 0;
 
@@ -127,6 +129,9 @@
     feedback.textContent = '';
     feedback.className = 'quiz-feedback';
     continueBtn.hidden = true;
+    hintButton.hidden = !current.hint || ['fact', 'hint'].includes(current.type);
+    hintBox.hidden = true;
+    hintBox.textContent = '';
     typeLabel.textContent = labels[current.type || 'question'] || '🍄 Lernmoment';
 
     if (['fact', 'hint'].includes(current.type)) {
@@ -178,6 +183,14 @@
     $('#quiz-score').textContent = `Richtig: ${correctCount} / ${askedCount}`;
     continueBtn.hidden = false;
   }
+
+  hintButton.addEventListener('click', () => {
+    if (!current || !current.hint) return;
+    hintBox.textContent = current.hint;
+    hintBox.hidden = false;
+    hintButton.hidden = true;
+    renderMath(hintBox);
+  });
 
   continueBtn.addEventListener('click', () => {
     panel.hidden = true;
