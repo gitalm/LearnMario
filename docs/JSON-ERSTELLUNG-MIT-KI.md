@@ -19,7 +19,7 @@ Jeder Eintrag braucht eine eindeutige `id`. Bei Quizfragen ist `correct` der nul
 Optionale Felder:
 - `title`: kurze Überschrift für Merkwissen und Tipps.
 - `explanation`: Erklärung, die nach der Antwort bzw. unter einer Wissenskarte erscheint.
-- `hint`: zusätzlicher Hinweis bei einer Frage oder Denkaufgabe. Er wird aktuell in den Daten gespeichert, aber noch nicht als separater Aufklapp-Hinweis angezeigt.
+- `hint`: zusätzlicher Hinweis bei einer Frage oder Denkaufgabe. Im Spiel erscheint dafür vor der Beantwortung eine Schaltfläche „Tipp anzeigen“; der Tipp wird erst auf Wunsch eingeblendet.
 - `topic`: thematische Kennzeichnung für die redaktionelle Sortierung, z. B. `dichte`, `einheiten`, `magnetismus`. Sie wird derzeit nicht als Spielfilter verwendet.
 
 ## 2. Formeln mit KaTeX
