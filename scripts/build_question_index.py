@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate frage JSON files and create fragen/index.json."""
+"""Validate question JSON files and write the manifest consumed by quiz-ui.js."""
 from pathlib import Path
 import json
 import sys
@@ -10,12 +10,12 @@ REQUIRED_SET_FIELDS = ("id", "title", "subject", "grade", "questions")
 REQUIRED_QUESTION_FIELDS = ("id", "question", "answers", "correct")
 
 
-def fail(message: str) -> None:
+def fail(message):
     print(f"FEHLER: {message}", file=sys.stderr)
     raise SystemExit(1)
 
 
-def load_json(path: Path):
+def load_json(path):
     try:
         with path.open("r", encoding="utf-8") as handle:
             return json.load(handle)
@@ -25,7 +25,7 @@ def load_json(path: Path):
         fail(f"{path}: {exc}")
 
 
-def main() -> None:
+def main():
     if not QUESTIONS_DIR.is_dir():
         fail("Der Ordner 'fragen/' fehlt.")
 
@@ -36,7 +36,7 @@ def main() -> None:
     if not question_files:
         fail("Keine Quiz-Dateien in 'fragen/' gefunden.")
 
-    catalogue = []
+    sets = []
     seen_set_ids = set()
 
     for path in question_files:
@@ -48,11 +48,12 @@ def main() -> None:
         if missing:
             fail(f"{path}: Pflichtfelder fehlen: {', '.join(missing)}")
 
-        if not isinstance(data["id"], str) or not data["id"].strip():
+        set_id = data["id"]
+        if not isinstance(set_id, str) or not set_id.strip():
             fail(f"{path}: 'id' muss eine nicht-leere Zeichenkette sein.")
-        if data["id"] in seen_set_ids:
-            fail(f"{path}: Die Quiz-ID '{data['id']}' kommt mehrfach vor.")
-        seen_set_ids.add(data["id"])
+        if set_id in seen_set_ids:
+            fail(f"{path}: Die Quiz-ID '{set_id}' kommt mehrfach vor.")
+        seen_set_ids.add(set_id)
 
         for field in ("title", "subject", "grade"):
             if not isinstance(data[field], (str, int)) or str(data[field]).strip() == "":
@@ -83,18 +84,18 @@ def main() -> None:
 
             answers = question["answers"]
             if not isinstance(answers, list) or len(answers) < 2:
-                fail(f"{prefix}: 'answers' muss mindestens zwei Antwortmöglichkeiten enthalten.")
+                fail(f"{prefix}: 'answers' braucht mindestens zwei Antwortmöglichkeiten.")
             if not all(isinstance(answer, str) and answer.strip() for answer in answers):
                 fail(f"{prefix}: Alle Antworten müssen nicht-leere Texte sein.")
 
             correct = question["correct"]
             if not isinstance(correct, int) or isinstance(correct, bool):
-                fail(f"{prefix}: 'correct' muss der nullbasierte Index der richtigen Antwort sein.")
+                fail(f"{prefix}: 'correct' muss ein ganzzahliger, nullbasierter Index sein.")
             if not 0 <= correct < len(answers):
                 fail(f"{prefix}: 'correct' liegt außerhalb der Antwortliste.")
 
-        catalogue.append({
-            "id": data["id"],
+        sets.append({
+            "id": set_id,
             "title": data["title"],
             "subject": data["subject"],
             "grade": data["grade"],
@@ -102,12 +103,13 @@ def main() -> None:
             "questionCount": len(questions)
         })
 
+    # quiz-ui.js erwartet ein Objekt mit dem Feld "sets".
+    manifest = {"sets": sets}
     INDEX_FILE.write_text(
-        json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
     )
-    print(f"OK: {len(catalogue)} Quiz-Datei(en) geprüft.")
-    print(f"OK: {INDEX_FILE} mit {len(catalogue)} Eintrag/Einträgen erstellt.")
+    print(f"OK: {len(sets)} Quiz-Datei(en) geprüft; {INDEX_FILE} erstellt.")
 
 
 if __name__ == "__main__":
