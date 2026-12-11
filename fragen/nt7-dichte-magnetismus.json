@@ -1,0 +1,488 @@
+{
+  "id": "nt7-dichte-magnetismus",
+  "title": "Natur und Technik 7 – Dichte & Magnetismus",
+  "subject": "Natur und Technik",
+  "grade": "7",
+  "description": "Abschlussabenteuer zur Dichte mit Rechenaufgaben, Messmethoden, Schwimmen und Sinken sowie einer kurzen Wiederholung der Grundlagen des Magnetismus.",
+  "items": [
+    {
+      "id": "dichte-01",
+      "type": "fact",
+      "topic": "grundlagen",
+      "title": "Was bedeutet Dichte?",
+      "content": "Die Dichte beschreibt, wie viel Masse in einem bestimmten Volumen steckt. Zwei Körper können gleich groß sein und trotzdem unterschiedlich schwer sein.",
+      "explanation": "Die Dichte ist eine Stoffeigenschaft. Sie hilft dabei, Stoffe zu vergleichen."
+    },
+    {
+      "id": "dichte-02",
+      "type": "question",
+      "topic": "grundlagen",
+      "question": "Welche Aussage beschreibt die Dichte richtig?",
+      "answers": [
+        "Masse pro Volumen",
+        "Volumen pro Zeit",
+        "Kraft pro Fläche",
+        "Masse mal Temperatur"
+      ],
+      "correct": 0,
+      "explanation": "Die Dichte gibt an, welche Masse auf ein bestimmtes Volumen entfällt: \\(\\rho = \\frac{m}{V}\\)."
+    },
+    {
+      "id": "dichte-03",
+      "type": "question",
+      "topic": "formel",
+      "question": "Welche Formel berechnet die Dichte?",
+      "answers": [
+        "\\(\\rho = \\frac{m}{V}\\)",
+        "\\(\\rho = m \\cdot V\\)",
+        "\\(\\rho = \\frac{V}{m}\\)",
+        "\\(\\rho = m + V\\)"
+      ],
+      "correct": 0,
+      "explanation": "Dichte ist Masse geteilt durch Volumen: \\(\\rho = \\frac{m}{V}\\)."
+    },
+    {
+      "id": "dichte-04",
+      "type": "fact",
+      "topic": "einheiten",
+      "title": "Einheiten der Dichte",
+      "content": "Häufige Einheiten sind \\(\\mathrm{g/cm^3}\\) und \\(\\mathrm{kg/m^3}\\). Masse und Volumen müssen in zueinander passenden Einheiten eingesetzt werden.",
+      "explanation": "Für kleine Proben im Unterricht ist \\(\\mathrm{g/cm^3}\\) besonders praktisch."
+    },
+    {
+      "id": "dichte-05",
+      "type": "question",
+      "topic": "einheiten",
+      "question": "Welche Einheit passt zu einer Dichte, wenn die Masse in Gramm und das Volumen in Kubikzentimetern angegeben werden?",
+      "answers": [
+        "\\(\\mathrm{g/cm^3}\\)",
+        "\\(\\mathrm{cm^3/g}\\)",
+        "\\(\\mathrm{g/cm}\\)",
+        "\\(\\mathrm{cm/g^3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(\\rho=m/V\\). Daher ergibt sich bei Gramm und Kubikzentimetern die Einheit \\(\\mathrm{g/cm^3}\\)."
+    },
+    {
+      "id": "dichte-06",
+      "type": "question",
+      "topic": "einheiten",
+      "question": "Wie viel Volumen entspricht \\(1\\,\\mathrm{cm^3}\\)?",
+      "answers": [
+        "\\(1\\,\\mathrm{mL}\\)",
+        "\\(10\\,\\mathrm{mL}\\)",
+        "\\(100\\,\\mathrm{mL}\\)",
+        "\\(1\\,\\mathrm{L}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Ein Kubikzentimeter entspricht genau einem Milliliter: \\(1\\,\\mathrm{cm^3}=1\\,\\mathrm{mL}\\)."
+    },
+    {
+      "id": "dichte-07",
+      "type": "question",
+      "topic": "einheiten",
+      "question": "Wie viele Kubikzentimeter sind ein Liter?",
+      "answers": [
+        "\\(1000\\,\\mathrm{cm^3}\\)",
+        "\\(100\\,\\mathrm{cm^3}\\)",
+        "\\(10\\,\\mathrm{cm^3}\\)",
+        "\\(10\\,000\\,\\mathrm{cm^3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Ein Liter entspricht einem Kubikdezimeter und damit \\(1000\\,\\mathrm{cm^3}\\)."
+    },
+    {
+      "id": "dichte-08",
+      "type": "challenge",
+      "topic": "berechnen",
+      "question": "Ein Körper hat eine Masse von \\(120\\,\\mathrm{g}\\) und ein Volumen von \\(40\\,\\mathrm{cm^3}\\). Wie groß ist seine Dichte?",
+      "answers": [
+        "\\(3\\,\\mathrm{g/cm^3}\\)",
+        "\\(0{,}33\\,\\mathrm{g/cm^3}\\)",
+        "\\(80\\,\\mathrm{g/cm^3}\\)",
+        "\\(160\\,\\mathrm{g/cm^3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Einsetzen: \\(\\rho=\\frac{m}{V}=\\frac{120\\,\\mathrm{g}}{40\\,\\mathrm{cm^3}}=3\\,\\mathrm{g/cm^3}\\).",
+      "hint": "Teile die Masse durch das Volumen."
+    },
+    {
+      "id": "dichte-09",
+      "type": "hint",
+      "topic": "berechnen",
+      "title": "Rechentipp zur Dichte",
+      "content": "Schreibe zuerst die Formel auf. Überlege dann, welche Größe gesucht ist. Stelle die Formel erst um, wenn du Masse oder Volumen berechnen sollst.",
+      "explanation": "Einheiten immer mitschreiben – sie helfen, Rechenfehler zu entdecken."
+    },
+    {
+      "id": "dichte-10",
+      "type": "challenge",
+      "topic": "berechnen",
+      "question": "Ein Stoff hat die Dichte \\(0{,}8\\,\\mathrm{g/cm^3}\\). Ein Stück davon besitzt ein Volumen von \\(50\\,\\mathrm{cm^3}\\). Welche Masse hat es?",
+      "answers": [
+        "\\(40\\,\\mathrm{g}\\)",
+        "\\(62{,}5\\,\\mathrm{g}\\)",
+        "\\(50{,}8\\,\\mathrm{g}\\)",
+        "\\(0{,}016\\,\\mathrm{g}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Aus \\(\\rho=\\frac{m}{V}\\) folgt \\(m=\\rho\\cdot V\\). Also \\(m=0{,}8\\cdot50=40\\,\\mathrm{g}\\).",
+      "hint": "Stelle \\(\\rho=\\frac{m}{V}\\) nach der Masse \\(m\\) um."
+    },
+    {
+      "id": "dichte-11",
+      "type": "challenge",
+      "topic": "berechnen",
+      "question": "Ein Metallstück hat eine Masse von \\(156\\,\\mathrm{g}\\) und eine Dichte von \\(7{,}8\\,\\mathrm{g/cm^3}\\). Welches Volumen hat es?",
+      "answers": [
+        "\\(20\\,\\mathrm{cm^3}\\)",
+        "\\(1216{,}8\\,\\mathrm{cm^3}\\)",
+        "\\(163{,}8\\,\\mathrm{cm^3}\\)",
+        "\\(0{,}05\\,\\mathrm{cm^3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Aus \\(\\rho=\\frac{m}{V}\\) folgt \\(V=\\frac{m}{\\rho}\\). Damit \\(V=\\frac{156}{7{,}8}=20\\,\\mathrm{cm^3}\\).",
+      "hint": "Stelle die Dichteformel nach dem Volumen um."
+    },
+    {
+      "id": "dichte-12",
+      "type": "question",
+      "topic": "messung",
+      "question": "Wie misst man die Masse eines Körpers?",
+      "answers": [
+        "Mit einer Waage",
+        "Mit einem Messzylinder",
+        "Mit einem Lineal",
+        "Mit einer Stoppuhr"
+      ],
+      "correct": 0,
+      "explanation": "Eine Waage misst die Masse, zum Beispiel in Gramm oder Kilogramm."
+    },
+    {
+      "id": "dichte-13",
+      "type": "question",
+      "topic": "messung",
+      "question": "Wie kann man das Volumen eines unregelmäßig geformten Steins bestimmen?",
+      "answers": [
+        "Durch Wasserverdrängung im Messzylinder",
+        "Durch Wiegen allein",
+        "Mit einem Thermometer",
+        "Durch Messen seiner Farbe"
+      ],
+      "correct": 0,
+      "explanation": "Man liest das Wasservolumen vorher und nachher ab. Die Differenz ist das Volumen des eingetauchten Steins."
+    },
+    {
+      "id": "dichte-14",
+      "type": "fact",
+      "topic": "messung",
+      "title": "Wasserverdrängung",
+      "content": "Steigt das Wasser im Messzylinder von \\(40\\,\\mathrm{mL}\\) auf \\(55\\,\\mathrm{mL}\\), dann hat der eingetauchte Stein ein Volumen von \\(15\\,\\mathrm{mL}=15\\,\\mathrm{cm^3}\\).",
+      "explanation": "Das zusätzliche Wasservolumen entspricht dem Volumen des eingetauchten Körpers."
+    },
+    {
+      "id": "dichte-15",
+      "type": "challenge",
+      "topic": "berechnen",
+      "question": "Im Messzylinder steigt das Wasser von \\(35\\,\\mathrm{mL}\\) auf \\(48\\,\\mathrm{mL}\\), nachdem ein Stein eingetaucht wurde. Wie groß ist das Steinvolumen?",
+      "answers": [
+        "\\(13\\,\\mathrm{cm^3}\\)",
+        "\\(83\\,\\mathrm{cm^3}\\)",
+        "\\(48\\,\\mathrm{cm^3}\\)",
+        "\\(35\\,\\mathrm{cm^3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Die Differenz ist \\(48-35=13\\,\\mathrm{mL}\\). Da \\(1\\,\\mathrm{mL}=1\\,\\mathrm{cm^3}\\), beträgt das Volumen \\(13\\,\\mathrm{cm^3}\\).",
+      "hint": "Ziehe den Anfangswert vom Endwert ab."
+    },
+    {
+      "id": "dichte-16",
+      "type": "question",
+      "topic": "messung",
+      "question": "Wie berechnet man das Volumen eines Quaders?",
+      "answers": [
+        "Länge mal Breite mal Höhe",
+        "Länge plus Breite plus Höhe",
+        "Masse geteilt durch Zeit",
+        "Länge mal Breite"
+      ],
+      "correct": 0,
+      "explanation": "Für einen Quader gilt \\(V=l\\cdot b\\cdot h\\). Alle Längen müssen in derselben Einheit stehen."
+    },
+    {
+      "id": "dichte-17",
+      "type": "challenge",
+      "topic": "berechnen",
+      "question": "Ein Quader ist \\(2\\,\\mathrm{cm}\\) lang, \\(3\\,\\mathrm{cm}\\) breit und \\(4\\,\\mathrm{cm}\\) hoch. Wie groß ist sein Volumen?",
+      "answers": [
+        "\\(24\\,\\mathrm{cm^3}\\)",
+        "\\(9\\,\\mathrm{cm^3}\\)",
+        "\\(12\\,\\mathrm{cm^3}\\)",
+        "\\(24\\,\\mathrm{cm^2}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(V=l\\cdot b\\cdot h=2\\cdot3\\cdot4=24\\,\\mathrm{cm^3}\\).",
+      "hint": "Multipliziere die drei Kantenlängen."
+    },
+    {
+      "id": "dichte-18",
+      "type": "challenge",
+      "topic": "berechnen",
+      "question": "Ein Quader hat ein Volumen von \\(24\\,\\mathrm{cm^3}\\) und eine Masse von \\(48\\,\\mathrm{g}\\). Welche Dichte besitzt er?",
+      "answers": [
+        "\\(2\\,\\mathrm{g/cm^3}\\)",
+        "\\(0{,}5\\,\\mathrm{g/cm^3}\\)",
+        "\\(24\\,\\mathrm{g/cm^3}\\)",
+        "\\(72\\,\\mathrm{g/cm^3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(\\rho=\\frac{48\\,\\mathrm{g}}{24\\,\\mathrm{cm^3}}=2\\,\\mathrm{g/cm^3}\\).",
+      "hint": "Nutze Masse geteilt durch Volumen."
+    },
+    {
+      "id": "dichte-19",
+      "type": "question",
+      "topic": "stoffvergleich",
+      "question": "Welche Aussage über die Dichte ist richtig?",
+      "answers": [
+        "Die Dichte ist eine typische Stoffeigenschaft.",
+        "Alle Stoffe haben dieselbe Dichte.",
+        "Die Dichte hängt nur von der Farbe ab.",
+        "Ein größerer Körper hat immer eine größere Dichte."
+      ],
+      "correct": 0,
+      "explanation": "Die Dichte ist charakteristisch für einen Stoff bei festgelegter Temperatur und gleichem Zustand. Sie hängt nicht einfach von der Größe des Probestücks ab."
+    },
+    {
+      "id": "dichte-20",
+      "type": "question",
+      "topic": "schwimmen",
+      "question": "Ein Körper hat eine kleinere mittlere Dichte als Wasser. Was passiert normalerweise?",
+      "answers": [
+        "Er schwimmt",
+        "Er sinkt immer",
+        "Er löst sich sofort auf",
+        "Er wird magnetisch"
+      ],
+      "correct": 0,
+      "explanation": "Ein Körper mit kleinerer mittlerer Dichte als Wasser schwimmt normalerweise. Entscheidend ist die mittlere Dichte des ganzen Körpers."
+    },
+    {
+      "id": "dichte-21",
+      "type": "question",
+      "topic": "schwimmen",
+      "question": "Warum kann ein großes Stahlschiff schwimmen, obwohl Stahl eine größere Dichte als Wasser hat?",
+      "answers": [
+        "Weil das Schiff viel Luft enthält und seine mittlere Dichte dadurch kleiner wird.",
+        "Weil Stahl im Wasser eine kleinere Stoffdichte bekommt.",
+        "Weil das Meer das Schiff magnetisch anzieht.",
+        "Weil die Masse des Schiffs null ist."
+      ],
+      "correct": 0,
+      "explanation": "Für das Schwimmen zählt die mittlere Dichte des gesamten Schiffs einschließlich der Luft im Inneren, nicht nur die Dichte des Stahls."
+    },
+    {
+      "id": "dichte-22",
+      "type": "fact",
+      "topic": "stoffvergleich",
+      "title": "Ein paar Dichtewerte",
+      "content": "Ungefähre Werte: Wasser \\(1{,}0\\,\\mathrm{g/cm^3}\\), Aluminium \\(2{,}7\\,\\mathrm{g/cm^3}\\), Eisen \\(7{,}9\\,\\mathrm{g/cm^3}\\), Kupfer \\(8{,}9\\,\\mathrm{g/cm^3}\\).",
+      "explanation": "Vergleichswerte helfen, einen unbekannten Stoff einzuordnen. Werte können je nach Stoff und Bedingungen leicht abweichen."
+    },
+    {
+      "id": "dichte-23",
+      "type": "question",
+      "topic": "stoffvergleich",
+      "question": "Ein unbekannter Festkörper hat eine Dichte von ungefähr \\(2{,}7\\,\\mathrm{g/cm^3}\\). Welcher Stoff passt am ehesten?",
+      "answers": [
+        "Aluminium",
+        "Eisen",
+        "Kupfer",
+        "Blei"
+      ],
+      "correct": 0,
+      "explanation": "Aluminium hat eine Dichte von ungefähr \\(2{,}7\\,\\mathrm{g/cm^3}\\)."
+    },
+    {
+      "id": "dichte-24",
+      "type": "hint",
+      "topic": "einheiten",
+      "title": "Einheiten-Check",
+      "content": "Prüfe vor dem Rechnen: Stehen Masse und Volumen in passenden Einheiten? Denke daran: \\(1\\,\\mathrm{mL}=1\\,\\mathrm{cm^3}\\) und \\(1\\,\\mathrm{L}=1000\\,\\mathrm{cm^3}\\).",
+      "explanation": "Einheiten umrechnen, bevor du Werte in die Formel einsetzt."
+    },
+    {
+      "id": "magnet-01",
+      "type": "fact",
+      "topic": "magnetismus",
+      "title": "Magnete und ihre Pole",
+      "content": "Jeder Stabmagnet besitzt zwei Pole: einen Nordpol und einen Südpol. Die magnetische Wirkung ist an den Polen besonders stark.",
+      "explanation": "Auch ein zerbrochener Magnet besitzt wieder einen Nord- und einen Südpol."
+    },
+    {
+      "id": "magnet-02",
+      "type": "question",
+      "topic": "magnetismus",
+      "question": "Was passiert, wenn man zwei Nordpole einander nähert?",
+      "answers": [
+        "Sie stoßen sich ab.",
+        "Sie ziehen sich an.",
+        "Sie verlieren sofort ihren Magnetismus.",
+        "Sie werden zu Südpolen."
+      ],
+      "correct": 0,
+      "explanation": "Gleichnamige Pole stoßen sich ab: Nord-Nord und Süd-Süd."
+    },
+    {
+      "id": "magnet-03",
+      "type": "question",
+      "topic": "magnetismus",
+      "question": "Welche Pole ziehen sich gegenseitig an?",
+      "answers": [
+        "Nordpol und Südpol",
+        "Nordpol und Nordpol",
+        "Südpol und Südpol",
+        "Zwei beliebige gleiche Pole"
+      ],
+      "correct": 0,
+      "explanation": "Ungleichnamige Pole ziehen sich an: Nord und Süd."
+    },
+    {
+      "id": "magnet-04",
+      "type": "question",
+      "topic": "magnetismus",
+      "question": "Welcher Stoff wird von einem gewöhnlichen Schulmagneten deutlich angezogen?",
+      "answers": [
+        "Eisen",
+        "Kupfer",
+        "Holz",
+        "Glas"
+      ],
+      "correct": 0,
+      "explanation": "Eisen wird stark magnetisch angezogen. Auch Nickel und Kobalt gehören zu den ferromagnetischen Stoffen."
+    },
+    {
+      "id": "magnet-05",
+      "type": "question",
+      "topic": "magnetismus",
+      "question": "Welche Aussage stimmt?",
+      "answers": [
+        "Nicht alle Metalle werden von einem Magneten angezogen.",
+        "Alle Metalle werden gleich stark angezogen.",
+        "Ein Magnet zieht nur Kunststoff an.",
+        "Magnete ziehen ausschließlich Gold an."
+      ],
+      "correct": 0,
+      "explanation": "Eisen, Nickel und Kobalt werden stark angezogen; viele andere Metalle wie Kupfer oder Aluminium im Schulversuch nicht merklich."
+    },
+    {
+      "id": "magnet-06",
+      "type": "fact",
+      "topic": "magnetismus",
+      "title": "Magnetische Feldwirkung",
+      "content": "Ein Magnet wirkt auch ohne Berührung. Der Raum, in dem magnetische Kräfte wirken, heißt magnetisches Feld.",
+      "explanation": "Die Kraft kann beispielsweise durch Papier oder dünne Pappe hindurch wirken."
+    },
+    {
+      "id": "magnet-07",
+      "type": "question",
+      "topic": "magnetismus",
+      "question": "Was zeigt eine Kompassnadel an?",
+      "answers": [
+        "Die Richtung des örtlichen Magnetfelds",
+        "Die Temperatur",
+        "Die Stärke der Schwerkraft",
+        "Die Richtung zum nächsten Eisenstück"
+      ],
+      "correct": 0,
+      "explanation": "Die Kompassnadel ist ein kleiner Magnet und richtet sich entlang des örtlichen Magnetfelds aus."
+    },
+    {
+      "id": "magnet-08",
+      "type": "fact",
+      "topic": "magnetismus",
+      "title": "Magnetfeldlinien",
+      "content": "Magnetfeldlinien veranschaulichen die Richtung und Stärke eines Magnetfelds. Außerhalb eines Stabmagneten verlaufen sie vom Nordpol zum Südpol. Wo sie dichter liegen, ist das Feld stärker.",
+      "explanation": "Feldlinien schneiden sich in dieser Darstellung nicht."
+    },
+    {
+      "id": "magnet-09",
+      "type": "question",
+      "topic": "magnetismus",
+      "question": "Wo ist das Magnetfeld eines Stabmagneten besonders stark?",
+      "answers": [
+        "In der Nähe der Pole",
+        "Weit entfernt vom Magneten",
+        "Überall gleich stark",
+        "Nur genau in der Mitte des Magneten"
+      ],
+      "correct": 0,
+      "explanation": "In der Nähe der Pole ist die magnetische Wirkung besonders stark."
+    },
+    {
+      "id": "magnet-10",
+      "type": "question",
+      "topic": "magnetismus",
+      "question": "Was passiert, wenn man einen Stabmagneten in zwei Teile zerbricht?",
+      "answers": [
+        "Es entstehen zwei kleinere Magnete mit je einem Nord- und Südpol.",
+        "Ein Teil ist nur Nordpol, der andere nur Südpol.",
+        "Beide Teile verlieren immer ihren Magnetismus.",
+        "Es entstehen zwei elektrische Ladungen."
+      ],
+      "correct": 0,
+      "explanation": "Ein einzelner Nordpol oder Südpol entsteht beim gewöhnlichen Zerteilen eines Magneten nicht."
+    },
+    {
+      "id": "magnet-11",
+      "type": "question",
+      "topic": "magnetismus",
+      "question": "Warum kann eine Kompassnadel auch ohne Stabmagnet in der Nähe eine Richtung anzeigen?",
+      "answers": [
+        "Weil die Erde ein Magnetfeld besitzt.",
+        "Weil die Sonne die Nadel immer nach Osten zieht.",
+        "Weil die Nadel von der Schwerkraft nach Norden gezogen wird.",
+        "Weil die Luftströmung die Nadel ausrichtet."
+      ],
+      "correct": 0,
+      "explanation": "Das Erdmagnetfeld richtet die frei bewegliche Kompassnadel aus."
+    },
+    {
+      "id": "magnet-12",
+      "type": "fact",
+      "topic": "magnetismus",
+      "title": "Magnetisieren durch Berührung",
+      "content": "Ein Stück Eisen kann durch Kontakt mit einem Magneten vorübergehend magnetisch werden. Diese Wirkung nennt man Magnetisierung durch Einfluss.",
+      "explanation": "Wie lange die Magnetwirkung anhält, hängt vom Material ab."
+    },
+    {
+      "id": "magnet-13",
+      "type": "challenge",
+      "topic": "magnetismus",
+      "question": "Ein Magnet zieht eine Büroklammer an. Die Büroklammer berührt den Magneten und kann danach eine zweite Büroklammer anziehen. Wie lässt sich das erklären?",
+      "answers": [
+        "Die erste Büroklammer wurde vorübergehend magnetisiert.",
+        "Die Büroklammer wurde elektrisch aufgeladen und leuchtet.",
+        "Die Masse der Büroklammer ist größer geworden.",
+        "Der Magnet hat seine Pole vertauscht."
+      ],
+      "correct": 0,
+      "explanation": "Das Magnetfeld des Magneten kann die Büroklammer vorübergehend magnetisch machen. Sie kann dadurch selbst weitere kleine Eisenstücke anziehen.",
+      "hint": "Ein Magnet kann in geeignetem Material selbst eine magnetische Wirkung hervorrufen."
+    },
+    {
+      "id": "magnet-14",
+      "type": "question",
+      "topic": "magnetismus",
+      "question": "Welches Gerät nutzt einen Magneten, um eine Richtung anzuzeigen?",
+      "answers": [
+        "Kompass",
+        "Thermometer",
+        "Messzylinder",
+        "Stoppuhr"
+      ],
+      "correct": 0,
+      "explanation": "Im Kompass richtet sich eine magnetische Nadel am Erdmagnetfeld aus."
+    }
+  ]
+}
