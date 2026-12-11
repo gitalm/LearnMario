@@ -1,13 +1,14 @@
 {
-  "name": "mario",
+  "name": "learnmario",
   "version": "1.0.0",
-  "description": "Creating the first level of super mario world with vanilla Javascript",
+  "description": "Mario-Quiz-Lernspiel mit GitHub-Pages-Deployment",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "webpack --watch --mode=development"
+    "test": "echo \"No automated tests configured\"",
+    "start": "webpack --watch --mode=development",
+    "build": "webpack --mode=production"
   },
-  "author": "Jimmy Pham",
+  "author": "LearnMario",
   "license": "ISC",
   "dependencies": {
     "@babel/core": "^7.6.2",
