@@ -10,6 +10,9 @@
     <link rel="shortcut icon" href="files/favicon.png" type="image/x-icon">
     <link rel="icon" href="files/favicon.png" type="image/x-icon">
     <script src="https://kit.fontawesome.com/afaa37ed15.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
     <link href="https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -54,7 +57,7 @@
 
     <section id="quiz-panel" class="quiz-panel" hidden aria-live="polite">
         <div class="quiz-card">
-            <div class="quiz-top"><span>🍄 MARIO QUIZ</span><span id="quiz-score">Richtig: 0 / 0</span></div>
+            <div class="quiz-top"><span id="quiz-type">🍄 LERNMOMENT</span><span id="quiz-score">Richtig: 0 / 0</span></div>
             <h2 id="quiz-title">Quiz</h2>
             <p id="quiz-question"></p>
             <div id="quiz-answers" class="quiz-answers"></div>
