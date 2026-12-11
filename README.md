@@ -76,6 +76,23 @@ Alternativ können Lernende oder Lehrkräfte im Spiel über **JSON lokal laden**
 eine JSON-Datei vom eigenen Gerät auswählen. Diese lokale Auswahl verändert
 nicht den veröffentlichten Fragenkatalog.
 
+
+## 🧩 Unterschiedliche Lernmomente
+
+Eine Lernsammlung kann neben Quizfragen auch weitere Bausteine enthalten:
+
+- `question` / `quiz`: normale Quizfragen
+- `challenge`: Denk- und Rechenaufgaben
+- `fact`: kurze Merksätze und Erklärungen
+- `hint`: Tipps und Lernhilfen
+
+Die Oberfläche zeigt dafür unterschiedliche Kennzeichnungen. Formeln können mit KaTeX geschrieben werden, zum Beispiel `\\(\\rho=\\frac{m}{V}\\)`. Bei Rechenaufgaben sollte die Erklärung den vollständigen Rechenweg mit Einheiten enthalten.
+
+Eine ausführliche Anleitung mit JSON-Grundgerüst und kopierfertigem KI-Prompt liegt in  
+`docs/JSON-ERSTELLUNG-MIT-KI.md`.
+
+**Beispiel:** `fragen/nt7-dichte-magnetismus.json` enthält ein Lernabenteuer für Natur und Technik 7 mit Dichte, Messmethoden, Rechenaufgaben, Schwimmen und Sinken sowie einer Wiederholung der Magnetismus-Grundlagen.
+
 ## ⚙️ Veröffentlichung und GitHub Actions
 
 Der Workflow unter `.github/workflows/pages.yml` erledigt automatisch:
