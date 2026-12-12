@@ -3,7 +3,7 @@
   "title": "Mathematik – Lineare Funktionen",
   "subject": "Mathematik",
   "grade": "Jahrgangsstufe 8–10",
-  "description": "Lineare Funktionen erkennen, aus Punkten bestimmen und mit Graphen sowie Schiebereglern untersuchen.",
+  "description": "Lineare Funktionen erkennen, aus Punkten bestimmen und die vollständige Funktionsgleichung f(x)=mx+b mit zwei Schiebereglern einstellen. Ausschließlich Geraden, keine quadratischen Funktionen.",
   "items": [
     {
       "id": "lf-01",
@@ -316,6 +316,121 @@
       ],
       "correct": 0,
       "explanation": "Bei b = 0 verläuft die Gerade durch den Ursprung: f(x) = mx."
+    },
+    {
+      "id": "lf-21",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade f(x) = 2x + 1 ein. Passe dafür sowohl die Steigung als auch den y-Achsenabschnitt an.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 0,
+          "correct": 2
+        },
+        "b": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 0,
+          "correct": 1
+        }
+      },
+      "explanation": "Die Gerade steigt pro Schritt nach rechts um 2. Sie schneidet die y-Achse bei 1."
+    },
+    {
+      "id": "lf-22",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die fallende Gerade f(x) = −x + 3 ein.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 1,
+          "correct": -1
+        },
+        "b": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 0,
+          "correct": 3
+        }
+      },
+      "explanation": "Die Steigung ist −1. Der Schnittpunkt mit der y-Achse liegt bei 3."
+    },
+    {
+      "id": "lf-23",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade f(x) = 0,5x − 2 ein.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 2,
+          "correct": 0.5
+        },
+        "b": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 2,
+          "correct": -2
+        }
+      },
+      "explanation": "Die Gerade steigt flach an (m = 0,5) und schneidet die y-Achse bei −2."
+    },
+    {
+      "id": "lf-24",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die waagerechte Gerade f(x) = 2 ein.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 1,
+          "correct": 0
+        },
+        "b": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 0,
+          "correct": 2
+        }
+      },
+      "explanation": "Eine waagerechte Gerade hat die Steigung m = 0 und liegt hier bei y = 2."
+    },
+    {
+      "id": "lf-25",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade durch den Ursprung mit der Steigung 3 ein: f(x) = 3x.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 1,
+          "correct": 3
+        },
+        "b": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 1,
+          "correct": 0
+        }
+      },
+      "explanation": "Die Gerade hat die Steigung 3 und geht durch den Ursprung. Daher ist b = 0."
     }
   ]
 }
