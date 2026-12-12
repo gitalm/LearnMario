@@ -4,6 +4,7 @@
   const fileInput=$('#question-file'), status=$('#question-status'), typeLabel=$('#quiz-type'), hintButton=$('#quiz-show-hint'), hintBox=$('#quiz-hint');
   let bank=null,pool=[],wrongPool=[],current=null,currentMario=null,answered=false,correctCount=0,askedCount=0;
   let superMode=false,sourceReward='question',currentCorrect=0;
+  let finalMode=false,finalQuestions=[],finalIndex=0,finalCorrect=0,finalFinished=false,finalPassed=false;
   const labels={question:'❓ Fragebox',quiz:'❓ Fragebox',challenge:'🌟 Superfrage',graph:'📈 Graphenfrage',slider:'🎚️ Parameter-Challenge'};
   function math(el){if(window.renderMathInElement)window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
   function normalize(d){if(Array.isArray(d.items))return d.items;if(Array.isArray(d.questions))return d.questions.map(q=>({...q,type:q.type||'question'}));throw Error('Keine items- oder questions-Liste gefunden.');}
@@ -74,18 +75,19 @@
       correctCount++;feedback.textContent='⭐ Richtig! '+(current.explanation||'Sehr gut!');feedback.className='quiz-feedback good';
       if(currentMario){
         currentMario.score=(currentMario.score||0)+(superMode?500:100);
+        if(finalMode)finalCorrect++;
         if(sourceReward==='heart'){currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);feedback.textContent+=' ❤️ Ein Herz eingesammelt!';}
         if(superMode){currentMario.lives=2;currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);feedback.textContent+=' 🏆 Extra-Herz und Power-up!';}
       }
     }else{
       if(button)button.classList.add('wrong');feedback.textContent='Noch nicht ganz. '+(current.explanation||'Die richtige Lösung ist markiert.');feedback.className='quiz-feedback bad';
-      if(!wrongPool.includes(current))wrongPool.push(current);
+      if(!finalMode&&!wrongPool.includes(current))wrongPool.push(current);
     }
     math(feedback);updateScore();nextBtn.hidden=false;
   }
   function next(mode){
     if(!bank){feedback.textContent='Bitte zuerst einen Fragensatz laden.';return;}
-    current=choose(mode);answered=false;currentCorrect=current.correct;
+    current=finalMode?finalQuestions[finalIndex]:choose(mode);answered=false;currentCorrect=current.correct;
     prompt.textContent=current.question||'';answers.replaceChildren();feedback.textContent='';feedback.className='quiz-feedback';
     nextBtn.hidden=true;hintButton.hidden=!current.hint;hintBox.hidden=true;hintBox.textContent='';
     typeLabel.textContent=labels[current.type||'question']||'❓ Frage';math(prompt);
@@ -106,6 +108,27 @@
   }
   hintButton.addEventListener('click',()=>{if(!current||!current.hint)return;hintBox.textContent=current.hint;hintBox.hidden=false;hintButton.hidden=true;math(hintBox);});
   nextBtn.addEventListener('click',()=>{
+    if(finalMode){
+      if(!finalFinished){
+        if(finalIndex<finalQuestions.length-1){finalIndex++;next('final');return;}
+        finalFinished=true;
+        finalPassed=finalCorrect>=Math.ceil(finalQuestions.length*0.8);
+        answers.replaceChildren();
+        hintButton.hidden=true;hintBox.hidden=true;
+        title.textContent=finalPassed?'🏆 Abschlusstest bestanden!':'📘 Fast geschafft!';
+        prompt.textContent='Du hast '+finalCorrect+' von '+finalQuestions.length+' Aufgaben richtig beantwortet.';
+        feedback.textContent=finalPassed?'Die Zieltür ist jetzt offen. Geh zurück zur Tür!':'Du brauchst mindestens 80 Prozent richtige Antworten. Du kannst den Test direkt wiederholen.';
+        feedback.className='quiz-feedback '+(finalPassed?'good':'bad');
+        nextBtn.textContent=finalPassed?'Zur offenen Tür ▶':'Test wiederholen';
+        if(finalPassed)window.dispatchEvent(new CustomEvent('mario-final-test-passed',{detail:{mario:currentMario}}));
+        else window.dispatchEvent(new CustomEvent('mario-final-test-failed',{detail:{mario:currentMario}}));
+        updateScore();return;
+      }
+      if(finalPassed){
+        panel.hidden=true;window.__marioQuizPaused=false;currentMario=null;finalMode=false;finalQuestions=[];nextBtn.textContent='Weiter spielen ▶';return;
+      }
+      finalIndex=0;finalCorrect=0;finalFinished=false;next('final');return;
+    }
     panel.hidden=true;window.__marioQuizPaused=false;currentMario=null;superMode=false;sourceReward='question';nextBtn.textContent='Weiter spielen ▶';
   });
   window.addEventListener('mario-quiz-question',e=>{
@@ -113,6 +136,36 @@
     superMode=false;window.__marioQuizPaused=true;panel.hidden=false;
     title.textContent=sourceReward==='heart'?'❤️ Herzbox – verdiene ein Extra-Herz!':'Fragebox – knacke die Aufgabe!';next();
   });
+  window.addEventListener('mario-door-locked',e=>{
+    currentMario=e.detail&&e.detail.mario;finalMode=false;superMode=false;
+    window.__marioQuizPaused=true;panel.hidden=false;answers.replaceChildren();
+    typeLabel.textContent='🔒 ZIELTÜR';
+    title.textContent='Noch nicht genug Punkte!';
+    prompt.textContent='Sammle '+e.detail.requiredScore+' Punkte. Du hast aktuell '+(currentMario.score||0)+'. Springe weitere Frage- oder Herzboxen an!';
+    feedback.textContent='Jede richtig beantwortete Box bringt 100 Punkte.';
+    feedback.className='quiz-feedback';
+    hintButton.hidden=true;hintBox.hidden=true;nextBtn.hidden=false;nextBtn.textContent='Weiter spielen ▶';updateScore();
+  });
+  window.addEventListener('mario-final-test',e=>{
+    currentMario=e.detail&&e.detail.mario;superMode=false;sourceReward='final';finalMode=true;
+    finalQuestions=bank?bank.items.filter(eligible).slice():[];
+    for(let i=finalQuestions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[finalQuestions[i],finalQuestions[j]]=[finalQuestions[j],finalQuestions[i]];}
+    finalQuestions=finalQuestions.slice(0,5);finalIndex=0;finalCorrect=0;finalFinished=false;finalPassed=false;
+    window.__marioQuizPaused=true;panel.hidden=false;title.textContent='🏁 Der große Abschlusstest';
+    typeLabel.textContent='🏁 LEVELABSCHLUSS';
+    prompt.textContent='Fünf Fragen. Mindestens vier müssen richtig sein, damit sich die Tür öffnet.';
+    next('final');updateScore();
+  });
+  window.addEventListener('mario-game-over',()=>{
+    panel.hidden=true;window.__marioQuizPaused=true;
+    const over=$('#game-over-panel');if(over)over.hidden=false;
+  });
+  window.addEventListener('mario-level-complete',e=>{
+    currentMario=e.detail&&e.detail.mario;panel.hidden=true;window.__marioQuizPaused=true;
+    const done=$('#level-complete-panel');if(done){$('#level-final-score').textContent='Endpunktzahl: '+currentMario.score;done.hidden=false;}
+  });
+  const restart=$('#game-restart');if(restart)restart.addEventListener('click',()=>window.location.reload());
+  const replay=$('#level-replay');if(replay)replay.addEventListener('click',()=>window.location.reload());
   window.addEventListener('mario-super-question',e=>{
     currentMario=e.detail&&e.detail.mario;superMode=true;sourceReward='super';
     window.__marioQuizPaused=true;panel.hidden=false;title.textContent='🏆 Superfrage freigeschaltet!';next();
