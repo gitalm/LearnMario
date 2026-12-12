@@ -16,6 +16,7 @@ export default class Bullet extends GameObject {
         this.frame = "bulletLeft"
         this.status = "ignoreCollisions";
         this.falling = false;
+        this.hitMario = false;
         this.speed = 8000;
     }
     update(deltaTime, totalTime, objects) {
@@ -26,7 +27,7 @@ export default class Bullet extends GameObject {
     }
 
     collides(mario) {
-        if (mario.invinciblity) return;
+        if (mario.invinciblity || mario.quizQuestionPending || this.hitMario) return;
         if (!this.falling) {
             if (mario.vel.y > this.vel.y &&  mario.getBottom() > this.getTop() && mario.getLastBottom() <= this.getTop() ) {
                 if (!music.paused) {
@@ -41,6 +42,7 @@ export default class Bullet extends GameObject {
                 this.falling = true;
             } else {
                 if (mario.lives === 2 && !music.paused) mushroomMarioHitSound.play();
+                this.hitMario = true;
                 mario.damage();
             }
         }
