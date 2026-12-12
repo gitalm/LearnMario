@@ -26,6 +26,8 @@ Bei einem Treffer oder Sturz erscheint **keine Quizfrage**. Stürze setzen Mario
 Lege eine JSON-Datei im Ordner `fragen/` ab. Als Vorlage dienen:
 - `fragen/nt7-dichte-magnetismus.json`
 - `fragen/mathe-funktionen-graphen.json`
+- `fragen/mathe-lineare-funktionen.json` (Graphauswahl, Schieberegler, Steigung, Nullstellen)
+- `fragen/mathe-ableitungen-lineare-funktionen.json` (f- und f'-Graphen zuordnen, einfache Ableitungen)
 
 Die Datei `fragen/index.json` wird beim Build automatisch erzeugt. Details zum Format und ein KI-Prompt stehen in `docs/JSON-ERSTELLUNG-MIT-KI.md`.
 
