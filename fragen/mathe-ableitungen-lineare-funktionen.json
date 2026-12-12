@@ -1,0 +1,366 @@
+{
+  "id": "mathe-ableitungen-lineare-funktionen",
+  "title": "Mathematik – Ableitungen linearer Funktionen",
+  "subject": "Mathematik",
+  "grade": "Sekundarstufe II / Einstieg",
+  "description": "Graphen von f und f' zuordnen, Ableitungsregeln für lineare Funktionen und konstante Funktionen üben.",
+  "items": [
+    {
+      "id": "abl-01",
+      "type": "question",
+      "topic": "ableitungsregel",
+      "question": "Was ist die Ableitung von f(x) = 3x + 2?",
+      "answers": [
+        "f'(x) = 3",
+        "f'(x) = 3x",
+        "f'(x) = 2",
+        "f'(x) = x + 3"
+      ],
+      "correct": 0,
+      "explanation": "Bei einer linearen Funktion f(x) = mx + b ist die Ableitung konstant: f'(x) = m."
+    },
+    {
+      "id": "abl-02",
+      "type": "question",
+      "topic": "ableitungsregel",
+      "question": "Was ist die Ableitung von f(x) = −5x + 7?",
+      "answers": [
+        "f'(x) = −5",
+        "f'(x) = 7",
+        "f'(x) = −5x",
+        "f'(x) = 5"
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung ist die Steigung der Geraden. Hier ist m = −5."
+    },
+    {
+      "id": "abl-03",
+      "type": "question",
+      "topic": "konstante-funktion",
+      "question": "Was ist die Ableitung der konstanten Funktion f(x) = 4?",
+      "answers": [
+        "f'(x) = 0",
+        "f'(x) = 4",
+        "f'(x) = x",
+        "f'(x) = 1"
+      ],
+      "correct": 0,
+      "explanation": "Eine konstante Funktion hat überall die Steigung null."
+    },
+    {
+      "id": "abl-04",
+      "type": "question",
+      "topic": "ableitungsregel",
+      "question": "Welche Aussage ist richtig?",
+      "answers": [
+        "Die Ableitung einer Geraden ist eine konstante Funktion.",
+        "Die Ableitung einer Geraden ist immer eine Parabel.",
+        "Die Ableitung ist immer gleich null.",
+        "Die Ableitung ist der y-Achsenabschnitt."
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung einer Geraden ist an jeder Stelle gleich. Deshalb ist f' eine waagerechte Gerade."
+    },
+    {
+      "id": "abl-05",
+      "type": "graph",
+      "topic": "f-zu-ableitung",
+      "question": "Gegeben ist f(x) = 2x + 1. Welcher Graph zeigt f'(x)?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung von f ist 2. Daher ist f'(x) = 2: eine waagerechte Gerade bei y = 2."
+    },
+    {
+      "id": "abl-06",
+      "type": "graph",
+      "topic": "f-zu-ableitung",
+      "question": "Gegeben ist f(x) = −3x + 2. Welcher Graph ist die Ableitungsfunktion?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -3
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 3
+        },
+        {
+          "kind": "linear",
+          "m": -3,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung ist −3. Die Ableitungsfunktion lautet f'(x) = −3."
+    },
+    {
+      "id": "abl-07",
+      "type": "graph",
+      "topic": "f-zu-ableitung",
+      "question": "Gegeben ist f(x) = 0,5x − 4. Welcher Graph gehört zu f'?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 0.5
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -4
+        },
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -0.5
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung ist die Steigung 0,5 und daher eine waagerechte Gerade bei y = 0,5."
+    },
+    {
+      "id": "abl-08",
+      "type": "graph",
+      "topic": "ableitung-zu-f",
+      "question": "Die Ableitungsfunktion ist f'(x) = 3. Welche mögliche Funktion f passt? Wähle f(0) = 0.",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 3,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 3
+        },
+        {
+          "kind": "linear",
+          "m": -3,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 3,
+          "b": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Eine Stammfunktion zu 3 ist 3x + C. Wegen f(0) = 0 gilt C = 0."
+    },
+    {
+      "id": "abl-09",
+      "type": "graph",
+      "topic": "ableitung-zu-f",
+      "question": "Der Graph von f' ist die waagerechte Gerade y = −2. Welche Funktion f passt bei f(0) = 0?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -2
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung von f beträgt −2. Mit f(0) = 0 folgt f(x) = −2x."
+    },
+    {
+      "id": "abl-10",
+      "type": "graph",
+      "topic": "ableitung-zu-f",
+      "question": "Gegeben ist f'(x) = 0,5. Welche Gerade kann f sein? Es gilt f(0) = 1.",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "b": 0.5
+        },
+        {
+          "kind": "linear",
+          "m": -0.5,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 0.5
+        }
+      ],
+      "correct": 0,
+      "explanation": "f hat die Steigung 0,5. Der Punkt f(0) = 1 legt den y-Achsenabschnitt b = 1 fest."
+    },
+    {
+      "id": "abl-11",
+      "type": "slider",
+      "topic": "ableitungsregel",
+      "question": "f(x) = 7x − 3. Stelle den Wert der Ableitung f'(x) ein.",
+      "slider": {
+        "label": "f'(x)",
+        "min": -8,
+        "max": 8,
+        "step": 1,
+        "value": 0,
+        "correct": 7,
+        "tolerance": 0.01
+      },
+      "explanation": "Die Ableitung ist der Koeffizient vor x: f'(x) = 7."
+    },
+    {
+      "id": "abl-12",
+      "type": "slider",
+      "topic": "ableitungsregel",
+      "question": "f(x) = −2x + 6. Stelle die Ableitung ein.",
+      "slider": {
+        "label": "f'(x)",
+        "min": -6,
+        "max": 6,
+        "step": 0.5,
+        "value": 0,
+        "correct": -2,
+        "tolerance": 0.01
+      },
+      "explanation": "Die Steigung beträgt −2, also ist f'(x) = −2."
+    },
+    {
+      "id": "abl-13",
+      "type": "challenge",
+      "topic": "ableitungsregel",
+      "question": "f(x) = 4x − 9. Welchen Wert hat f'(5)?",
+      "answers": [
+        "4",
+        "5",
+        "−9",
+        "11"
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung ist überall gleich 4. Daher gilt auch f'(5) = 4.",
+      "hint": "Leite zuerst ab. Bei einer Geraden hängt die Ableitung nicht von x ab."
+    },
+    {
+      "id": "abl-14",
+      "type": "challenge",
+      "topic": "ableitungsregel",
+      "question": "Für welche Funktion gilt f'(x) = −1?",
+      "answers": [
+        "f(x) = −x + 8",
+        "f(x) = x − 1",
+        "f(x) = −1",
+        "f(x) = −2x"
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung der Funktion muss −1 sein. Der y-Achsenabschnitt darf beliebig sein."
+    },
+    {
+      "id": "abl-15",
+      "type": "question",
+      "topic": "graphen-verstehen",
+      "question": "Was bedeutet f'(x) = 2 bei einer linearen Funktion?",
+      "answers": [
+        "Der Graph von f steigt pro x-Schritt um 2.",
+        "Der Graph schneidet die y-Achse bei 2.",
+        "Der Funktionswert ist immer 2.",
+        "Die Funktion hat die Nullstelle 2."
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung gibt die Steigung an. Eine Steigung von 2 bedeutet: Δy = 2 bei Δx = 1."
+    },
+    {
+      "id": "abl-16",
+      "type": "fact",
+      "topic": "merksatz",
+      "content": "📌 Merke: Für f(x) = mx + b gilt immer f'(x) = m. Der y-Achsenabschnitt b verschwindet beim Ableiten."
+    },
+    {
+      "id": "abl-17",
+      "type": "fact",
+      "topic": "graphen-verstehen",
+      "content": "📈 Graphisch: Eine steigende Gerade hat eine positive Ableitung, eine fallende Gerade eine negative. Eine waagerechte Gerade hat die Ableitung 0."
+    },
+    {
+      "id": "abl-18",
+      "type": "hint",
+      "topic": "ableitung-zu-f",
+      "content": "💡 Wenn f'(x) = m bekannt ist, hat f die Form f(x) = mx + C. Der zusätzliche Wert f(0) legt C fest."
+    },
+    {
+      "id": "abl-19",
+      "type": "question",
+      "topic": "konstante-funktion",
+      "question": "f(x) = −6 ist eine waagerechte Gerade. Wie lautet f'(x)?",
+      "answers": [
+        "0",
+        "−6",
+        "6",
+        "x"
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung einer waagerechten Geraden ist null."
+    },
+    {
+      "id": "abl-20",
+      "type": "question",
+      "topic": "ableitungsregel",
+      "question": "Welche Funktion hat die Ableitung f'(x) = 0?",
+      "answers": [
+        "f(x) = 8",
+        "f(x) = 2x",
+        "f(x) = −x + 1",
+        "f(x) = 0,5x"
+      ],
+      "correct": 0,
+      "explanation": "Eine konstante Funktion besitzt überall die Steigung null."
+    }
+  ]
+}
