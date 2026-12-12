@@ -7,6 +7,7 @@ import TileCollision from './Tile_Collision';
 import tilemap from './background_tiles';
 import enemySpawns from './enemy_spawns';
 import SpawnEnemies from './behaviors/Spawn_Enemies';
+import Coin from './objects/Coin';
 
 export default class Game {
     constructor(height, width){
@@ -31,6 +32,10 @@ export default class Game {
         this.checkEnemyCollision = this.checkEnemyCollision.bind(this);
         this.checkShellCollision = this.checkShellCollision.bind(this);
         this.setTilemapLayer();
+        window.addEventListener("mario-enemy-reward", (event) => {
+            const reward = event.detail || {};
+            this.objects.add(new Coin(reward.x || 0, reward.y || 0));
+        });
     }
     update(deltaTime) {
         this.objects.forEach(object => {
@@ -46,6 +51,7 @@ export default class Game {
             this.tileCollision.checkY(object);
             if (object !== this.mario) this.checkEnemyCollision(object);
             if (object.lethalShell) this.checkShellCollision(object);
+            if (object.collected) this.objects.delete(object);
         })
         this.totalTime += deltaTime;
     }
@@ -95,7 +101,8 @@ export default class Game {
                     for (let y = yStart; y < yEnd; y++) {
                         const tile = {
                             name: background.tile,
-                            type: background.type
+                            type: background.type,
+                            item: background.item || "question"
                         };
                         this.setTile(x, y, tile)
                         if (background.tile === "mysteryBox") {
