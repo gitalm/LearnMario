@@ -61,7 +61,7 @@ export default class Game {
     checkShellCollision(shell){
         this.objects.forEach( object => {
             if (object === this.mario || object === shell) return;
-            if (shell.overlaps(object)) object.collidesShell(shell);
+            if (shell.overlaps(object)) object.collidesShell(shell, this.mario);
         })
     }
     addSpawns() {
