@@ -84,13 +84,14 @@
       if(!finalMode&&!wrongPool.includes(current))wrongPool.push(current);
     }
     math(feedback);updateScore();nextBtn.hidden=false;
+    nextBtn.textContent=finalMode?(finalIndex===finalQuestions.length-1?'Test auswerten ▶':'Nächste Frage ▶'):'Weiter spielen ▶';
   }
   function next(mode){
     if(!bank){feedback.textContent='Bitte zuerst einen Fragensatz laden.';return;}
     current=finalMode?finalQuestions[finalIndex]:choose(mode);answered=false;currentCorrect=current.correct;
     prompt.textContent=current.question||'';answers.replaceChildren();feedback.textContent='';feedback.className='quiz-feedback';
     nextBtn.hidden=true;hintButton.hidden=!current.hint;hintBox.hidden=true;hintBox.textContent='';
-    typeLabel.textContent=labels[current.type||'question']||'❓ Frage';math(prompt);
+    typeLabel.textContent=finalMode?'🏁 ABSCHLUSS '+(finalIndex+1)+'/'+finalQuestions.length:(labels[current.type||'question']||'❓ Frage');math(prompt);
     if(current.type==='graph'){
       const opts=shuffle(current.graphs,current.correct);currentCorrect=opts.findIndex(o=>o.index===current.correct);
       opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-answer graph-answer';const c=document.createElement('canvas');c.setAttribute('aria-label','Graph '+(i+1));const l=document.createElement('span');l.textContent='Graph '+String.fromCharCode(65+i);b.append(c,l);plot(c,o.value);b.addEventListener('click',()=>answer(i,b));answers.append(b);});return;
