@@ -38,6 +38,7 @@ export default class Game {
         this.setTilemapLayer();
         window.addEventListener("mario-final-test-passed", () => {
             this.goalDoor.open = true;
+            this.goalDoor.needsReentry = true;
             this.goalDoor.testStarted = false;
         });
         window.addEventListener("mario-enemy-reward", (event) => {
