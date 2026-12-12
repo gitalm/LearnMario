@@ -22,6 +22,8 @@ export default class Game {
         this.totalTime = 0;
         this.tileMap = [];
         this.tileSize = 29;
+        this.cameraPanelCache = null;
+        this.cameraPanelCacheKey = null;
         this.tileCollision = new TileCollision(this.tileMap);
         this.setTilemapLayer = this.setTilemapLayer.bind(this);
         this.cameraView = this.cameraView.bind(this);
@@ -82,6 +84,8 @@ export default class Game {
 
     }
     setTilemapLayer() {
+        this.cameraPanelCache = null;
+        this.cameraPanelCacheKey = null;
         tilemap.backgrounds.forEach(background => {
             background.ranges.forEach(range => {
                 const [xStart, xLength, yStart, yLength] = range;
@@ -142,28 +146,28 @@ export default class Game {
             camera.pos.x = this.mario.pos.x - 300;
         }
     
-        const cameraPanel = document.createElement('canvas');
-        cameraPanel.width = camera.width + this.tileSize;
-        cameraPanel.height = camera.height;
-        const panelCtx = cameraPanel.getContext('2d');
-        // first need to figure out what tile columns to draw
-        const columnStart = this.getTileIndex( camera.pos.x);
-        const columnEnd = columnStart + this.getTileIndex( camera.width);
-
-        // draw what the camera is focusing on
-        for (let x = columnStart; x <= columnEnd; x++) {
-            const column = this.tileMap[x];
-            if (column) {
-                column.forEach((tile, y) => {
-                    if (tile.name === "mysteryBox") {
-
-                        backgroundSpriteSheet.draw("transparent", panelCtx, (x - columnStart) * this.tileSize, y * this.tileSize);
-                    } else {
-                        backgroundSpriteSheet.draw(tile.name, panelCtx, (x - columnStart) * this.tileSize, y * this.tileSize);
-                    }
-                });
+        // Das Kachel-Hintergrundbild bleibt für denselben sichtbaren Spaltenbereich erhalten.
+        const columnStart = this.getTileIndex(camera.pos.x);
+        const columnEnd = columnStart + this.getTileIndex(camera.width);
+        const cacheKey = columnStart + ":" + columnEnd;
+        if (!this.cameraPanelCache || this.cameraPanelCacheKey !== cacheKey) {
+            const cameraPanel = document.createElement('canvas');
+            cameraPanel.width = camera.width + this.tileSize;
+            cameraPanel.height = camera.height;
+            const panelCtx = cameraPanel.getContext('2d');
+            for (let x = columnStart; x <= columnEnd; x++) {
+                const column = this.tileMap[x];
+                if (column) {
+                    column.forEach((tile, y) => {
+                        const spriteName = tile.name === "mysteryBox" ? "transparent" : tile.name;
+                        backgroundSpriteSheet.draw(spriteName, panelCtx, (x - columnStart) * this.tileSize, y * this.tileSize);
+                    });
+                }
             }
+            this.cameraPanelCache = cameraPanel;
+            this.cameraPanelCacheKey = cacheKey;
         }
+        const cameraPanel = this.cameraPanelCache;
         const marioPosX = this.getTileIndex(this.mario.pos.x) + 1;
         const marioPosY = this.getTileIndex(this.mario.pos.y) + 1;
         let tileName = this.getTile(marioPosX, marioPosY);
