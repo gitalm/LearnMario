@@ -224,8 +224,18 @@ export default class Game {
                 const column = this.tileMap[x];
                 if (column) {
                     column.forEach((tile, y) => {
-                        const spriteName = tile.name === "mysteryBox" ? "transparent" : tile.name;
-                        backgroundSpriteSheet.draw(spriteName, panelCtx, (x - columnStart) * this.tileSize, y * this.tileSize);
+                        const px=(x-columnStart)*this.tileSize, py=y*this.tileSize;
+                        if (tile.name === "stoneTop" || tile.name === "stoneSoil") {
+                            panelCtx.fillStyle=tile.name==="stoneTop"?"#8b8798":"#514b63";
+                            panelCtx.fillRect(px,py,29,29);
+                            panelCtx.strokeStyle="#302b42";panelCtx.lineWidth=2;panelCtx.strokeRect(px+1,py+1,27,27);
+                            panelCtx.strokeStyle="#b9afc5";panelCtx.lineWidth=1;
+                            panelCtx.beginPath();panelCtx.moveTo(px+2,py+8);panelCtx.lineTo(px+27,py+8);panelCtx.moveTo(px+10,py+2);panelCtx.lineTo(px+10,py+8);panelCtx.moveTo(px+20,py+9);panelCtx.lineTo(px+20,py+28);panelCtx.stroke();
+                            if(tile.name==="stoneTop"){panelCtx.fillStyle="#a9a0b0";panelCtx.fillRect(px+2,py+2,25,4);}
+                        } else {
+                            const spriteName = tile.name === "mysteryBox" ? "transparent" : tile.name;
+                            backgroundSpriteSheet.draw(spriteName, panelCtx, px, py);
+                        }
                     });
                 }
             }
