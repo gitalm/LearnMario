@@ -1,0 +1,198 @@
+{
+  "id": "mathe-graphen",
+  "title": "Mathe-Abenteuer – Funktionen & Graphen",
+  "subject": "Mathematik",
+  "grade": "7–11",
+  "description": "Graphen erkennen und Parameter interaktiv einstellen.",
+  "items": [
+    {
+      "id": "graph-linear-01",
+      "type": "graph",
+      "topic": "lineare-funktionen",
+      "question": "Welcher Graph gehört zu f(x) = 2x + 1?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 1,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 1
+        }
+      ],
+      "correct": 1,
+      "explanation": "Die Gerade schneidet die y-Achse bei 1 und steigt pro x-Schritt um 2."
+    },
+    {
+      "id": "graph-linear-02",
+      "type": "graph",
+      "topic": "lineare-funktionen",
+      "question": "Welche Gerade hat eine negative Steigung?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "b": -1
+        },
+        {
+          "kind": "linear",
+          "m": -1,
+          "b": 2
+        }
+      ],
+      "correct": 2,
+      "explanation": "Eine negative Steigung bedeutet: Der Graph fällt von links nach rechts."
+    },
+    {
+      "id": "graph-linear-03",
+      "type": "graph",
+      "topic": "lineare-funktionen",
+      "question": "Welcher Graph gehört zu f(x) = -x + 2?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": -1,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": -1,
+          "b": -2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Der Graph fällt und schneidet die y-Achse bei 2."
+    },
+    {
+      "id": "graph-quad-01",
+      "type": "graph",
+      "topic": "quadratische-funktionen",
+      "question": "Welche Parabel gehört zu f(x) = x²?",
+      "graphs": [
+        {
+          "kind": "quadratic",
+          "a": 1,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "kind": "quadratic",
+          "a": -1,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "kind": "quadratic",
+          "a": 0.5,
+          "b": 0,
+          "c": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Normalparabel ist nach oben geöffnet und hat S(0|0)."
+    },
+    {
+      "id": "graph-quad-02",
+      "type": "graph",
+      "topic": "quadratische-funktionen",
+      "question": "Welche Parabel ist nach unten geöffnet?",
+      "graphs": [
+        {
+          "kind": "quadratic",
+          "a": 1,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "quadratic",
+          "a": -1,
+          "b": 0,
+          "c": 1
+        },
+        {
+          "kind": "quadratic",
+          "a": 2,
+          "b": 0,
+          "c": -1
+        }
+      ],
+      "correct": 1,
+      "explanation": "Bei negativem a ist die Parabel nach unten geöffnet."
+    },
+    {
+      "id": "graph-derivative-01",
+      "type": "graph",
+      "topic": "ableitungen",
+      "question": "f(x)=x². Welcher Graph zeigt f'(x)=2x?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 0
+        },
+        {
+          "kind": "quadratic",
+          "a": 2,
+          "b": 0,
+          "c": 0
+        }
+      ],
+      "correct": 1,
+      "explanation": "Die Ableitung von x² ist 2x – eine Gerade durch den Ursprung mit Steigung 2."
+    },
+    {
+      "id": "slider-linear-01",
+      "type": "slider",
+      "topic": "lineare-funktionen",
+      "question": "Stelle die Steigung m so ein, dass die Gerade pro 1 nach rechts genau 3 nach oben geht.",
+      "slider": {
+        "label": "Steigung m",
+        "min": -2,
+        "max": 5,
+        "step": 0.1,
+        "value": 1,
+        "correct": 3,
+        "tolerance": 0.051
+      },
+      "explanation": "Die Steigung beträgt m=3."
+    },
+    {
+      "id": "slider-derivative-01",
+      "type": "slider",
+      "topic": "ableitungen",
+      "question": "Für f(x)=4x² gilt f'(x)=8x. Welchen Wert hat die Ableitung an der Stelle x=2?",
+      "slider": {
+        "label": "Wert von f'(2)",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "value": 4,
+        "correct": 16,
+        "tolerance": 0.01
+      },
+      "explanation": "f'(x)=8x, also f'(2)=8·2=16."
+    }
+  ]
+}
