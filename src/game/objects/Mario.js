@@ -13,6 +13,9 @@ export default class Mario extends GameObject {
         this.width = 29;
         this.height = 40;
         this.lives = 1;
+        this.quizEnergy = 10;
+        this.quizQuestionPending = false;
+        this.safePosition = { x: 0, y: 250 };
         this.invinciblity = false;
         this.addBehavior(new Jump());
         this.addBehavior(new JumpOnLose());
@@ -33,6 +36,8 @@ export default class Mario extends GameObject {
         this.behaviors.forEach(behavior => {
             behavior.update(this, deltaTime); //takes in object and deltaTime
         })
+        if (this.isGrounded && !this.quizQuestionPending && this.pos.y < 400) this.safePosition = { x: this.pos.x, y: this.pos.y };
+        if (this.pos.y > 400 && !this.quizQuestionPending) this.requestLifeQuestion();
         this.decideFrame(totalTime);
         if (this.invinciblity && this.lives === 1 && this.invincible.duration > 0.22) {
             if (Math.floor(totalTime / 0.2) % 2) {
@@ -42,7 +47,8 @@ export default class Mario extends GameObject {
     }
 
     decideFrame(totalTime){
-        if (this.pos.y > 400) this.lives = 0; 
+        if (this.quizQuestionPending) return;
+        if (this.pos.y > 400) { this.requestLifeQuestion(); return; } 
         if (this.lives === 0) {
             this.width = 29;
             this.height = 40;
@@ -171,11 +177,27 @@ export default class Mario extends GameObject {
         spriteSheets.get(this.mario).draw(this.frame, ctx, this.pos.x - camera.pos.x, this.pos.y - camera.pos.y);
     }
 
-    damage(){
-        if (this.invinciblity) return;
-        if (this.lives === 2 && !music.paused) mushroomMarioHitSound.play();
-        this.lives -= 1;
-        this.invincible.start();
+    requestLifeQuestion() {
+        if (this.quizQuestionPending) return;
+        this.quizQuestionPending = true;
+        this.vel.x = 0;
+        this.vel.y = 0;
+        this.pos.set(this.safePosition.x, this.safePosition.y);
+        window.dispatchEvent(new CustomEvent("mario-life-question", { detail: { mario: this } }));
+    }
+    resumeAfterLifeQuestion() {
+        this.pos.set(this.safePosition.x, this.safePosition.y);
+        this.vel.x = 0;
+        this.vel.y = 0;
+        this.lives = 2;
+        this.quizQuestionPending = false;
         this.invinciblity = true;
+        this.invincible.startFrame();
+    }
+    damage(){
+        if (this.invinciblity || this.quizQuestionPending) return;
+        if (this.lives === 2 && !music.paused) mushroomMarioHitSound.play();
+        this.quizEnergy = Math.max(0, (this.quizEnergy ?? 10) - 1);
+        this.requestLifeQuestion();
     }
 }
