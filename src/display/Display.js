@@ -1,5 +1,5 @@
 import SpriteSheet from "./Sprite_Sheet.js";
-import { backgroundImage, marioImage, backgroundFirstLayerImage, enemiesImage, thanksImage} from "../files";
+import { backgroundImage, marioImage, backgroundFirstLayerImage, enemiesImage, thanksImage, level2BackgroundImage} from "../files";
 import Camera from './Camera';
 import backgroundSheet1Sprites from './sprites/background_sheet1_sprites';
 import marioSheetSprites from './sprites/mario_sprites';
@@ -42,6 +42,9 @@ export default class Display {
 
         backgroundFirstLayerImage.onload = function () {
             loadedSheets.add("backgroundLastLayer");
+        }
+        level2BackgroundImage.onload = function () {
+            loadedSheets.add("level2Background");
         }   
 
         marioImage.onload = function () {
@@ -80,8 +83,11 @@ export default class Display {
 
     drawWorld(game){
         if (this.finishedLoading()) {
-            if (game.level === 2) this.drawCastleBackdrop();
-            else this.ctx.drawImage(backgroundFirstLayerImage, -this.camera.pos.x / 4.6, 0);
+            if (game.level === 2) {
+                const bgWidth=800, offset=-(this.camera.pos.x/4.6 % bgWidth);
+                this.ctx.drawImage(level2BackgroundImage,offset,0,bgWidth,457);
+                this.ctx.drawImage(level2BackgroundImage,offset+bgWidth,0,bgWidth,457);
+            } else this.ctx.drawImage(backgroundFirstLayerImage, -this.camera.pos.x / 4.6, 0);
             const backgroundSheet = this.spriteSheets.get("background");
 
             // only draw the tiles that the camera is viewing
@@ -113,7 +119,7 @@ export default class Display {
     }
 
     finishedLoading(){ 
-        return this.loadedSheets.has("background") && this.loadedSheets.has("backgroundLastLayer") && this.loadedSheets.has("mario") && this.loadedSheets.has("enemies") && this.loadedSheets.has("thanks") 
+        return this.loadedSheets.has("background") && this.loadedSheets.has("backgroundLastLayer") && this.loadedSheets.has("mario") && this.loadedSheets.has("enemies") && this.loadedSheets.has("thanks") && this.loadedSheets.has("level2Background") 
     }
 
 }
