@@ -14,6 +14,7 @@ export default class Dragon extends GameObject {
         this.addBehavior(this.JumpOnLose);
         this.addBehavior(new AutoMove(moveLeftLimit, moveRightLimit));
         this.stompedCount = 0;
+        this.rewarded = false;
 
         this.dragon = "dragonRegular";
         this.facing = "left";
@@ -26,10 +27,16 @@ export default class Dragon extends GameObject {
         this.halfWalkRightFrames = ["halfFlattenedWalkRight1", "halfFlattenedWalkRight2"];
 
     }
-    collidesShell(shell){
+    awardCoin(mario) {
+        if (this.rewarded || !mario) return;
+        this.rewarded = true;
+        window.dispatchEvent(new CustomEvent("mario-enemy-reward", { detail: { mario, amount: 1, x: this.pos.x + 12, y: this.pos.y - 8 } }));
+    }
+    collidesShell(shell, mario){
         if (this.status === "ignoreCollisions") return;
         if (shell.getRight() > this.getLeft()) {
             this.jumpOnLose.start();
+            this.awardCoin(mario);
             if (!music.paused) {
                 stomp2Sound.currentTime = 0;
                 stomp2Sound.play();
@@ -51,8 +58,7 @@ export default class Dragon extends GameObject {
                 mario.stomp.bounce();
                 this.stompedCount += 1;
                 if (this.stompedCount === 2) {
-                    mario.quizEnergy = Math.min(10, (mario.quizEnergy || 0) + 1);
-                    window.dispatchEvent(new CustomEvent("mario-enemy-reward", { detail: { mario, amount: 1, x: this.pos.x + 12, y: this.pos.y - 8 } }));
+                    this.awardCoin(mario);
                 }
                 if (!music.paused) {
                     if ((this.stompedCount === 1)) {
