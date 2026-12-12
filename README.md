@@ -14,7 +14,9 @@ Ein Jump'n'Run mit eingebauten Lernfragen. **Frage- und Herzboxen werden durch A
 
 - **?‑Box:** Frage beantworten und Punkte sammeln.
 - **♥‑Box:** Frage richtig beantworten und ein Herz erhalten.
-- **Münzen:** Von besiegten Gegnern einsammeln und Punkte sammeln.
+- **Münzen:** Von besiegten Gegnern einsammeln.
+- **Herzen:** Bei null Herzen ist das Spiel vorbei; Herzboxen können Herzen auffüllen.
+- **Zieltür:** Am Levelende werden 500 Punkte benötigt. Danach folgt ein Abschlusstest mit fünf Fragen; mindestens vier müssen richtig sein. Für den Levelabschluss gibt es 1000 Bonuspunkte.
 - **Einstellungen ⚙:** Fragensatz wechseln, eigenes JSON laden oder das Mathe-Labor öffnen.
 
 Bei einem Treffer oder Sturz erscheint **keine Quizfrage**. Stürze setzen Mario zum letzten sicheren Punkt zurück.
