@@ -66,3 +66,11 @@ h2 { font-size:clamp(11px,1.7vw,16px); line-height:1.6; text-align:center; margi
 .math-lab-link { margin: 8px 0 4px; font-family: Arial, sans-serif; }
 .math-lab-link a { display:inline-block; padding:10px 16px; border:2px solid #ffe36e; border-radius:8px; color:#ffe36e; font-weight:800; text-decoration:none; }
 .math-lab-link a:hover,.math-lab-link a:focus { background:#ffe36e; color:#222; }
+
+.graph-answer { display:flex; flex-direction:column; align-items:center; gap:5px; }
+.graph-answer canvas { width:min(100%,170px); height:auto; border-radius:6px; background:#fbfcff; }
+.graph-answer span { font-weight:800; }
+.slider-task { display:grid; gap:10px; padding:12px; border:1px solid #d7dfec; border-radius:10px; background:#f7f9fd; }
+.slider-task label { font-weight:700; }
+.slider-task output { font-size:1.35rem; font-weight:900; color:#2457a6; }
+.slider-task input[type=range] { width:100%; accent-color:#2457a6; }
