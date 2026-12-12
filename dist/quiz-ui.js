@@ -1,256 +1,126 @@
 (() => {
-  const $ = (s) => document.querySelector(s);
-  const panel = $('#quiz-panel');
-  const title = $('#quiz-title');
-  const prompt = $('#quiz-question');
-  const answers = $('#quiz-answers');
-  const feedback = $('#quiz-feedback');
-  const continueBtn = $('#quiz-continue');
-  const setSelect = $('#question-set');
-  const fileInput = $('#question-file');
-  const status = $('#question-status');
-  const typeLabel = $('#quiz-type');
-  const hintButton = $('#quiz-show-hint');
-  const hintBox = $('#quiz-hint');
-  let bank = null, pool = [], wrongPool = [], current = null, currentMario = null, answered = false;
-  let correctCount = 0, askedCount = 0;
-  let lifeMode = false, lifeSolved = false, learningEnergy = 10;
-
-  const labels = {
-    question: '❓ Quizfrage', quiz: '❓ Quizfrage', challenge: '🧩 Denkaufgabe',
-    fact: '⭐ Merkwissen', hint: '💡 Tipp'
-  };
-
-  function renderMath(element) {
-    if (window.renderMathInElement) {
-      window.renderMathInElement(element, {
-        delimiters: [
-          {left: '$$', right: '$$', display: true},
-          {left: '\\[', right: '\\]', display: true},
-          {left: '\\(', right: '\\)', display: false}
-        ],
-        throwOnError: false
-      });
-    }
+  const $=s=>document.querySelector(s), panel=$('#quiz-panel'), title=$('#quiz-title'), prompt=$('#quiz-question');
+  const answers=$('#quiz-answers'), feedback=$('#quiz-feedback'), nextBtn=$('#quiz-continue'), setSelect=$('#question-set');
+  const fileInput=$('#question-file'), status=$('#question-status'), typeLabel=$('#quiz-type'), hintButton=$('#quiz-show-hint'), hintBox=$('#quiz-hint');
+  let bank=null,pool=[],wrongPool=[],current=null,currentMario=null,answered=false,correctCount=0,askedCount=0;
+  let lifeMode=false,lifeSolved=false,superMode=false,sourceReward='question',currentCorrect=0;
+  const labels={question:'❓ Fragebox',quiz:'❓ Fragebox',challenge:'🌟 Superfrage',graph:'📈 Graphenfrage',slider:'🎚️ Parameter-Challenge'};
+  function math(el){if(window.renderMathInElement)window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
+  function normalize(d){if(Array.isArray(d.items))return d.items;if(Array.isArray(d.questions))return d.questions.map(q=>({...q,type:q.type||'question'}));throw Error('Keine items- oder questions-Liste gefunden.');}
+  const eligible=q=>['question','quiz','challenge','graph','slider'].includes(q.type||'question');
+  function validate(d){
+    if(!d||typeof d!=='object')throw Error('JSON muss ein Objekt sein.');
+    d.items=normalize(d);
+    d.items.forEach((q,i)=>{
+      const t=q.type||'question';
+      if(['question','quiz','challenge','graph'].includes(t)){
+        const a=t==='graph'?q.graphs:q.answers;
+        if(!q.question||!Array.isArray(a)||a.length<2||!Number.isInteger(q.correct)||q.correct<0||q.correct>=a.length)throw Error('Aufgabe '+(i+1)+' ist unvollständig.');
+      }else if(t==='slider'){
+        if(!q.question||!q.slider||typeof q.slider.correct!=='number')throw Error('Slider-Aufgabe '+(i+1)+' ist unvollständig.');
+      }else if(!['fact','hint'].includes(t)||!(q.content||q.text))throw Error('Lernbaustein '+(i+1)+' ist unvollständig.');
+    });return d;
   }
-
-  function normalizeItems(data) {
-    if (Array.isArray(data.items)) return data.items;
-    if (Array.isArray(data.questions)) {
-      return data.questions.map((q) => ({...q, type: q.type || 'question'}));
-    }
-    throw new Error('Keine items- oder questions-Liste gefunden.');
+  function updateScore(){
+    const m=currentMario;$('#quiz-score').textContent='♥ '+(m?m.hearts:3)+'   🟡 '+(m?m.coins:0)+'   ⭐ '+(m?m.score:0)+'   Richtig: '+correctCount+'/'+askedCount;
   }
-
-  function validBank(data) {
-    if (!data || typeof data !== 'object') throw new Error('Die JSON-Datei muss ein Objekt sein.');
-    const items = normalizeItems(data);
-    if (!items.length) throw new Error('Keine Lerninhalte gefunden.');
-    items.forEach((item, i) => {
-      const type = item.type || 'question';
-      if (!['question', 'quiz', 'challenge', 'fact', 'hint'].includes(type)) {
-        throw new Error(`Element ${i + 1}: unbekannter Typ "${type}".`);
+  function useBank(d,label){
+    bank=validate(d);pool=bank.items.filter(eligible);wrongPool=[];correctCount=0;askedCount=0;
+    title.textContent=bank.title||label||'Lernabenteuer';status.textContent=title.textContent+': '+pool.length+' Aufgaben geladen';updateScore();
+  }
+  async function loadSet(file){const r=await fetch('fragen/'+encodeURIComponent(file));if(!r.ok)throw Error('Fragensatz konnte nicht geladen werden.');useBank(await r.json(),file);}
+  async function manifest(){
+    try{const r=await fetch('fragen/index.json');if(!r.ok)throw Error();const d=await r.json();
+      (d.sets||[]).forEach(s=>{const o=document.createElement('option');o.value=s.file;o.textContent=s.title||s.file;setSelect.append(o);});
+      if(d.sets&&d.sets.length)await loadSet(d.sets[0].file);
+    }catch(e){status.textContent='Noch kein Fragensatz geladen – bitte JSON auswählen.';}
+  }
+  setSelect.addEventListener('change',()=>loadSet(setSelect.value).catch(e=>status.textContent=e.message));
+  fileInput.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{useBank(JSON.parse(await f.text()),f.name);}catch(err){status.textContent='JSON-Fehler: '+err.message;}});
+  function shuffle(a){const b=a.map((value,index)=>({value,index}));for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+  function choose(mode){
+    let candidates=bank.items.filter(eligible);
+    if(mode==='super'){const special=candidates.filter(q=>['challenge','graph','slider'].includes(q.type));if(special.length)candidates=special;}
+    const wi=wrongPool.findIndex(q=>candidates.includes(q));
+    if(wi>=0&&Math.random()<0.22)return wrongPool.splice(wi,1)[0];
+    let avail=pool.filter(q=>candidates.includes(q));
+    if(!avail.length){pool=candidates.slice();avail=pool;}
+    const q=avail[Math.floor(Math.random()*avail.length)];pool=pool.filter(x=>x!==q);
+    return q||candidates[Math.floor(Math.random()*candidates.length)];
+  }
+  function plot(canvas,s){
+    const c=canvas.getContext('2d'),w=170,h=104,L=20,R=164,T=8,B=88;canvas.width=w*2;canvas.height=h*2;c.scale(2,2);
+    const X=x=>L+(x+4)/8*(R-L),Y=y=>B-(y+5)/10*(B-T);
+    c.fillStyle='#fbfcff';c.fillRect(0,0,w,h);c.strokeStyle='#e3e8f0';c.lineWidth=.7;
+    for(let x=-4;x<=4;x++){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),B);c.stroke();}
+    for(let y=-4;y<=4;y+=2){c.beginPath();c.moveTo(L,Y(y));c.lineTo(R,Y(y));c.stroke();}
+    c.strokeStyle='#66738a';c.lineWidth=1.2;c.beginPath();c.moveTo(L,Y(0));c.lineTo(R,Y(0));c.moveTo(X(0),T);c.lineTo(X(0),B);c.stroke();
+    const fn=x=>s.kind==='quadratic'?s.a*x*x+s.b*x+s.c:s.m*x+s.b;c.strokeStyle='#2365c8';c.lineWidth=2.4;c.beginPath();let started=false;
+    for(let px=L;px<=R;px+=1.5){const x=-4+(px-L)/(R-L)*8,y=fn(x);if(y < -8||y>8){started=false;continue;}if(!started){c.moveTo(px,Y(y));started=true;}else c.lineTo(px,Y(y));}c.stroke();
+  }
+  function answer(index,button){
+    if(answered)return;answered=true;askedCount++;
+    [...answers.querySelectorAll('button')].forEach((b,i)=>{b.disabled=true;if(i===currentCorrect)b.classList.add('right');});
+    if(index===currentCorrect){
+      correctCount++;feedback.textContent='⭐ Richtig! '+(current.explanation||'Sehr gut!');feedback.className='quiz-feedback good';
+      if(lifeMode){lifeSolved=true;nextBtn.textContent='Weiter an dieser Stelle ▶';}
+      else if(currentMario){
+        currentMario.score=(currentMario.score||0)+(superMode?500:100);
+        if(sourceReward==='heart')currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);
+        if(superMode){currentMario.lives=2;currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);feedback.textContent+=' 🏆 Extra-Herz und Power-up!';}
       }
-      if (['question', 'quiz', 'challenge'].includes(type)) {
-        if (!item.question || !Array.isArray(item.answers) || item.answers.length < 2 ||
-            !Number.isInteger(item.correct) || item.correct < 0 || item.correct >= item.answers.length) {
-          throw new Error(`Element ${i + 1}: question, answers und gültiger correct-Index fehlen.`);
-        }
-      } else if (!(item.content || item.text)) {
-        throw new Error(`Element ${i + 1}: Für ${type} fehlt content.`);
-      }
-    });
-    data.items = items;
-    return data;
+    }else{
+      if(button)button.classList.add('wrong');feedback.textContent='Noch nicht ganz. '+(current.explanation||'Die richtige Lösung ist markiert.');feedback.className='quiz-feedback bad';
+      if(lifeMode){feedback.textContent+=' Beantworte eine weitere Lebensfrage.';nextBtn.textContent='Neue Lebensfrage';}
+      else if(!wrongPool.includes(current))wrongPool.push(current);
+    }
+    math(feedback);updateScore();nextBtn.hidden=false;
   }
-
-  function useBank(data, label) {
-    bank = validBank(data);
-    pool = [...bank.items];
-    wrongPool = [];
-    correctCount = 0;
-    askedCount = 0;
-    $('#quiz-score').textContent = 'Lernenergie: 10 | Richtig: 0 / 0';
-    title.textContent = bank.title || label || 'Lernabenteuer';
-    status.textContent = `${title.textContent}: ${pool.length} Lernbausteine geladen`;
+  function next(mode){
+    if(!bank){feedback.textContent='Bitte zuerst einen Fragensatz laden.';return;}
+    current=choose(mode);answered=false;currentCorrect=current.correct;
+    prompt.textContent=current.question||'';answers.replaceChildren();feedback.textContent='';feedback.className='quiz-feedback';
+    nextBtn.hidden=true;hintButton.hidden=!current.hint;hintBox.hidden=true;hintBox.textContent='';
+    typeLabel.textContent=labels[current.type||'question']||'❓ Frage';math(prompt);
+    if(current.type==='graph'){
+      const opts=shuffle(current.graphs);currentCorrect=opts.findIndex(o=>o.index===current.correct);
+      opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-answer graph-answer';const c=document.createElement('canvas');c.setAttribute('aria-label','Graph '+(i+1));const l=document.createElement('span');l.textContent='Graph '+String.fromCharCode(65+i);b.append(c,l);plot(c,o.value);b.addEventListener('click',()=>answer(i,b));answers.append(b);});return;
+    }
+    if(current.type==='slider'){
+      currentCorrect=0;const s=current.slider,w=document.createElement('div');w.className='slider-task';
+      const label=document.createElement('label');label.textContent=s.label||'Stelle den Wert ein';const out=document.createElement('output');out.textContent=Number(s.value).toLocaleString('de-DE');
+      const range=document.createElement('input');range.type='range';range.min=s.min;range.max=s.max;range.step=s.step;range.value=s.value;range.addEventListener('input',()=>out.textContent=Number(range.value).toLocaleString('de-DE'));
+      const check=document.createElement('button');check.type='button';check.className='quiz-answer';check.textContent='Wert prüfen';
+      check.addEventListener('click',()=>answer(Math.abs(Number(range.value)-s.correct)<=Number(s.tolerance||0.01)?0:1,check));
+      w.append(label,out,range,check);answers.append(w);return;
+    }
+    const opts=shuffle(current.answers||[]);currentCorrect=opts.findIndex(o=>o.index===current.correct);
+    opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-answer';b.textContent=o.value;math(b);b.addEventListener('click',()=>answer(i,b));answers.append(b);});
   }
-
-  async function loadManifest() {
-    try {
-      const res = await fetch('fragen/index.json');
-      if (!res.ok) throw new Error('Fragenliste nicht gefunden');
-      const manifest = await res.json();
-      for (const set of (manifest.sets || [])) {
-        const opt = document.createElement('option');
-        opt.value = set.file;
-        opt.textContent = set.title || set.file;
-        setSelect.append(opt);
-      }
-      if (manifest.sets && manifest.sets.length) await loadSet(manifest.sets[0].file);
-    } catch (e) {
-      status.textContent = 'Noch kein Fragensatz geladen – bitte JSON auswählen.';
-    }
-  }
-
-  async function loadSet(file) {
-    const res = await fetch(`fragen/${encodeURIComponent(file)}`);
-    if (!res.ok) throw new Error('Fragensatz konnte nicht geladen werden.');
-    useBank(await res.json(), file);
-  }
-
-  setSelect.addEventListener('change', () => loadSet(setSelect.value).catch(e => status.textContent = e.message));
-  fileInput.addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try { useBank(JSON.parse(await file.text()), file.name); }
-    catch (err) { status.textContent = `JSON-Fehler: ${err.message}`; }
+  hintButton.addEventListener('click',()=>{if(!current||!current.hint)return;hintBox.textContent=current.hint;hintBox.hidden=false;hintButton.hidden=true;math(hintBox);});
+  nextBtn.addEventListener('click',()=>{
+    if(lifeMode&&!lifeSolved){next('life');return;}
+    if(lifeMode&&currentMario&&currentMario.resumeAfterLifeQuestion)currentMario.resumeAfterLifeQuestion();
+    panel.hidden=true;window.__marioQuizPaused=false;currentMario=null;lifeMode=false;superMode=false;sourceReward='question';nextBtn.textContent='Weiter spielen ▶';
   });
-
-  function chooseNext() {
-    // Falsch beantwortete Quizfragen tauchen nach einigen anderen Lernbausteinen erneut auf.
-    if (wrongPool.length && (pool.length === 0 || (askedCount > 0 && askedCount % 4 === 0))) {
-      return wrongPool.shift();
-    }
-    if (!pool.length) {
-      if (wrongPool.length) return wrongPool.shift();
-      pool = [...bank.items];
-    }
-    return pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
-  }
-
-  function nextQuestion() {
-    if (!bank || !bank.items.length) {
-      feedback.textContent = 'Bitte zuerst einen gültigen Fragensatz laden.';
-      return;
-    }
-    if (lifeMode && bank) {
-      const lifePool = bank.items.filter(item => ['question', 'quiz', 'challenge'].includes(item.type || 'question'));
-      current = lifePool.length ? lifePool[Math.floor(Math.random() * lifePool.length)] : chooseNext();
-    } else current = chooseNext();
-    answered = false;
-    prompt.textContent = '';
-    answers.replaceChildren();
-    feedback.textContent = '';
-    feedback.className = 'quiz-feedback';
-    continueBtn.hidden = true;
-    hintButton.hidden = !current.hint || ['fact', 'hint'].includes(current.type);
-    hintBox.hidden = true;
-    hintBox.textContent = '';
-    typeLabel.textContent = labels[current.type || 'question'] || '🍄 Lernmoment';
-
-    if (['fact', 'hint'].includes(current.type)) {
-      prompt.textContent = current.title || (current.type === 'fact' ? 'Merke dir das!' : 'Ein kleiner Tipp');
-      const card = document.createElement('div');
-      card.className = 'learning-content';
-      card.textContent = current.content || current.text;
-      answers.append(card);
-      renderMath(prompt);
-      renderMath(card);
-      feedback.textContent = current.explanation || (current.type === 'fact' ? '⭐ Merke dir diesen Zusammenhang!' : '💡 Nutze den Hinweis bei der nächsten Aufgabe.');
-      feedback.className = 'learning-feedback';
-      continueBtn.hidden = false;
-      return;
-    }
-
-    prompt.textContent = current.question;
-    renderMath(prompt);
-    current.answers.forEach((answer, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'quiz-answer';
-      btn.textContent = answer;
-      renderMath(btn);
-      btn.addEventListener('click', () => answerQuestion(i, btn));
-      answers.append(btn);
-    });
-  }
-
-  function answerQuestion(index, button) {
-    if (answered) return;
-    answered = true;
-    askedCount++;
-    [...answers.children].forEach((b, i) => {
-      b.disabled = true;
-      if (i === current.correct) b.classList.add('right');
-    });
-    if (index === current.correct) {
-      correctCount++;
-      feedback.textContent = `⭐ Richtig! ${current.explanation || 'Sehr gut!'}`;
-      feedback.className = 'quiz-feedback good';
-      if (lifeMode) { lifeSolved = true; continueBtn.textContent = 'Weiter an dieser Stelle ▶'; }
-      else if (currentMario) currentMario.lives = 2;
-    } else {
-      button.classList.add('wrong');
-      feedback.textContent = `Noch nicht ganz. ${current.explanation || 'Schau dir die richtige Lösung an und versuche es später erneut.'}`;
-      feedback.className = 'quiz-feedback bad';
-      if (lifeMode) {
-        feedback.textContent += ' Beantworte eine Lebensfrage richtig, um an dieser Stelle weiterzumachen.';
-        continueBtn.textContent = 'Neue Lebensfrage';
-      } else if (current.type !== 'challenge' && !wrongPool.some(q => q.id === current.id)) wrongPool.push(current);
-    }
-    renderMath(feedback);
-    $('#quiz-score').textContent = `Lernenergie: ${learningEnergy} | Richtig: ${correctCount} / ${askedCount}`;
-    continueBtn.hidden = false;
-  }
-
-  hintButton.addEventListener('click', () => {
-    if (!current || !current.hint) return;
-    hintBox.textContent = current.hint;
-    hintBox.hidden = false;
-    hintButton.hidden = true;
-    renderMath(hintBox);
+  window.addEventListener('mario-quiz-question',e=>{
+    currentMario=e.detail&&e.detail.mario;sourceReward=(e.detail&&e.detail.rewardType)||'question';
+    lifeMode=false;superMode=false;window.__marioQuizPaused=true;panel.hidden=false;
+    title.textContent=sourceReward==='heart'?'❤️ Herzbox – verdiene ein Extra-Herz!':'Fragebox – knacke die Aufgabe!';next();
   });
-
-  continueBtn.addEventListener('click', () => {
-    if (lifeMode && !lifeSolved) {
-      nextQuestion();
-      return;
-    }
-    if (lifeMode && currentMario && currentMario.resumeAfterLifeQuestion) currentMario.resumeAfterLifeQuestion();
-    panel.hidden = true;
-    window.__marioQuizPaused = false;
-    currentMario = null;
-    lifeMode = false;
-    lifeSolved = false;
-    continueBtn.textContent = 'Weiter spielen ▶';
+  window.addEventListener('mario-life-question',e=>{
+    currentMario=e.detail&&e.detail.mario;lifeMode=true;superMode=false;lifeSolved=false;
+    window.__marioQuizPaused=true;panel.hidden=false;title.textContent='🛟 Lebensfrage – sichere deinen Weg!';nextBtn.textContent='Neue Lebensfrage';next('life');updateScore();
   });
-
-  window.addEventListener('mario-quiz-question', (e) => {
-    lifeMode = false; lifeSolved = false; continueBtn.textContent = 'Weiter spielen ▶';
-    currentMario = e.detail && e.detail.mario;
-    window.__marioQuizPaused = true;
-    panel.hidden = false;
-    nextQuestion();
+  window.addEventListener('mario-super-question',e=>{
+    currentMario=e.detail&&e.detail.mario;lifeMode=false;superMode=true;sourceReward='super';
+    window.__marioQuizPaused=true;panel.hidden=false;title.textContent='🏆 Superfrage freigeschaltet!';next();
   });
-
-  window.addEventListener('mario-life-question', (e) => {
-    currentMario = e.detail && e.detail.mario;
-    lifeMode = true;
-    lifeSolved = false;
-    learningEnergy = currentMario ? (currentMario.quizEnergy ?? learningEnergy) : learningEnergy;
-    window.__marioQuizPaused = true;
-    panel.hidden = false;
-    title.textContent = 'Lebensfrage – schaffe dir den Weg frei!';
-    typeLabel.textContent = 'LEBENSFRAGE';
-    continueBtn.textContent = 'Neue Lebensfrage';
-    nextQuestion();
+  window.addEventListener('mario-enemy-reward',e=>{currentMario=e.detail&&e.detail.mario||currentMario;updateScore();});
+  window.addEventListener('mario-coin-collected',e=>{
+    currentMario=e.detail&&e.detail.mario||currentMario;updateScore();
+    if(currentMario&&currentMario.coins>0&&currentMario.coins%5===0)window.dispatchEvent(new CustomEvent('mario-super-question',{detail:{mario:currentMario}}));
   });
-
-  window.addEventListener('mario-enemy-reward', (e) => {
-    const mario = e.detail && e.detail.mario;
-    learningEnergy = mario ? (mario.quizEnergy ?? Math.min(10, learningEnergy + 1)) : Math.min(10, learningEnergy + 1);
-    $('#quiz-score').textContent = `Lernenergie: ${learningEnergy} | Richtig: ${correctCount} / ${askedCount}`;
-  });
-
-  $('#quiz-start-demo').addEventListener('click', () => {
-    if (!bank) {
-      status.textContent = 'Bitte zuerst einen Fragensatz laden.';
-      return;
-    }
-    panel.hidden = false;
-    currentMario = null;
-    window.__marioQuizPaused = true;
-    nextQuestion();
-  });
-
-  loadManifest();
+  $('#quiz-start-demo').addEventListener('click',()=>{if(!bank){status.textContent='Bitte zuerst einen Fragensatz laden.';return;}currentMario=null;lifeMode=false;superMode=false;panel.hidden=false;window.__marioQuizPaused=true;title.textContent='Frage ausprobieren';next();});
+  manifest();
 })();
