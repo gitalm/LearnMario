@@ -43,7 +43,8 @@ export default class Display {
         backgroundFirstLayerImage.onload = function () {
             loadedSheets.add("backgroundLastLayer");
         }
-        level2BackgroundImage.onload = function () {
+        if (level2BackgroundImage.complete) loadedSheets.add("level2Background");
+        else level2BackgroundImage.onload = function () {
             loadedSheets.add("level2Background");
         }   
 
@@ -85,8 +86,10 @@ export default class Display {
         if (this.finishedLoading()) {
             if (game.level === 2) {
                 const bgWidth=800, offset=-(this.camera.pos.x/4.6 % bgWidth);
+                this.ctx.imageSmoothingEnabled=false;
                 this.ctx.drawImage(level2BackgroundImage,offset,0,bgWidth,457);
                 this.ctx.drawImage(level2BackgroundImage,offset+bgWidth,0,bgWidth,457);
+                this.ctx.imageSmoothingEnabled=true;
             } else this.ctx.drawImage(backgroundFirstLayerImage, -this.camera.pos.x / 4.6, 0);
             const backgroundSheet = this.spriteSheets.get("background");
 
