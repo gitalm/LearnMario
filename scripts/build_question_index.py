@@ -86,6 +86,16 @@ def main():
                     fail(f"{prefix}: 'correct' muss ein gültiger nullbasierter Antwortindex sein.")
                 if kind == "graph" and (not isinstance(item.get("graphs"), list) or len(item["graphs"]) < 2):
                     fail(f"{prefix}: 'graphs' braucht mindestens zwei Graphen.")
+            elif kind == "function":
+                function = item.get("function")
+                if not isinstance(item.get("question"), str) or not isinstance(function, dict):
+                    fail(f"{prefix}: 'function' braucht question und function-Daten.")
+                for parameter in ("m", "b"):
+                    values = function.get(parameter)
+                    if not isinstance(values, dict) or not all(key in values for key in ("min", "max", "step", "value", "correct")):
+                        fail(f"{prefix}: function.{parameter} benötigt min, max, step, value und correct.")
+                    if not all(isinstance(values[key], (int, float)) for key in ("min", "max", "step", "value", "correct")):
+                        fail(f"{prefix}: function.{parameter} Werte müssen Zahlen sein.")
             elif kind == "slider":
                 slider = item.get("slider")
                 if not isinstance(item.get("question"), str) or not isinstance(slider, dict):
