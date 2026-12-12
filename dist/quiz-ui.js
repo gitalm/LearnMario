@@ -91,7 +91,7 @@
       const label=document.createElement('label');label.textContent=s.label||'Stelle den Wert ein';const out=document.createElement('output');out.textContent=Number(s.value).toLocaleString('de-DE');
       const range=document.createElement('input');range.type='range';range.min=s.min;range.max=s.max;range.step=s.step;range.value=s.value;range.addEventListener('input',()=>out.textContent=Number(range.value).toLocaleString('de-DE'));
       const check=document.createElement('button');check.type='button';check.className='quiz-answer';check.textContent='Wert prüfen';
-      check.addEventListener('click',()=>answer(Math.abs(Number(range.value)-s.correct)<=Number(s.tolerance||0.01)?0:1,check));
+      check.addEventListener('click',()=>{const ok=Math.abs(Number(range.value)-s.correct)<=Number(s.tolerance||0.01);currentCorrect=ok?0:-1;answer(ok?0:1,check);});
       w.append(label,out,range,check);answers.append(w);return;
     }
     const opts=shuffle(current.answers||[]);currentCorrect=opts.findIndex(o=>o.index===current.correct);
