@@ -72,7 +72,7 @@ export default class Controller {
         window.addEventListener("keyup", e => this.handleEvent(e));
 
         // Pointer Events funktionieren mit Touch, Stift und Maus.
-        ["touch-input-left", "touch-input-right", "touch-input-jump", "touch-input-crouch", "touch-input-crouch"].forEach(id => {
+        ["touch-input-left", "touch-input-right", "touch-input-jump", "touch-input-crouch"].forEach(id => {
             const button = document.getElementById(id);
             if (!button) return;
 
