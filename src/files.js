@@ -1,4 +1,5 @@
 import backgroundAssets from "./imgs/background_assets.png";
+import level2Background from "./imgs/level2-background.jpg";
 import mario from "./imgs/mario.png";
 import enemies from "./imgs/enemies.png";
 import backgroundFirstLayer from "./imgs/background.png";
@@ -40,6 +41,9 @@ thanksImage.src = thanks;
 
 export const titleScreenImage = new Image();
 titleScreenImage.src = titleScreen;
+
+export const level2BackgroundImage = new Image();
+level2BackgroundImage.src = level2Background;
 
 export const backgroundFirstLayerImage = new Image();
 backgroundFirstLayerImage.src = backgroundFirstLayer;
