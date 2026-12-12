@@ -80,8 +80,8 @@ export default class Display {
 
     drawWorld(game){
         if (this.finishedLoading()) {
-            //draw first layer of background
-            this.ctx.drawImage(backgroundFirstLayerImage, -this.camera.pos.x / 4.6, 0);
+            if (game.level === 2) this.drawCastleBackdrop();
+            else this.ctx.drawImage(backgroundFirstLayerImage, -this.camera.pos.x / 4.6, 0);
             const backgroundSheet = this.spriteSheets.get("background");
 
             // only draw the tiles that the camera is viewing
@@ -98,6 +98,20 @@ export default class Display {
             
         }
     }
+    drawCastleBackdrop() {
+        const c=this.ctx,w=this.width,h=this.height,shift=this.camera.pos.x/4.6;
+        const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#39235f");sky.addColorStop(.55,"#e85b58");sky.addColorStop(1,"#ffb45c");
+        c.fillStyle=sky;c.fillRect(0,0,w,h);c.fillStyle="#ffd36a";c.beginPath();c.arc(130-shift*.25,112,42,0,Math.PI*2);c.fill();
+        const mountain=(points,color)=>{c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>{const px=x-shift*.18;if(i===0)c.moveTo(px,y);else c.lineTo(px,y);});c.closePath();c.fill();};
+        mountain([[-80,270],[70,125],[180,240],[310,100],[470,260],[620,145],[780,280],[850,400],[-80,400]],"#704c91");
+        mountain([[-60,310],[100,205],[220,285],[390,175],[550,300],[710,190],[850,310],[850,400],[-60,400]],"#392b61");
+        c.fillStyle="#172b3b";
+        for(let i=0;i<16;i++){const x=((i*73-shift*.55)%900+900)%900-80,y=270+(i%3)*18;c.fillRect(x-4,y,8,90);c.beginPath();c.moveTo(x,y-38);c.lineTo(x-23,y+8);c.lineTo(x+23,y+8);c.fill();}
+        const bx=560-shift*.35;c.fillStyle="#352747";c.fillRect(bx,150,150,135);c.fillRect(bx-18,135,42,32);c.fillRect(bx+120,128,42,39);
+        c.fillStyle="#59416f";c.fillRect(bx+8,160,134,115);c.fillStyle="#ffbf68";
+        [[bx+25,185],[bx+70,185],[bx+115,185],[bx+68,232]].forEach(([x,y])=>c.fillRect(x,y,12,22));
+    }
+
     finishedLoading(){ 
         return this.loadedSheets.has("background") && this.loadedSheets.has("backgroundLastLayer") && this.loadedSheets.has("mario") && this.loadedSheets.has("enemies") && this.loadedSheets.has("thanks") 
     }
