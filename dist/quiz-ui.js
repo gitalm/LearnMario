@@ -14,6 +14,7 @@
   const hintBox = $('#quiz-hint');
   let bank = null, pool = [], wrongPool = [], current = null, currentMario = null, answered = false;
   let correctCount = 0, askedCount = 0;
+  let lifeMode = false, lifeSolved = false, learningEnergy = 10;
 
   const labels = {
     question: '❓ Quizfrage', quiz: '❓ Quizfrage', challenge: '🧩 Denkaufgabe',
@@ -69,7 +70,7 @@
     wrongPool = [];
     correctCount = 0;
     askedCount = 0;
-    $('#quiz-score').textContent = 'Richtig: 0 / 0';
+    $('#quiz-score').textContent = 'Lernenergie: 10 | Richtig: 0 / 0';
     title.textContent = bank.title || label || 'Lernabenteuer';
     status.textContent = `${title.textContent}: ${pool.length} Lernbausteine geladen`;
   }
@@ -122,7 +123,10 @@
       feedback.textContent = 'Bitte zuerst einen gültigen Fragensatz laden.';
       return;
     }
-    current = chooseNext();
+    if (lifeMode && bank) {
+      const lifePool = bank.items.filter(item => ['question', 'quiz', 'challenge'].includes(item.type || 'question'));
+      current = lifePool.length ? lifePool[Math.floor(Math.random() * lifePool.length)] : chooseNext();
+    } else current = chooseNext();
     answered = false;
     prompt.textContent = '';
     answers.replaceChildren();
@@ -172,15 +176,19 @@
       correctCount++;
       feedback.textContent = `⭐ Richtig! ${current.explanation || 'Sehr gut!'}`;
       feedback.className = 'quiz-feedback good';
-      if (currentMario) currentMario.lives = 2;
+      if (lifeMode) { lifeSolved = true; continueBtn.textContent = 'Weiter an dieser Stelle ▶'; }
+      else if (currentMario) currentMario.lives = 2;
     } else {
       button.classList.add('wrong');
       feedback.textContent = `Noch nicht ganz. ${current.explanation || 'Schau dir die richtige Lösung an und versuche es später erneut.'}`;
       feedback.className = 'quiz-feedback bad';
-      if (current.type !== 'challenge' && !wrongPool.some(q => q.id === current.id)) wrongPool.push(current);
+      if (lifeMode) {
+        feedback.textContent += ' Beantworte eine Lebensfrage richtig, um an dieser Stelle weiterzumachen.';
+        continueBtn.textContent = 'Neue Lebensfrage';
+      } else if (current.type !== 'challenge' && !wrongPool.some(q => q.id === current.id)) wrongPool.push(current);
     }
     renderMath(feedback);
-    $('#quiz-score').textContent = `Richtig: ${correctCount} / ${askedCount}`;
+    $('#quiz-score').textContent = `Lernenergie: ${learningEnergy} | Richtig: ${correctCount} / ${askedCount}`;
     continueBtn.hidden = false;
   }
 
@@ -193,16 +201,44 @@
   });
 
   continueBtn.addEventListener('click', () => {
+    if (lifeMode && !lifeSolved) {
+      nextQuestion();
+      return;
+    }
+    if (lifeMode && currentMario && currentMario.resumeAfterLifeQuestion) currentMario.resumeAfterLifeQuestion();
     panel.hidden = true;
     window.__marioQuizPaused = false;
     currentMario = null;
+    lifeMode = false;
+    lifeSolved = false;
+    continueBtn.textContent = 'Weiter spielen ▶';
   });
 
   window.addEventListener('mario-quiz-question', (e) => {
+    lifeMode = false; lifeSolved = false; continueBtn.textContent = 'Weiter spielen ▶';
     currentMario = e.detail && e.detail.mario;
     window.__marioQuizPaused = true;
     panel.hidden = false;
     nextQuestion();
+  });
+
+  window.addEventListener('mario-life-question', (e) => {
+    currentMario = e.detail && e.detail.mario;
+    lifeMode = true;
+    lifeSolved = false;
+    learningEnergy = currentMario ? (currentMario.quizEnergy ?? learningEnergy) : learningEnergy;
+    window.__marioQuizPaused = true;
+    panel.hidden = false;
+    title.textContent = 'Lebensfrage – schaffe dir den Weg frei!';
+    typeLabel.textContent = 'LEBENSFRAGE';
+    continueBtn.textContent = 'Neue Lebensfrage';
+    nextQuestion();
+  });
+
+  window.addEventListener('mario-enemy-reward', (e) => {
+    const mario = e.detail && e.detail.mario;
+    learningEnergy = mario ? (mario.quizEnergy ?? Math.min(10, learningEnergy + 1)) : Math.min(10, learningEnergy + 1);
+    $('#quiz-score').textContent = `Lernenergie: ${learningEnergy} | Richtig: ${correctCount} / ${askedCount}`;
   });
 
   $('#quiz-start-demo').addEventListener('click', () => {
