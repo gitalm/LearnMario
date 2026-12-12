@@ -37,10 +37,11 @@ export default class Game {
         this.checkEnemyCollision = this.checkEnemyCollision.bind(this);
         this.checkShellCollision = this.checkShellCollision.bind(this);
         this.setTilemapLayer();
-        window.addEventListener("mario-final-test-passed", () => {
+        window.addEventListener("mario-final-test-passed", (event) => {
             this.goalDoor.open = true;
-            this.goalDoor.needsReentry = true;
             this.goalDoor.testStarted = false;
+            // Der bestandene Abschlusstest beendet das Level sofort – kein Rückweg zur Tür.
+            this.goalDoor.finish((event.detail && event.detail.mario) || this.mario);
         });
         window.addEventListener("mario-enemy-reward", (event) => {
             const reward = event.detail || {};
