@@ -46,3 +46,11 @@ GitHub Actions prüft die Fragen, baut das Spiel und veröffentlicht den Inhalt 
 ## Credits
 
 Basierend auf [Super-Mario-World von jipham510](https://github.com/jipham510/Super-Mario-World).
+
+
+## Zwei Level
+
+- **Level 1:** bisherige Wiesenwelt mit 500-Punkte-Ziel.
+- **Level 2:** Burgruinen bei Abendrot, steinerne Laufwege und Plattformen, mehrere Sprunglücken sowie dichter platzierte Gegner. Das Ziel liegt bei 800 Punkten.
+- Nach dem Abschlusstest und dem Durchschreiten der Tür gibt es eine kurze Sternenanimation. Nach Level 1 führt die Abschlusskarte direkt zu Level 2.
+- Level 2 kann zum Testen auch direkt mit `?level=2` aufgerufen werden.
