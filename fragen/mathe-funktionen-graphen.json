@@ -1,0 +1,293 @@
+{
+  "id": "mathe-funktionen-graphen",
+  "title": "Mathematik – Funktionen und Graphen",
+  "subject": "Mathematik",
+  "grade": "Sekundarstufe I / II",
+  "description": "Wiederholung zu linearen und quadratischen Funktionen sowie Ableitungen – mit Graphenauswahl und Schiebereglern.",
+  "items": [
+    {
+      "id": "lin-01",
+      "type": "question",
+      "topic": "linear",
+      "question": "Was beschreibt bei f(x) = 2x + 3 die Zahl 2?",
+      "answers": [
+        "Den y-Achsenabschnitt",
+        "Die Steigung",
+        "Die Nullstelle",
+        "Den x-Wert des Scheitelpunkts"
+      ],
+      "correct": 1,
+      "explanation": "Die Steigung m = 2 gibt an: Wenn x um 1 wächst, wächst f(x) um 2."
+    },
+    {
+      "id": "lin-02",
+      "type": "question",
+      "topic": "linear",
+      "question": "Wo schneidet f(x) = −3x + 4 die y-Achse?",
+      "answers": [
+        "Bei y = −3",
+        "Bei y = 4",
+        "Bei x = 4",
+        "Bei y = 0"
+      ],
+      "correct": 1,
+      "explanation": "Der y-Achsenabschnitt ist b = 4."
+    },
+    {
+      "id": "lin-03",
+      "type": "graph",
+      "topic": "linear",
+      "question": "Welcher Graph gehört zu f(x) = 2x + 1?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": -1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Gesucht ist eine steigende Gerade mit Steigung 2 und y-Achsenabschnitt 1."
+    },
+    {
+      "id": "lin-04",
+      "type": "slider",
+      "topic": "linear",
+      "question": "Stelle die Steigung m der Funktion f(x) = 3x − 2 ein.",
+      "slider": {
+        "label": "Steigung m",
+        "min": -4,
+        "max": 4,
+        "step": 0.1,
+        "value": 0,
+        "correct": 3,
+        "tolerance": 0.05
+      },
+      "explanation": "In f(x) = mx + b ist der Faktor vor x die Steigung. Hier gilt m = 3."
+    },
+    {
+      "id": "lin-05",
+      "type": "question",
+      "topic": "linear",
+      "question": "Eine Gerade fällt von links nach rechts. Was gilt für ihre Steigung?",
+      "answers": [
+        "m ist positiv",
+        "m ist negativ",
+        "m ist null",
+        "m ist immer 1"
+      ],
+      "correct": 1,
+      "explanation": "Eine fallende Gerade hat eine negative Steigung."
+    },
+    {
+      "id": "quad-01",
+      "type": "question",
+      "topic": "quadratic",
+      "question": "Wie ist die Parabel f(x) = 2x² geöffnet?",
+      "answers": [
+        "Nach unten",
+        "Nach oben",
+        "Sie ist eine Gerade",
+        "Sie ist parallel zur y-Achse verschoben"
+      ],
+      "correct": 1,
+      "explanation": "Bei a > 0 ist die Parabel nach oben geöffnet."
+    },
+    {
+      "id": "quad-02",
+      "type": "graph",
+      "topic": "quadratic",
+      "question": "Welcher Graph passt zu f(x) = −x² + 2?",
+      "graphs": [
+        {
+          "kind": "quadratic",
+          "a": -1,
+          "b": 0,
+          "c": 2
+        },
+        {
+          "kind": "quadratic",
+          "a": 1,
+          "b": 0,
+          "c": 2
+        },
+        {
+          "kind": "quadratic",
+          "a": -1,
+          "b": 0,
+          "c": -2
+        },
+        {
+          "kind": "quadratic",
+          "a": -0.5,
+          "b": 0,
+          "c": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Parabel ist nach unten geöffnet und schneidet die y-Achse bei 2."
+    },
+    {
+      "id": "quad-03",
+      "type": "slider",
+      "topic": "quadratic",
+      "question": "Stelle a so ein, dass f(x) = ax² + 1 nach unten geöffnet ist. Wähle a = −1.",
+      "slider": {
+        "label": "Faktor a",
+        "min": -2,
+        "max": 2,
+        "step": 0.1,
+        "value": 1,
+        "correct": -1,
+        "tolerance": 0.05
+      },
+      "explanation": "Ein negativer Faktor a bedeutet: Die Parabel ist nach unten geöffnet."
+    },
+    {
+      "id": "quad-04",
+      "type": "question",
+      "topic": "quadratic",
+      "question": "Was bewirkt c in f(x) = ax² + bx + c?",
+      "answers": [
+        "Es ist der y-Achsenabschnitt",
+        "Es bestimmt allein die Öffnungsrichtung",
+        "Es ist immer die Nullstelle",
+        "Es ist die Steigung"
+      ],
+      "correct": 0,
+      "explanation": "Für x = 0 gilt f(0) = c. Deshalb ist c der y-Achsenabschnitt."
+    },
+    {
+      "id": "der-01",
+      "type": "question",
+      "topic": "derivative",
+      "question": "Was gibt die Ableitung f'(x) an?",
+      "answers": [
+        "Den Funktionswert",
+        "Die Steigung der Tangente an f an der Stelle x",
+        "Den Flächeninhalt unter dem Graphen",
+        "Den y-Achsenabschnitt"
+      ],
+      "correct": 1,
+      "explanation": "Die Ableitung beschreibt die momentane Änderungsrate beziehungsweise Tangentensteigung."
+    },
+    {
+      "id": "der-02",
+      "type": "question",
+      "topic": "derivative",
+      "question": "An welcher Stelle hat f'(x) eine Nullstelle?",
+      "answers": [
+        "Dort, wo f eine waagerechte Tangente besitzt",
+        "Immer am y-Achsenabschnitt",
+        "Dort, wo f maximal steil ist",
+        "Immer bei x = 0"
+      ],
+      "correct": 0,
+      "explanation": "Eine Nullstelle der Ableitung bedeutet, dass die Tangente an f dort waagerecht ist."
+    },
+    {
+      "id": "der-03",
+      "type": "slider",
+      "topic": "derivative",
+      "question": "Für f(x) = x² − 2x gilt f'(x) = 2x − 2. Stelle die Steigung bei x = 2 ein.",
+      "slider": {
+        "label": "Steigung f'(2)",
+        "min": -4,
+        "max": 6,
+        "step": 0.1,
+        "value": 0,
+        "correct": 2,
+        "tolerance": 0.05
+      },
+      "explanation": "f'(2) = 2 · 2 − 2 = 2."
+    },
+    {
+      "id": "der-04",
+      "type": "graph",
+      "topic": "derivative",
+      "question": "f(x) = x². Welche Funktion ist die Ableitung?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "b": 0
+        },
+        {
+          "kind": "quadratic",
+          "a": 2,
+          "b": 0,
+          "c": 0
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 0
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung von x² ist f'(x) = 2x. Deshalb ist der Ableitungsgraph eine Gerade durch den Ursprung mit Steigung 2."
+    },
+    {
+      "id": "der-05",
+      "type": "question",
+      "topic": "derivative",
+      "question": "Eine Funktion steigt in einem Bereich. Was gilt dort für ihre Ableitung?",
+      "answers": [
+        "f'(x) ist positiv",
+        "f'(x) ist negativ",
+        "f'(x) ist immer null",
+        "f'(x) ist gleich f(x)"
+      ],
+      "correct": 0,
+      "explanation": "Wo die Funktion steigt, ist die Tangentensteigung positiv und damit f'(x) > 0."
+    },
+    {
+      "id": "mix-01",
+      "type": "challenge",
+      "topic": "gemischt",
+      "question": "Eine Gerade geht durch P(0|−2) und Q(2|4). Wie groß ist ihre Steigung?",
+      "answers": [
+        "m = 2",
+        "m = 3",
+        "m = −3",
+        "m = 6"
+      ],
+      "correct": 1,
+      "explanation": "m = (4 − (−2)) / (2 − 0) = 6 / 2 = 3.",
+      "hint": "Nutze m = Δy / Δx."
+    },
+    {
+      "id": "mix-02",
+      "type": "challenge",
+      "topic": "gemischt",
+      "question": "Eine Parabel hat den Scheitelpunkt S(0|−3) und ist nach oben geöffnet. Welche Funktion passt?",
+      "answers": [
+        "f(x) = x² − 3",
+        "f(x) = −x² − 3",
+        "f(x) = x² + 3",
+        "f(x) = 2x − 3"
+      ],
+      "correct": 0,
+      "explanation": "Der Scheitelpunkt liegt bei (0|−3), und a > 0. Daher passt f(x) = x² − 3."
+    }
+  ]
+}
