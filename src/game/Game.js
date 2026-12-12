@@ -192,7 +192,7 @@ export default class Game {
     }
     removeEnemies() {
         this.objects.forEach( object => {
-            if (object !== this.mario) this.objects.delete(object);
+            if (object !== this.mario && object !== this.goalDoor) this.objects.delete(object);
         })
     }
     setTile(x, y, tile){
