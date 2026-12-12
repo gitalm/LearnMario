@@ -37,7 +37,12 @@
   }
   setSelect.addEventListener('change',()=>loadSet(setSelect.value).catch(e=>status.textContent=e.message));
   fileInput.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{useBank(JSON.parse(await f.text()),f.name);}catch(err){status.textContent='JSON-Fehler: '+err.message;}});
-  function shuffle(a){const b=a.map((value,index)=>({value,index}));for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+  function shuffle(a, correctIndex){
+    const b=a.map((value,index)=>({value,index}));
+    for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
+    if(b.length>1 && b.findIndex(o=>o.index===correctIndex)===0){const j=1+Math.floor(Math.random()*(b.length-1));[b[0],b[j]]=[b[j],b[0]];}
+    return b;
+  }
   function choose(mode){
     let candidates=bank.items.filter(eligible);
     if(mode==='super'){const special=candidates.filter(q=>['challenge','graph','slider'].includes(q.type));if(special.length)candidates=special;}
@@ -66,7 +71,7 @@
       if(lifeMode){lifeSolved=true;nextBtn.textContent='Weiter an dieser Stelle ▶';}
       else if(currentMario){
         currentMario.score=(currentMario.score||0)+(superMode?500:100);
-        if(sourceReward==='heart')currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);
+        if(sourceReward==='heart'){currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);feedback.textContent+=' ❤️ Ein Herz eingesammelt!';}
         if(superMode){currentMario.lives=2;currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);feedback.textContent+=' 🏆 Extra-Herz und Power-up!';}
       }
     }else{
@@ -83,7 +88,7 @@
     nextBtn.hidden=true;hintButton.hidden=!current.hint;hintBox.hidden=true;hintBox.textContent='';
     typeLabel.textContent=labels[current.type||'question']||'❓ Frage';math(prompt);
     if(current.type==='graph'){
-      const opts=shuffle(current.graphs);currentCorrect=opts.findIndex(o=>o.index===current.correct);
+      const opts=shuffle(current.graphs,current.correct);currentCorrect=opts.findIndex(o=>o.index===current.correct);
       opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-answer graph-answer';const c=document.createElement('canvas');c.setAttribute('aria-label','Graph '+(i+1));const l=document.createElement('span');l.textContent='Graph '+String.fromCharCode(65+i);b.append(c,l);plot(c,o.value);b.addEventListener('click',()=>answer(i,b));answers.append(b);});return;
     }
     if(current.type==='slider'){
@@ -94,7 +99,7 @@
       check.addEventListener('click',()=>{const ok=Math.abs(Number(range.value)-s.correct)<=Number(s.tolerance||0.01);currentCorrect=ok?0:-1;answer(ok?0:1,check);});
       w.append(label,out,range,check);answers.append(w);return;
     }
-    const opts=shuffle(current.answers||[]);currentCorrect=opts.findIndex(o=>o.index===current.correct);
+    const opts=shuffle(current.answers||[],current.correct);currentCorrect=opts.findIndex(o=>o.index===current.correct);
     opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-answer';b.textContent=o.value;math(b);b.addEventListener('click',()=>answer(i,b));answers.append(b);});
   }
   hintButton.addEventListener('click',()=>{if(!current||!current.hint)return;hintBox.textContent=current.hint;hintBox.hidden=false;hintButton.hidden=true;math(hintBox);});
