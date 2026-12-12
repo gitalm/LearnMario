@@ -120,7 +120,6 @@
   window.addEventListener('mario-enemy-reward',e=>{currentMario=e.detail&&e.detail.mario||currentMario;updateScore();});
   window.addEventListener('mario-coin-collected',e=>{
     currentMario=e.detail&&e.detail.mario||currentMario;updateScore();
-    if(currentMario&&currentMario.coins>0&&currentMario.coins%5===0)window.dispatchEvent(new CustomEvent('mario-super-question',{detail:{mario:currentMario}}));
   });
   $('#quiz-start-demo').addEventListener('click',()=>{if(!bank){status.textContent='Bitte zuerst einen Fragensatz laden.';return;}currentMario=null;superMode=false;panel.hidden=false;window.__marioQuizPaused=true;title.textContent='Frage ausprobieren';next();});
   manifest();
