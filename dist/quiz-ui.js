@@ -3,7 +3,7 @@
   const answers=$('#quiz-answers'), feedback=$('#quiz-feedback'), nextBtn=$('#quiz-continue'), setSelect=$('#question-set');
   const fileInput=$('#question-file'), status=$('#question-status'), typeLabel=$('#quiz-type'), hintButton=$('#quiz-show-hint'), hintBox=$('#quiz-hint');
   let bank=null,pool=[],wrongPool=[],current=null,currentMario=null,answered=false,correctCount=0,askedCount=0;
-  let lifeMode=false,lifeSolved=false,superMode=false,sourceReward='question',currentCorrect=0;
+  let superMode=false,sourceReward='question',currentCorrect=0;
   const labels={question:'❓ Fragebox',quiz:'❓ Fragebox',challenge:'🌟 Superfrage',graph:'📈 Graphenfrage',slider:'🎚️ Parameter-Challenge'};
   function math(el){if(window.renderMathInElement)window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
   function normalize(d){if(Array.isArray(d.items))return d.items;if(Array.isArray(d.questions))return d.questions.map(q=>({...q,type:q.type||'question'}));throw Error('Keine items- oder questions-Liste gefunden.');}
@@ -72,16 +72,14 @@
     [...answers.querySelectorAll('button')].forEach((b,i)=>{b.disabled=true;if(i===currentCorrect)b.classList.add('right');});
     if(index===currentCorrect){
       correctCount++;feedback.textContent='⭐ Richtig! '+(current.explanation||'Sehr gut!');feedback.className='quiz-feedback good';
-      if(lifeMode){lifeSolved=true;nextBtn.textContent='Weiter an dieser Stelle ▶';}
-      else if(currentMario){
+      if(currentMario){
         currentMario.score=(currentMario.score||0)+(superMode?500:100);
         if(sourceReward==='heart'){currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);feedback.textContent+=' ❤️ Ein Herz eingesammelt!';}
         if(superMode){currentMario.lives=2;currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);feedback.textContent+=' 🏆 Extra-Herz und Power-up!';}
       }
     }else{
       if(button)button.classList.add('wrong');feedback.textContent='Noch nicht ganz. '+(current.explanation||'Die richtige Lösung ist markiert.');feedback.className='quiz-feedback bad';
-      if(lifeMode){feedback.textContent+=' Beantworte eine weitere Lebensfrage.';nextBtn.textContent='Neue Lebensfrage';}
-      else if(!wrongPool.includes(current))wrongPool.push(current);
+      if(!wrongPool.includes(current))wrongPool.push(current);
     }
     math(feedback);updateScore();nextBtn.hidden=false;
   }
@@ -108,21 +106,15 @@
   }
   hintButton.addEventListener('click',()=>{if(!current||!current.hint)return;hintBox.textContent=current.hint;hintBox.hidden=false;hintButton.hidden=true;math(hintBox);});
   nextBtn.addEventListener('click',()=>{
-    if(lifeMode&&!lifeSolved){next('life');return;}
-    if(lifeMode&&currentMario&&currentMario.resumeAfterLifeQuestion)currentMario.resumeAfterLifeQuestion();
-    panel.hidden=true;window.__marioQuizPaused=false;currentMario=null;lifeMode=false;superMode=false;sourceReward='question';nextBtn.textContent='Weiter spielen ▶';
+    panel.hidden=true;window.__marioQuizPaused=false;currentMario=null;superMode=false;sourceReward='question';nextBtn.textContent='Weiter spielen ▶';
   });
   window.addEventListener('mario-quiz-question',e=>{
     currentMario=e.detail&&e.detail.mario;sourceReward=(e.detail&&e.detail.rewardType)||'question';
-    lifeMode=false;superMode=false;window.__marioQuizPaused=true;panel.hidden=false;
+    superMode=false;window.__marioQuizPaused=true;panel.hidden=false;
     title.textContent=sourceReward==='heart'?'❤️ Herzbox – verdiene ein Extra-Herz!':'Fragebox – knacke die Aufgabe!';next();
   });
-  window.addEventListener('mario-life-question',e=>{
-    currentMario=e.detail&&e.detail.mario;lifeMode=true;superMode=false;lifeSolved=false;
-    window.__marioQuizPaused=true;panel.hidden=false;title.textContent='🛟 Lebensfrage – sichere deinen Weg!';nextBtn.textContent='Neue Lebensfrage';next('life');updateScore();
-  });
   window.addEventListener('mario-super-question',e=>{
-    currentMario=e.detail&&e.detail.mario;lifeMode=false;superMode=true;sourceReward='super';
+    currentMario=e.detail&&e.detail.mario;superMode=true;sourceReward='super';
     window.__marioQuizPaused=true;panel.hidden=false;title.textContent='🏆 Superfrage freigeschaltet!';next();
   });
   window.addEventListener('mario-enemy-reward',e=>{currentMario=e.detail&&e.detail.mario||currentMario;updateScore();});
@@ -130,6 +122,6 @@
     currentMario=e.detail&&e.detail.mario||currentMario;updateScore();
     if(currentMario&&currentMario.coins>0&&currentMario.coins%5===0)window.dispatchEvent(new CustomEvent('mario-super-question',{detail:{mario:currentMario}}));
   });
-  $('#quiz-start-demo').addEventListener('click',()=>{if(!bank){status.textContent='Bitte zuerst einen Fragensatz laden.';return;}currentMario=null;lifeMode=false;superMode=false;panel.hidden=false;window.__marioQuizPaused=true;title.textContent='Frage ausprobieren';next();});
+  $('#quiz-start-demo').addEventListener('click',()=>{if(!bank){status.textContent='Bitte zuerst einen Fragensatz laden.';return;}currentMario=null;superMode=false;panel.hidden=false;window.__marioQuizPaused=true;title.textContent='Frage ausprobieren';next();});
   manifest();
 })();
