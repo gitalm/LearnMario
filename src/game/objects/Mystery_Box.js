@@ -66,9 +66,28 @@ export default class MysteryBox extends GameObject {
         const x = this.pos.x - camera.pos.x, y = this.pos.y - camera.pos.y;
         spriteSheets.get("background").draw(this.frame, ctx, x, y);
         if (!this.hit) {
-            ctx.save(); ctx.font = "bold 17px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-            ctx.fillStyle = "#fff"; ctx.shadowColor = "#573400"; ctx.shadowBlur = 2;
-            ctx.fillText(this.tile.item === "heart" ? "♥" : "?", x + 14.5, y + 14); ctx.restore();
+            ctx.save();
+            if (this.tile.item === "heart") {
+                ctx.fillStyle = "#e53935";
+                ctx.fillRect(x + 2, y + 2, 25, 25);
+                ctx.strokeStyle = "#7f1010";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x + 2, y + 2, 25, 25);
+                ctx.font = "bold 19px sans-serif";
+                ctx.fillStyle = "#fff";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("♥", x + 14.5, y + 14);
+            } else {
+                ctx.font = "bold 17px sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = "#fff";
+                ctx.shadowColor = "#573400";
+                ctx.shadowBlur = 2;
+                ctx.fillText("?", x + 14.5, y + 14);
+            }
+            ctx.restore();
         }
     }
 }
