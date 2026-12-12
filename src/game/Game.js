@@ -60,7 +60,10 @@ export default class Game {
             object.lastPos.y = object.pos.y;
             object.pos.x += object.vel.x * deltaTime;
             this.tileCollision.checkX(object);
-            
+
+            // Vor jedem vertikalen Physikschritt gilt ein Objekt zunächst als in der Luft.
+            // Eine erfolgreiche Bodenkollision setzt isGrounded in checkY() wieder auf true.
+            object.isGrounded = false;
             object.vel.y += this.gravity;
             object.pos.y += object.vel.y * deltaTime;
             this.tileCollision.checkY(object);
