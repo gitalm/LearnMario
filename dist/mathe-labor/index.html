@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172033">
+  <title>Mathe-Labor – LearnMario</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../">← Zurück zu LearnMario</a>
+    <div><p class="eyebrow">LEARNMARIO · ENTDECKEN STATT AUSWENDIG LERNEN</p><h1>📈 Mathe-Labor</h1>
+    <p>Verändere die Parameter und beobachte, wie sich die Graphen verändern.</p></div>
+  </header>
+  <main>
+    <section class="toolbar" aria-label="Themenauswahl">
+      <label for="topic">Thema</label>
+      <select id="topic"></select>
+      <button id="reset" type="button">↺ Zurücksetzen</button>
+    </section>
+    <section class="workspace">
+      <div class="graph-card">
+        <div class="graph-heading"><div><h2 id="graph-title">Lineare Funktionen</h2><p id="graph-description"></p></div><span class="live">INTERAKTIV</span></div>
+        <canvas id="plot" role="img" aria-label="Koordinatensystem mit Funktionsgraphen"></canvas>
+        <div id="legend" class="legend"></div>
+      </div>
+      <aside class="controls-card">
+        <h2>Parameter verändern</h2>
+        <div id="controls"></div>
+        <div class="hint" id="hint"></div>
+      </aside>
+    </section>
+    <section class="explain">
+      <h2>🔎 Was kannst du entdecken?</h2>
+      <p id="learning"></p>
+      <p class="note">Tipp: Bewege die Regler langsam und beschreibe, was sich verändert. Die Graphen werden direkt neu gezeichnet.</p>
+    </section>
+  </main>
+  <footer>LearnMario · Mathe-Labor · Funktioniert auch auf Smartphone und Tablet</footer>
+  <script src="graph.js"></script>
+</body>
+</html>
