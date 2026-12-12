@@ -38,15 +38,14 @@ export default class Mario extends GameObject {
         this.behaviors.forEach(behavior => {
             behavior.update(this, deltaTime); //takes in object and deltaTime
         })
-        // Nur echte Bodenkontakte sichern: in der Luft darf der Rückkehrpunkt
-        // nicht weiter nach unten wandern.
-        if (this.isGrounded && this.pos.y < 400) {
+        // Nur echte Landungen sichern. Game setzt isGrounded vor jedem
+        // neuen Physikschritt zurück; so wandert der Rückkehrpunkt nie in die Luft.
+        if (this.isGrounded && this.vel.y === 0 && this.pos.y < 400 && this.status !== "ignoreCollisions") {
             this.safePosition = { x: Math.max(0, this.pos.x), y: this.pos.y };
         }
 
-        // Stürze lösen keine Quizfrage aus. Mario wird an den letzten sicheren
-        // Punkt zurückgesetzt und kann unmittelbar weiterspielen.
-        if (this.pos.y > 460) {
+        // Stürze in Level-Lücken beenden das Spiel nicht: zum letzten Bodenpunkt zurück.
+        if (this.pos.y > 460 && this.hearts > 0 && this.lives > 0) {
             const safe = this.safePosition || { x: 0, y: 250 };
             this.pos.set(Math.max(0, safe.x), safe.y);
             this.lastPos.set(this.pos.x, this.pos.y);
