@@ -189,6 +189,13 @@ export default class Mario extends GameObject {
             this.lives = 1;
         }
         this.hearts = Math.max(0, (this.hearts === undefined ? 3 : this.hearts) - 1);
+        if (this.hearts === 0) {
+            this.lives = 0;
+            this.vel.x = 0;
+            this.frame = "lose";
+            this.jumpOnLose.start();
+            return;
+        }
         this.invinciblity = true;
         this.invincible.start();
     }
