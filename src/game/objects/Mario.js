@@ -38,12 +38,24 @@ export default class Mario extends GameObject {
         this.behaviors.forEach(behavior => {
             behavior.update(this, deltaTime); //takes in object and deltaTime
         })
-        if (this.isGrounded && this.pos.y < 400) this.safePosition = { x: this.pos.x, y: this.pos.y };
-        // Stürze lösen keine Quizfrage aus: Mario kehrt zum letzten sicheren Punkt zurück.
-        if (this.pos.y > 400) {
-            this.pos.set(this.safePosition.x, this.safePosition.y);
+        // Nur echte Bodenkontakte sichern: in der Luft darf der Rückkehrpunkt
+        // nicht weiter nach unten wandern.
+        if (this.isGrounded && this.pos.y < 400) {
+            this.safePosition = { x: Math.max(0, this.pos.x), y: this.pos.y };
+        }
+
+        // Stürze lösen keine Quizfrage aus. Mario wird an den letzten sicheren
+        // Punkt zurückgesetzt und kann unmittelbar weiterspielen.
+        if (this.pos.y > 460) {
+            const safe = this.safePosition || { x: 0, y: 250 };
+            this.pos.set(Math.max(0, safe.x), safe.y);
+            this.lastPos.set(this.pos.x, this.pos.y);
             this.vel.x = 0;
             this.vel.y = 0;
+            this.isGrounded = true;
+            this.status = "idle";
+            this.visible = true;
+            this.frame = this.facing === "left" ? "idleLeft" : "idleRight";
         }
         this.decideFrame(totalTime);
         if (this.invinciblity && this.lives === 1 && this.invincible.duration > 0.22) {
