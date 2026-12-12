@@ -14,6 +14,9 @@ export default class Mario extends GameObject {
         this.height = 40;
         this.lives = 1;
         this.quizEnergy = 10;
+        this.hearts = 3;
+        this.coins = 0;
+        this.score = 0;
         this.quizQuestionPending = false;
         this.safePosition = { x: 0, y: 250 };
         this.invinciblity = false;
