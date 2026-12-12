@@ -167,7 +167,7 @@
     },
     {
       "id": "lf-09",
-      "type": "graph",
+      "type": "question",
       "topic": "funktion-zu-graph",
       "question": "Welche Funktionsgleichung passt zum dargestellten Graphen? (Die Gerade schneidet die y-Achse bei 2 und steigt pro Schritt nach rechts um 3.)",
       "answers": [
