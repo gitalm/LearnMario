@@ -50,7 +50,7 @@ export default class Koopa extends GameObject {
                 mario.stomp.bounce();
                 this.stomped = true;
                 mario.quizEnergy = Math.min(10, (mario.quizEnergy || 0) + 1);
-                window.dispatchEvent(new CustomEvent("mario-enemy-reward", { detail: { mario, amount: 1 } }));
+                window.dispatchEvent(new CustomEvent("mario-enemy-reward", { detail: { mario, amount: 1, x: this.pos.x + 12, y: this.pos.y - 8 } }));
                 if (!music.paused) {
                     stomp2Sound.currentTime = 0;
                     stomp2Sound.play();
