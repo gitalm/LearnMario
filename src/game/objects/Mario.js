@@ -200,6 +200,7 @@ export default class Mario extends GameObject {
         this.quizQuestionPending = false;
         this.invinciblity = true;
         this.invincible.start();
+        this.damageLock = false;
     }
     damage(){
         if (this.invinciblity || this.quizQuestionPending || this.damageLock) return;
