@@ -163,7 +163,14 @@
   });
   window.addEventListener('mario-level-complete',e=>{
     currentMario=e.detail&&e.detail.mario;panel.hidden=true;window.__marioQuizPaused=true;
-    const done=$('#level-complete-panel');if(done){$('#level-final-score').textContent='Endpunktzahl: '+currentMario.score;done.hidden=false;}
+    const done=$('#level-complete-panel');if(done){
+      const second=new URLSearchParams(window.location.search).get('level')==='2';
+      done.querySelector('h2').textContent=second?'🏆 Beide Level geschafft!':'🏆 Level 1 geschafft!';
+      done.querySelector('p').textContent=second?'Du hast auch das anspruchsvollere Burgruinen-Level gemeistert!':'Das erste Abenteuer ist geschafft. Das nächste Level wartet!';
+      $('#level-final-score').textContent='Endpunktzahl: '+currentMario.score;
+      if(nextLevel)nextLevel.hidden=second;
+      done.hidden=false;
+    }
   });
   const restart=$('#game-restart');if(restart)restart.addEventListener('click',()=>window.location.reload());
   const replay=$('#level-replay');if(replay)replay.addEventListener('click',()=>window.location.reload());
