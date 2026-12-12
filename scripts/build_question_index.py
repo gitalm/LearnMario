@@ -76,7 +76,10 @@ def main():
                 answers = item.get("graphs") if kind == "graph" else item.get("answers")
                 if not isinstance(answers, list) or len(answers) < 2:
                     fail(f"{prefix}: 'answers' braucht mindestens zwei Antwortmöglichkeiten.")
-                if not all(isinstance(a, str) and a.strip() for a in answers):
+                if kind == "graph":
+                    if not all(isinstance(a, dict) and a.get("kind") in ("linear", "quadratic") for a in answers):
+                        fail(f"{prefix}: Graphenoptionen müssen gültige Graph-Objekte sein.")
+                elif not all(isinstance(a, str) and a.strip() for a in answers):
                     fail(f"{prefix}: Alle Antworten müssen nicht-leere Texte sein.")
                 correct = item.get("correct")
                 if not isinstance(correct, int) or isinstance(correct, bool) or not 0 <= correct < len(answers):
