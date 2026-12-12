@@ -1,0 +1,321 @@
+{
+  "id": "mathe-lineare-funktionen",
+  "title": "Mathematik – Lineare Funktionen",
+  "subject": "Mathematik",
+  "grade": "Jahrgangsstufe 8–10",
+  "description": "Lineare Funktionen erkennen, aus Punkten bestimmen und mit Graphen sowie Schiebereglern untersuchen.",
+  "items": [
+    {
+      "id": "lf-01",
+      "type": "question",
+      "topic": "grundlagen",
+      "question": "Welche Form hat eine lineare Funktion?",
+      "answers": [
+        "f(x) = mx + b",
+        "f(x) = ax² + b",
+        "f(x) = 1/x",
+        "f(x) = x³"
+      ],
+      "correct": 0,
+      "explanation": "Eine lineare Funktion hat die Form f(x) = mx + b. Ihr Graph ist eine Gerade."
+    },
+    {
+      "id": "lf-02",
+      "type": "question",
+      "topic": "steigung",
+      "question": "Was beschreibt m in f(x) = mx + b?",
+      "answers": [
+        "Die Steigung",
+        "Den y-Achsenabschnitt",
+        "Die Nullstelle",
+        "Den x-Wert"
+      ],
+      "correct": 0,
+      "explanation": "m gibt an, um wie viele Einheiten sich y ändert, wenn x um 1 zunimmt."
+    },
+    {
+      "id": "lf-03",
+      "type": "question",
+      "topic": "achsenabschnitt",
+      "question": "Wo schneidet f(x) = 3x − 2 die y-Achse?",
+      "answers": [
+        "Bei y = −2",
+        "Bei y = 3",
+        "Bei x = −2",
+        "Bei y = 0"
+      ],
+      "correct": 0,
+      "explanation": "Der y-Achsenabschnitt ist b = −2. Der Schnittpunkt ist (0|−2)."
+    },
+    {
+      "id": "lf-04",
+      "type": "question",
+      "topic": "steigung",
+      "question": "Eine Gerade fällt von links nach rechts. Wie ist m?",
+      "answers": [
+        "Negativ",
+        "Positiv",
+        "Immer null",
+        "Immer eins"
+      ],
+      "correct": 0,
+      "explanation": "Bei einer fallenden Geraden ist die Steigung negativ."
+    },
+    {
+      "id": "lf-05",
+      "type": "question",
+      "topic": "nullstelle",
+      "question": "Was ist die Nullstelle einer Funktion?",
+      "answers": [
+        "Der x-Wert, bei dem f(x) = 0 gilt",
+        "Der Schnittpunkt mit der y-Achse",
+        "Die Steigung",
+        "Der höchste Funktionswert"
+      ],
+      "correct": 0,
+      "explanation": "An der Nullstelle schneidet oder berührt der Graph die x-Achse."
+    },
+    {
+      "id": "lf-06",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu f(x) = 2x + 1?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": -1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Gerade steigt steil an und schneidet die y-Achse bei 1."
+    },
+    {
+      "id": "lf-07",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu f(x) = −x + 2?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": -1,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": -1,
+          "b": -2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung ist −1 und der y-Achsenabschnitt 2."
+    },
+    {
+      "id": "lf-08",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu f(x) = 0,5x − 1?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "b": -1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": -1
+        },
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": -0.5,
+          "b": -1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Gerade steigt flach an und schneidet die y-Achse bei −1."
+    },
+    {
+      "id": "lf-09",
+      "type": "graph",
+      "topic": "funktion-zu-graph",
+      "question": "Welche Funktionsgleichung passt zum dargestellten Graphen? (Die Gerade schneidet die y-Achse bei 2 und steigt pro Schritt nach rechts um 3.)",
+      "answers": [
+        "f(x) = 3x + 2",
+        "f(x) = 2x + 3",
+        "f(x) = −3x + 2",
+        "f(x) = 3x − 2"
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung beträgt 3, der y-Achsenabschnitt 2."
+    },
+    {
+      "id": "lf-10",
+      "type": "slider",
+      "topic": "steigung",
+      "question": "Stelle die Steigung m für f(x) = 4x − 3 ein.",
+      "slider": {
+        "label": "Steigung m",
+        "min": -5,
+        "max": 5,
+        "step": 0.5,
+        "value": 0,
+        "correct": 4,
+        "tolerance": 0.01
+      },
+      "explanation": "Der Faktor vor x ist die Steigung: m = 4."
+    },
+    {
+      "id": "lf-11",
+      "type": "slider",
+      "topic": "achsenabschnitt",
+      "question": "Stelle den y-Achsenabschnitt b für f(x) = −2x + 1 ein.",
+      "slider": {
+        "label": "y-Achsenabschnitt b",
+        "min": -5,
+        "max": 5,
+        "step": 0.5,
+        "value": 0,
+        "correct": 1,
+        "tolerance": 0.01
+      },
+      "explanation": "Der konstante Term ist b = 1."
+    },
+    {
+      "id": "lf-12",
+      "type": "slider",
+      "topic": "steigung",
+      "question": "Eine Gerade geht bei Δx = 2 um Δy = 6 nach oben. Stelle m ein.",
+      "slider": {
+        "label": "Steigung m",
+        "min": -5,
+        "max": 5,
+        "step": 0.5,
+        "value": 1,
+        "correct": 3,
+        "tolerance": 0.01
+      },
+      "explanation": "m = Δy / Δx = 6 / 2 = 3."
+    },
+    {
+      "id": "lf-13",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Eine Gerade geht durch P(0|−1) und Q(2|3). Welche Gleichung gehört dazu?",
+      "answers": [
+        "f(x) = 2x − 1",
+        "f(x) = x − 1",
+        "f(x) = 2x + 1",
+        "f(x) = −2x − 1"
+      ],
+      "correct": 0,
+      "explanation": "m = (3 − (−1)) / (2 − 0) = 2. Der y-Achsenabschnitt ist −1.",
+      "hint": "Bestimme zuerst m = Δy / Δx. P liegt auf der y-Achse und verrät b."
+    },
+    {
+      "id": "lf-14",
+      "type": "challenge",
+      "topic": "nullstelle",
+      "question": "Bestimme die Nullstelle von f(x) = 2x − 6.",
+      "answers": [
+        "x = 3",
+        "x = −3",
+        "x = 6",
+        "x = 2"
+      ],
+      "correct": 0,
+      "explanation": "0 = 2x − 6 ⇒ 2x = 6 ⇒ x = 3.",
+      "hint": "Setze f(x) = 0 und löse nach x auf."
+    },
+    {
+      "id": "lf-15",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Eine Gerade hat m = −2 und geht durch (0|4). Welche Funktion ist richtig?",
+      "answers": [
+        "f(x) = −2x + 4",
+        "f(x) = 2x + 4",
+        "f(x) = −2x − 4",
+        "f(x) = 4x − 2"
+      ],
+      "correct": 0,
+      "explanation": "m = −2 und b = 4. Also f(x) = −2x + 4."
+    },
+    {
+      "id": "lf-16",
+      "type": "fact",
+      "topic": "merksatz",
+      "content": "📌 Merke: In f(x) = mx + b ist m die Steigung und b der Schnittpunkt mit der y-Achse (genauer: dessen y-Koordinate)."
+    },
+    {
+      "id": "lf-17",
+      "type": "fact",
+      "topic": "steigung",
+      "content": "📈 Steigung berechnen: m = Δy / Δx = (y₂ − y₁) / (x₂ − x₁). Achte auf die Reihenfolge: oben und unten dieselbe Punktreihenfolge!"
+    },
+    {
+      "id": "lf-18",
+      "type": "hint",
+      "topic": "nullstelle",
+      "content": "💡 Für die Nullstelle setzt du f(x) = 0. Bei mx + b = 0 folgt x = −b/m (für m ≠ 0)."
+    },
+    {
+      "id": "lf-19",
+      "type": "question",
+      "topic": "sonderfall",
+      "question": "Wie sieht der Graph von f(x) = 5 aus?",
+      "answers": [
+        "Eine waagerechte Gerade bei y = 5",
+        "Eine senkrechte Gerade bei x = 5",
+        "Eine Gerade durch den Ursprung mit Steigung 5",
+        "Eine Parabel"
+      ],
+      "correct": 0,
+      "explanation": "f(x) = 0x + 5. Die Steigung ist null."
+    },
+    {
+      "id": "lf-20",
+      "type": "question",
+      "topic": "proportional",
+      "question": "Wann ist eine lineare Funktion proportional?",
+      "answers": [
+        "Wenn b = 0",
+        "Wenn m = 0",
+        "Wenn b = 1",
+        "Immer"
+      ],
+      "correct": 0,
+      "explanation": "Bei b = 0 verläuft die Gerade durch den Ursprung: f(x) = mx."
+    }
+  ]
+}
