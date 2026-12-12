@@ -18,7 +18,7 @@ export default class Game {
         this.objects = new Set();
         this.mario = new Mario();
         this.objects.add(this.mario);
-        this.goalDoor = new GoalDoor(216 * this.tileSize, 12 * this.tileSize);
+        this.goalDoor = new GoalDoor(216 * 29, 12 * 29);
         this.objects.add(this.goalDoor);
         this.gameOver = false;
         this.addSpawns()
@@ -48,7 +48,10 @@ export default class Game {
     update(deltaTime) {
         this.objects.forEach(object => {
             object.update(deltaTime, this.totalTime, this.objects, this.mario); //updates velocities
-            if (object.isStatic) return;
+            if (object.isStatic) {
+                if (object !== this.mario) this.checkEnemyCollision(object);
+                return;
+            }
             object.frames = (object.frames + 1) % 60;
             object.lastPos.x = object.pos.x;
             object.lastPos.y = object.pos.y;
