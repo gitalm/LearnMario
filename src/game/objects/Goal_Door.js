@@ -1,13 +1,14 @@
 import GameObject from './Game_Object';
 
 export default class GoalDoor extends GameObject {
-    constructor(x, floorY) {
+    constructor(x, floorY, requiredScore = 500) {
         super();
         this.pos.set(x, floorY - 58);
         this.width = 34;
         this.height = 58;
         this.isStatic = true;
-        this.requiredScore = 500;
+        this.requiredScore = requiredScore;
+        this.celebrationStarted = 0;
         this.open = false;
         this.testStarted = false;
         this.needsReentry = false;
@@ -41,14 +42,15 @@ export default class GoalDoor extends GameObject {
         }
         if (this.needsReentry) return;
         this.completed = true;
-        // Mario geht in die Tür hinein und verschwindet anschließend.
+        this.celebrationStarted = Date.now();
         mario.pos.x = this.pos.x + 8;
         mario.vel.x = 0;
         mario.vel.y = 0;
         mario.status = "completed";
         mario.visible = false;
         mario.score = (mario.score || 0) + 1000;
-        window.dispatchEvent(new CustomEvent('mario-level-complete', { detail: { mario } }));
+        window.dispatchEvent(new CustomEvent('mario-level-celebration', { detail: { mario } }));
+        setTimeout(() => window.dispatchEvent(new CustomEvent('mario-level-complete', { detail: { mario } })), 1600);
     }
 
     draw(ctx, spriteSheets, camera) {
@@ -73,5 +75,17 @@ export default class GoalDoor extends GameObject {
         ctx.fillStyle = '#fff';
         ctx.fillText(this.open ? 'OFFEN' : '500 ⭐', x + this.width / 2, y - 6);
         ctx.restore();
+        if (this.completed && this.celebrationStarted) {
+            const elapsed = Math.min(1.6,(Date.now()-this.celebrationStarted)/1000);
+            ctx.save();
+            for(let i=0;i<18;i++){
+                const angle=(Math.PI*2*i)/18 + elapsed*1.7, rise=elapsed*95 + (i%4)*9;
+                const sx=x+this.width/2+Math.cos(angle)*(18+elapsed*30);
+                const sy=y+this.height/2+Math.sin(angle)*(12+elapsed*25)-rise, size=4+(i%3)*2;
+                ctx.fillStyle=["#ffe36e","#fff7c2","#ff9f43","#8de8ff"][i%4];
+                ctx.save();ctx.translate(sx,sy);ctx.rotate(elapsed*3+i);ctx.fillRect(-size/2,-size/2,size,size);ctx.restore();
+            }
+            ctx.restore();
+        }
     }
 }
