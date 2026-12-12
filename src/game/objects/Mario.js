@@ -197,7 +197,7 @@ export default class Mario extends GameObject {
     damage(){
         if (this.invinciblity || this.quizQuestionPending) return;
         if (this.lives === 2 && !music.paused) mushroomMarioHitSound.play();
-        this.quizEnergy = Math.max(0, (this.quizEnergy ?? 10) - 1);
+        this.quizEnergy = Math.max(0, (this.quizEnergy === undefined ? 10 : this.quizEnergy) - 1);
         this.requestLifeQuestion();
     }
 }
