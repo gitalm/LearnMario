@@ -94,7 +94,7 @@ export default class Display {
             const mario = game.mario;
             this.ctx.save(); this.ctx.font = "bold 13px Arial"; this.ctx.textBaseline = "top";
             this.ctx.fillStyle = "rgba(12, 20, 38, 0.72)"; this.ctx.fillRect(8, 8, 270, 27);
-            this.ctx.fillStyle = "#fff"; this.ctx.fillText("♥ " + mario.hearts + "    🟡 " + mario.coins + "    ⭐ " + mario.score + " / 500", 16, 15); this.ctx.restore();
+            this.ctx.fillStyle = "#fff"; this.ctx.fillText("♥ " + mario.hearts + "    🟡 " + mario.coins + "    ⭐ " + mario.score + " / " + game.goalDoor.requiredScore, 16, 15); this.ctx.restore();
             
         }
     }
