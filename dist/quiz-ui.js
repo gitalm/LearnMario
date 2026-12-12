@@ -146,9 +146,9 @@
         hintButton.hidden=true;hintBox.hidden=true;
         title.textContent=finalPassed?'🏆 Abschlusstest bestanden!':'📘 Fast geschafft!';
         prompt.textContent='Du hast '+finalCorrect+' von '+finalQuestions.length+' Aufgaben richtig beantwortet.';
-        feedback.textContent=finalPassed?'Die Zieltür ist jetzt offen. Geh zurück zur Tür!':'Du brauchst mindestens 80 Prozent richtige Antworten. Du kannst den Test direkt wiederholen.';
+        feedback.textContent=finalPassed?'Du hast den Abschlusstest bestanden! Das Level ist geschafft.':'Du brauchst mindestens 80 Prozent richtige Antworten. Du kannst den Test direkt wiederholen.';
         feedback.className='quiz-feedback '+(finalPassed?'good':'bad');
-        nextBtn.textContent=finalPassed?'Zur offenen Tür ▶':'Test wiederholen';
+        nextBtn.textContent=finalPassed?'Abschluss anzeigen ▶':'Test wiederholen';
         if(finalPassed)window.dispatchEvent(new CustomEvent('mario-final-test-passed',{detail:{mario:currentMario}}));
         else window.dispatchEvent(new CustomEvent('mario-final-test-failed',{detail:{mario:currentMario}}));
         updateScore();return;
