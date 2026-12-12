@@ -44,6 +44,7 @@ export default class Dragon extends GameObject {
         }
         if (shell.getLeft() < this.getRight()) {
             this.jumpOnLose.start();
+            this.awardCoin(mario);
             if (!music.paused) {
                 stomp2Sound.currentTime = 0;
                 stomp2Sound.play();
