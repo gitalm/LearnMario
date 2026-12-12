@@ -32,7 +32,11 @@
   async function manifest(){
     try{const r=await fetch('fragen/index.json');if(!r.ok)throw Error();const d=await r.json();
       (d.sets||[]).forEach(s=>{const o=document.createElement('option');o.value=s.file;o.textContent=s.title||s.file;setSelect.append(o);});
-      if(d.sets&&d.sets.length)await loadSet(d.sets[0].file);
+      if(d.sets&&d.sets.length){
+        const initial=d.sets.find(s=>s.file==='nt7-dichte-magnetismus.json')||d.sets[0];
+        setSelect.value=initial.file;
+        await loadSet(initial.file);
+      }
     }catch(e){status.textContent='Noch kein Fragensatz geladen – bitte JSON auswählen.';}
   }
   setSelect.addEventListener('change',()=>loadSet(setSelect.value).catch(e=>status.textContent=e.message));
