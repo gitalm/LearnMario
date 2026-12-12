@@ -8,6 +8,7 @@ import tilemap from './background_tiles';
 import enemySpawns from './enemy_spawns';
 import SpawnEnemies from './behaviors/Spawn_Enemies';
 import Coin from './objects/Coin';
+import GoalDoor from './objects/Goal_Door';
 
 export default class Game {
     constructor(height, width){
@@ -17,6 +18,9 @@ export default class Game {
         this.objects = new Set();
         this.mario = new Mario();
         this.objects.add(this.mario);
+        this.goalDoor = new GoalDoor(216 * this.tileSize, 12 * this.tileSize);
+        this.objects.add(this.goalDoor);
+        this.gameOver = false;
         this.addSpawns()
         
         this.restarting = false;
@@ -32,6 +36,10 @@ export default class Game {
         this.checkEnemyCollision = this.checkEnemyCollision.bind(this);
         this.checkShellCollision = this.checkShellCollision.bind(this);
         this.setTilemapLayer();
+        window.addEventListener("mario-final-test-passed", () => {
+            this.goalDoor.open = true;
+            this.goalDoor.testStarted = false;
+        });
         window.addEventListener("mario-enemy-reward", (event) => {
             const reward = event.detail || {};
             this.objects.add(new Coin(reward.x || 0, reward.y || 0));
@@ -40,6 +48,7 @@ export default class Game {
     update(deltaTime) {
         this.objects.forEach(object => {
             object.update(deltaTime, this.totalTime, this.objects, this.mario); //updates velocities
+            if (object.isStatic) return;
             object.frames = (object.frames + 1) % 60;
             object.lastPos.x = object.pos.x;
             object.lastPos.y = object.pos.y;
@@ -116,6 +125,15 @@ export default class Game {
     }
     restartLevel(camera){
         if(this.mario.status === "ignoreCollisions" && !this.restarting){
+            if (this.mario.hearts <= 0 || this.mario.lives === 0) {
+                if (!this.gameOver) {
+                    this.gameOver = true;
+                    this.mario.vel.x = 0;
+                    this.mario.vel.y = 0;
+                    window.dispatchEvent(new CustomEvent("mario-game-over", { detail: { mario: this.mario } }));
+                }
+                return;
+            }
             this.restarting = true;
             const game = this;
             setTimeout( () => {
