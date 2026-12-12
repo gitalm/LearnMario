@@ -8,7 +8,7 @@
   const labels={question:'❓ Fragebox',quiz:'❓ Fragebox',challenge:'🌟 Superfrage',graph:'📈 Graphenfrage',slider:'🎚️ Parameter-Challenge'};
   function math(el){if(window.renderMathInElement)window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
   function normalize(d){if(Array.isArray(d.items))return d.items;if(Array.isArray(d.questions))return d.questions.map(q=>({...q,type:q.type||'question'}));throw Error('Keine items- oder questions-Liste gefunden.');}
-  const eligible=q=>['question','quiz','challenge','graph','slider'].includes(q.type||'question');
+  const eligible=q=>['question','quiz','challenge','graph','slider','function'].includes(q.type||'question');
   function validate(d){
     if(!d||typeof d!=='object')throw Error('JSON muss ein Objekt sein.');
     d.items=normalize(d);
@@ -19,6 +19,8 @@
         if(!q.question||!Array.isArray(a)||a.length<2||!Number.isInteger(q.correct)||q.correct<0||q.correct>=a.length)throw Error('Aufgabe '+(i+1)+' ist unvollständig.');
       }else if(t==='slider'){
         if(!q.question||!q.slider||typeof q.slider.correct!=='number')throw Error('Slider-Aufgabe '+(i+1)+' ist unvollständig.');
+      }else if(t==='function'){
+        if(!q.question||!q.function||!q.function.m||!q.function.b||typeof q.function.m.correct!=='number'||typeof q.function.b.correct!=='number')throw Error('Funktions-Aufgabe '+(i+1)+' benötigt Zielwerte für m und b.');
       }else if(!['fact','hint'].includes(t)||!(q.content||q.text))throw Error('Lernbaustein '+(i+1)+' ist unvollständig.');
     });return d;
   }
@@ -92,6 +94,32 @@
     prompt.textContent=current.question||'';answers.replaceChildren();feedback.textContent='';feedback.className='quiz-feedback';
     nextBtn.hidden=true;hintButton.hidden=!current.hint;hintBox.hidden=true;hintBox.textContent='';
     typeLabel.textContent=finalMode?'🏁 ABSCHLUSS '+(finalIndex+1)+'/'+finalQuestions.length:(labels[current.type||'question']||'❓ Frage');math(prompt);
+    if(current.type==='function'){
+      currentCorrect=0;
+      const cfg=current.function,w=document.createElement('div');w.className='slider-task function-task';
+      const canvas=document.createElement('canvas');canvas.className='function-preview';canvas.setAttribute('aria-label','Aktueller Graph der eingestellten linearen Funktion');
+      const equation=document.createElement('output');equation.className='function-equation';
+      const controls=[];
+      const fmt=n=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:2});
+      const update=()=>{
+        const m=Number(controls[0].range.value),b=Number(controls[1].range.value);
+        equation.textContent='f(x) = '+(m===1?'':m===-1?'−':fmt(m)+' · ')+'x '+(b<0?'− '+fmt(Math.abs(b)):'+ '+fmt(b));
+        plot(canvas,{kind:'linear',m,b});
+      };
+      [['Steigung m',cfg.m],['y-Achsenabschnitt b',cfg.b]].forEach(([name,s])=>{
+        const group=document.createElement('div'),label=document.createElement('label'),out=document.createElement('output'),range=document.createElement('input');
+        label.textContent=name;range.type='range';range.min=s.min;range.max=s.max;range.step=s.step;range.value=s.value;
+        out.textContent=fmt(s.value);range.addEventListener('input',()=>{out.textContent=fmt(range.value);update();});
+        group.append(label,out,range);w.append(group);controls.push({range,out});
+      });
+      const check=document.createElement('button');check.type='button';check.className='quiz-answer';check.textContent='Funktion prüfen';
+      check.addEventListener('click',()=>{
+        const m=Number(controls[0].range.value),b=Number(controls[1].range.value);
+        const ok=Math.abs(m-cfg.m.correct)<=Number(cfg.m.tolerance||0.01)&&Math.abs(b-cfg.b.correct)<=Number(cfg.b.tolerance||0.01);
+        currentCorrect=ok?0:-1;answer(ok?0:1,check);
+      });
+      w.prepend(canvas,equation);w.append(check);answers.append(w);update();return;
+    }
     if(current.type==='graph'){
       const opts=shuffle(current.graphs,current.correct);currentCorrect=opts.findIndex(o=>o.index===current.correct);
       opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-answer graph-answer';const c=document.createElement('canvas');c.setAttribute('aria-label','Graph '+(i+1));const l=document.createElement('span');l.textContent='Graph '+String.fromCharCode(65+i);b.append(c,l);plot(c,o.value);b.addEventListener('click',()=>answer(i,b));answers.append(b);});return;
@@ -173,6 +201,7 @@
     }
   });
   const restart=$('#game-restart');if(restart)restart.addEventListener('click',()=>window.location.reload());
+  const nextLevel=$('#level-next');if(nextLevel)nextLevel.addEventListener('click',()=>{window.location.href=window.location.pathname+'?level=2';});
   const replay=$('#level-replay');if(replay)replay.addEventListener('click',()=>window.location.reload());
   window.addEventListener('mario-super-question',e=>{
     currentMario=e.detail&&e.detail.mario;superMode=true;sourceReward='super';
