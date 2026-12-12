@@ -20,6 +20,20 @@ export default class GoalDoor extends GameObject {
         if (this.open && this.needsReentry && mario && !this.overlaps(mario)) this.needsReentry = false;
     }
 
+    finish(mario) {
+        if (this.completed) return;
+        this.completed = true;
+        this.celebrationStarted = Date.now();
+        mario.pos.x = this.pos.x + 8;
+        mario.vel.x = 0;
+        mario.vel.y = 0;
+        mario.status = "completed";
+        mario.visible = false;
+        mario.score = (mario.score || 0) + 1000;
+        window.dispatchEvent(new CustomEvent('mario-level-celebration', { detail: { mario } }));
+        setTimeout(() => window.dispatchEvent(new CustomEvent('mario-level-complete', { detail: { mario } })), 1800);
+    }
+
     collides(mario) {
         if (this.completed) return;
         if (!this.open) {
@@ -41,16 +55,7 @@ export default class GoalDoor extends GameObject {
             return;
         }
         if (this.needsReentry) return;
-        this.completed = true;
-        this.celebrationStarted = Date.now();
-        mario.pos.x = this.pos.x + 8;
-        mario.vel.x = 0;
-        mario.vel.y = 0;
-        mario.status = "completed";
-        mario.visible = false;
-        mario.score = (mario.score || 0) + 1000;
-        window.dispatchEvent(new CustomEvent('mario-level-celebration', { detail: { mario } }));
-        setTimeout(() => window.dispatchEvent(new CustomEvent('mario-level-complete', { detail: { mario } })), 1600);
+        this.finish(mario);
     }
 
     draw(ctx, spriteSheets, camera) {
@@ -83,7 +88,10 @@ export default class GoalDoor extends GameObject {
                 const sx=x+this.width/2+Math.cos(angle)*(18+elapsed*30);
                 const sy=y+this.height/2+Math.sin(angle)*(12+elapsed*25)-rise, size=4+(i%3)*2;
                 ctx.fillStyle=["#ffe36e","#fff7c2","#ff9f43","#8de8ff"][i%4];
-                ctx.save();ctx.translate(sx,sy);ctx.rotate(elapsed*3+i);ctx.fillRect(-size/2,-size/2,size,size);ctx.restore();
+                ctx.save();ctx.translate(sx,sy);ctx.rotate(elapsed*3+i);
+                ctx.beginPath();
+                for(let p=0;p<10;p++){const r=p%2?size*.22:size*.55, a=-Math.PI/2+p*Math.PI/5;const px=Math.cos(a)*r,py=Math.sin(a)*r;if(p===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+                ctx.closePath();ctx.fill();ctx.restore();
             }
             ctx.restore();
         }
