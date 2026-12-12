@@ -51,9 +51,11 @@ export default class GameMain {
         cancelAnimationFrame(this.id);
     }
     animate(time) {
-        this.accumulatedTime += (time - this.lastTime) / 1000;
-        if (this.accumulatedTime > 1) this.accumulatedTime = 1;
-        while (this.accumulatedTime > this.deltaTime) {
+        // Verhindert lange Aufholschleifen nach Tab-Wechsel oder kurzem Stillstand.
+        const elapsed = this.lastTime ? Math.min((time - this.lastTime) / 1000, 0.1) : 0;
+        this.accumulatedTime = Math.min(this.accumulatedTime + elapsed, this.deltaTime * 5);
+
+        while (this.accumulatedTime >= this.deltaTime) {
             if (!window.__marioQuizPaused) {
                 this.game.update(this.deltaTime);
                 const mario = this.game.mario;
@@ -62,11 +64,11 @@ export default class GameMain {
                     window.dispatchEvent(new CustomEvent("mario-quiz-question", { detail: { mario, source: "learning-checkpoint" } }));
                 }
             }
-            this.display.drawWorld(this.game);
-            
             this.accumulatedTime -= this.deltaTime;
         }
 
+        // Zeichnen ist unabhängig von der Anzahl der Physik-Schritte genau einmal pro Frame nötig.
+        this.display.drawWorld(this.game);
         this.lastTime = time;
 
         this.id = requestAnimationFrame(this.animate);
