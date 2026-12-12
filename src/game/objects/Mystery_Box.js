@@ -34,7 +34,9 @@ export default class MysteryBox extends GameObject {
                 this.hit = true;
                 this.status = "collided";
                 // The quiz overlay pauses the game and handles the reward.
-                window.dispatchEvent(new CustomEvent('mario-quiz-question', { detail: { mario } }));
+                window.dispatchEvent(new CustomEvent('mario-quiz-question', { detail: {
+                    mario, source: "box", rewardType: this.tile.item === "heart" ? "heart" : "question"
+                } }));
             }
         }
     }
@@ -61,7 +63,13 @@ export default class MysteryBox extends GameObject {
     }
 
     draw(ctx, spriteSheets, camera) {
-        spriteSheets.get("background").draw(this.frame, ctx, this.pos.x - camera.pos.x, this.pos.y - camera.pos.y);
+        const x = this.pos.x - camera.pos.x, y = this.pos.y - camera.pos.y;
+        spriteSheets.get("background").draw(this.frame, ctx, x, y);
+        if (!this.hit) {
+            ctx.save(); ctx.font = "bold 17px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = "#fff"; ctx.shadowColor = "#573400"; ctx.shadowBlur = 2;
+            ctx.fillText(this.tile.item === "heart" ? "♥" : "?", x + 14.5, y + 14); ctx.restore();
+        }
     }
 }
 
