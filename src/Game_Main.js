@@ -58,11 +58,6 @@ export default class GameMain {
         while (this.accumulatedTime >= this.deltaTime) {
             if (!window.__marioQuizPaused) {
                 this.game.update(this.deltaTime);
-                const mario = this.game.mario;
-                if (!mario.quizQuestionPending && mario.pos.x - this.lastLearningX >= 520) {
-                    this.lastLearningX = mario.pos.x;
-                    window.dispatchEvent(new CustomEvent("mario-quiz-question", { detail: { mario, source: "learning-checkpoint" } }));
-                }
             }
             this.accumulatedTime -= this.deltaTime;
         }
