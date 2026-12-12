@@ -14,7 +14,7 @@ Ein Jump'n'Run mit eingebauten Lernfragen. **Frage- und Herzboxen werden durch A
 
 - **?‑Box:** Frage beantworten und Punkte sammeln.
 - **♥‑Box:** Frage richtig beantworten und ein Herz erhalten.
-- **Münzen:** Von besiegten Gegnern einsammeln; je fünf Münzen lösen eine Superfrage aus.
+- **Münzen:** Von besiegten Gegnern einsammeln und Punkte sammeln.
 - **Einstellungen ⚙:** Fragensatz wechseln, eigenes JSON laden oder das Mathe-Labor öffnen.
 
 Bei einem Treffer oder Sturz erscheint **keine Quizfrage**. Stürze setzen Mario zum letzten sicheren Punkt zurück.
