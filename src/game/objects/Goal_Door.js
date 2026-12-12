@@ -41,6 +41,12 @@ export default class GoalDoor extends GameObject {
         }
         if (this.needsReentry) return;
         this.completed = true;
+        // Mario geht in die Tür hinein und verschwindet anschließend.
+        mario.pos.x = this.pos.x + 8;
+        mario.vel.x = 0;
+        mario.vel.y = 0;
+        mario.status = "completed";
+        mario.visible = false;
         mario.score = (mario.score || 0) + 1000;
         window.dispatchEvent(new CustomEvent('mario-level-complete', { detail: { mario } }));
     }
