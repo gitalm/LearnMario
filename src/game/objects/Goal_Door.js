@@ -73,7 +73,7 @@ export default class GoalDoor extends GameObject {
         ctx.font = 'bold 10px Arial';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#fff';
-        ctx.fillText(this.open ? 'OFFEN' : '500 ⭐', x + this.width / 2, y - 6);
+        ctx.fillText(this.open ? 'OFFEN' : this.requiredScore + ' ⭐', x + this.width / 2, y - 6);
         ctx.restore();
         if (this.completed && this.celebrationStarted) {
             const elapsed = Math.min(1.6,(Date.now()-this.celebrationStarted)/1000);
