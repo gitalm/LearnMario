@@ -10,11 +10,14 @@ export default class GoalDoor extends GameObject {
         this.requiredScore = 500;
         this.open = false;
         this.testStarted = false;
+        this.needsReentry = false;
         this.lockedNoticeShown = false;
         this.completed = false;
     }
 
-    update() {}
+    update(deltaTime, totalTime, objects, mario) {
+        if (this.open && this.needsReentry && mario && !this.overlaps(mario)) this.needsReentry = false;
+    }
 
     collides(mario) {
         if (this.completed) return;
@@ -36,6 +39,7 @@ export default class GoalDoor extends GameObject {
             }
             return;
         }
+        if (this.needsReentry) return;
         this.completed = true;
         mario.score = (mario.score || 0) + 1000;
         window.dispatchEvent(new CustomEvent('mario-level-complete', { detail: { mario } }));
