@@ -5,6 +5,7 @@ export default class GameMain {
         this.game = game;
         this.display = display;
         this.pauseStatus = false;
+        this.lastLearningX = 0;
 
 
         this.animate = this.animate.bind(this);
@@ -53,7 +54,14 @@ export default class GameMain {
         this.accumulatedTime += (time - this.lastTime) / 1000;
         if (this.accumulatedTime > 1) this.accumulatedTime = 1;
         while (this.accumulatedTime > this.deltaTime) {
-            if (!window.__marioQuizPaused) this.game.update(this.deltaTime);
+            if (!window.__marioQuizPaused) {
+                this.game.update(this.deltaTime);
+                const mario = this.game.mario;
+                if (!mario.quizQuestionPending && mario.pos.x - this.lastLearningX >= 520) {
+                    this.lastLearningX = mario.pos.x;
+                    window.dispatchEvent(new CustomEvent("mario-quiz-question", { detail: { mario, source: "learning-checkpoint" } }));
+                }
+            }
             this.display.drawWorld(this.game);
             
             this.accumulatedTime -= this.deltaTime;
