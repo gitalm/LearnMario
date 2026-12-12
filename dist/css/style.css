@@ -93,3 +93,30 @@ h2 { font-size:clamp(11px,1.7vw,16px); line-height:1.6; text-align:center; margi
 .end-card p { line-height:1.5; font-size:16px; }
 .end-card button { margin-top:12px; min-height:48px; padding:12px 20px; border:2px solid #302010; border-radius:9px; background:#ffe36e; color:#222; font-size:16px; font-weight:900; cursor:pointer; }
 .end-score { font-weight:900; color:#14752a; }
+
+
+/* Vollbild: Die Spielfläche nutzt den gesamten Viewport, das Spiel bleibt im 7:4-Format. */
+.canvasScreen:fullscreen,
+.canvasScreen.game-fullscreen {
+    width:100vw !important;
+    height:100vh !important;
+    height:100dvh !important;
+    max-width:none !important;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#101014;
+    overflow:hidden;
+}
+.canvasScreen:fullscreen #canvas,
+.canvasScreen.game-fullscreen #canvas {
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:contain;
+}
+.canvasScreen:fullscreen .expand,
+.canvasScreen.game-fullscreen .expand { top:10px; right:10px; }
+.canvasScreen:fullscreen .input-controls-wrapper,
+.canvasScreen.game-fullscreen .input-controls-wrapper { bottom:max(10px, env(safe-area-inset-bottom)); }
