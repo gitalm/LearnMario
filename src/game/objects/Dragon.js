@@ -52,7 +52,7 @@ export default class Dragon extends GameObject {
                 this.stompedCount += 1;
                 if (this.stompedCount === 2) {
                     mario.quizEnergy = Math.min(10, (mario.quizEnergy || 0) + 1);
-                    window.dispatchEvent(new CustomEvent("mario-enemy-reward", { detail: { mario, amount: 1 } }));
+                    window.dispatchEvent(new CustomEvent("mario-enemy-reward", { detail: { mario, amount: 1, x: this.pos.x + 12, y: this.pos.y - 8 } }));
                 }
                 if (!music.paused) {
                     if ((this.stompedCount === 1)) {
