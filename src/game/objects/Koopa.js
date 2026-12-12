@@ -42,6 +42,7 @@ export default class Koopa extends GameObject {
             }
         } else if (shell.getLeft() < this.getRight()) {
             this.jumpOnLose.start();
+            this.awardCoin(mario);
             if (!music.paused) {
                 stomp2Sound.currentTime = 0;
                 stomp2Sound.play();
