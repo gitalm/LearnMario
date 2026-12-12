@@ -88,7 +88,11 @@ export default class Display {
             const cameraPanel = game.cameraView(this.camera, backgroundSheet);
             this.ctx.drawImage(cameraPanel, -this.camera.pos.x % 29, 0);
             
-            game.objects.forEach(object => object.draw(this.ctx, this.spriteSheets, this.camera) )
+            game.objects.forEach(object => object.draw(this.ctx, this.spriteSheets, this.camera));
+            const mario = game.mario;
+            this.ctx.save(); this.ctx.font = "bold 13px Arial"; this.ctx.textBaseline = "top";
+            this.ctx.fillStyle = "rgba(12, 20, 38, 0.72)"; this.ctx.fillRect(8, 8, 205, 27);
+            this.ctx.fillStyle = "#fff"; this.ctx.fillText("♥ " + mario.hearts + "    🟡 " + mario.coins + "    ⭐ " + mario.score, 16, 15); this.ctx.restore();
             
                         if(game.mario.pos.x > 5000)
                         this.spriteSheets.get("thanks").draw("thanks", this.ctx, 5900 - this.camera.pos.x, 0 - this.camera.pos.y)
