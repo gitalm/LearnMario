@@ -16,21 +16,23 @@
     <link href="https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="instructions">
-        <div class="heading"><h1>🍄 LearnMario – Quiz-Abenteuer</h1></div>
-        <h2>Touch: ◀ / ▶ bewegen · DUCK ducken · JUMP springen</h2>
-        <h2>Tastatur: ← / → oder A / D · Leertaste zum Springen</h2>
-        <h2>Klopfe Fragezeichen- und Herzboxen von unten an, sammle Münzen und knacke Superfragen!</h2>
-        <p class="math-lab-link"><a href="mathe-labor/">📈 Mathe-Labor öffnen</a></p>
-        <div class="question-loader">
-            <label for="question-set">Fragensatz:</label>
+    <header class="game-header">
+        <div class="heading"><h1>🍄 LearnMario</h1><p>Springe gegen die Boxen – sammle Münzen und Sterne!</p></div>
+        <button id="settings-toggle" class="settings-toggle" type="button" aria-label="Einstellungen öffnen" aria-expanded="false" aria-controls="settings-panel">⚙</button>
+    </header>
+    <section id="settings-panel" class="settings-panel" hidden>
+        <div class="settings-title">⚙ Einstellungen</div>
+        <div class="settings-controls">
+            <label for="question-set">Fragensatz</label>
             <select id="question-set"><option value="">Fragensatz wählen …</option></select>
-            <label class="upload-label" for="question-file">JSON lokal laden</label>
+            <label class="upload-label" for="question-file">📂 JSON lokal laden</label>
             <input id="question-file" type="file" accept=".json,application/json">
-            <button id="quiz-start-demo" type="button">Frage ausprobieren</button>
-            <small id="question-status">Fragensätze werden geladen …</small>
+            <button id="quiz-start-demo" type="button">Frage testen</button>
+            <a href="mathe-labor/">📈 Mathe-Labor</a>
         </div>
-    </div>
+        <p class="settings-help">Steuerung: ◀ / ▶ bewegen · JUMP springen · DUCK ducken. Am Computer: Pfeiltasten oder A/D, Leertaste zum Springen, S zum Ducken. Frage- und Herzboxen von unten anspringen.</p>
+        <small id="question-status">Fragensätze werden geladen …</small>
+    </section>
 
     <div class="canvasScreen">
         <canvas id="canvas" width="700" height="400" aria-label="Mario-Spiel"></canvas>
