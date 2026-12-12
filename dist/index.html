@@ -18,9 +18,9 @@
 <body>
     <div class="instructions">
         <div class="heading"><h1>🍄 LearnMario – Quiz-Abenteuer</h1></div>
-        <h2>Touch: ◀ / ▶ bewegen · JUMP springen</h2>
+        <h2>Touch: ◀ / ▶ bewegen · DUCK ducken · JUMP springen</h2>
         <h2>Tastatur: ← / → oder A / D · Leertaste zum Springen</h2>
-        <h2>Springe gegen einen ?-Block und beantworte eine Frage. Bei richtiger Antwort wächst Mario!</h2>
+        <h2>Fragezeichen, Lernstopps und Lebensfragen helfen dir bis zum Ziel.</h2>
         <div class="question-loader">
             <label for="question-set">Fragensatz:</label>
             <select id="question-set"><option value="">Fragensatz wählen …</option></select>
@@ -49,6 +49,7 @@
                     </button>
                 </div>
                 <div class="controller-side right-controls">
+                    <button class="btn-input crouch" id="touch-input-crouch" type="button">DUCK</button>
                     <button class="btn-input jump" id="touch-input-jump" type="button">JUMP</button>
                 </div>
             </div>
