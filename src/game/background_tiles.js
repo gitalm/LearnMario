@@ -492,7 +492,7 @@ export default {
         {
             "tile": "mysteryBox",
             "type": "box",
-            "item": "mushroom",
+            "item": "question",
             "ranges": [
                 [19, 1, 2, 1],
                 [53, 1, 2, 1],
