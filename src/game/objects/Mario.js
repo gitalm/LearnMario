@@ -15,6 +15,8 @@ export default class Mario extends GameObject {
         this.lives = 1;
         this.quizEnergy = 10;
         this.hearts = 3;
+        this.damageLock = false;
+        this.lifeQuestionCostHeart = false;
         this.coins = 0;
         this.score = 0;
         this.quizQuestionPending = false;
@@ -193,13 +195,18 @@ export default class Mario extends GameObject {
         this.vel.x = 0;
         this.vel.y = 0;
         this.lives = 2;
+        if (this.lifeQuestionCostHeart) this.hearts = Math.min(5, (this.hearts || 0) + 1);
+        this.lifeQuestionCostHeart = false;
         this.quizQuestionPending = false;
         this.invinciblity = true;
-        this.invincible.startFrame();
+        this.invincible.start();
     }
     damage(){
-        if (this.invinciblity || this.quizQuestionPending) return;
+        if (this.invinciblity || this.quizQuestionPending || this.damageLock) return;
         if (this.lives === 2 && !music.paused) mushroomMarioHitSound.play();
+        this.damageLock = true;
+        this.lifeQuestionCostHeart = true;
+        this.hearts = Math.max(0, (this.hearts === undefined ? 3 : this.hearts) - 1);
         this.quizEnergy = Math.max(0, (this.quizEnergy === undefined ? 10 : this.quizEnergy) - 1);
         this.requestLifeQuestion();
     }
