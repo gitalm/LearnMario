@@ -171,7 +171,8 @@ export default class Mario extends GameObject {
     // getTop(){
     //     return this.pos.y + 5;
     // }
-    draw(ctx, spriteSheets, camera){ 
+    draw(ctx, spriteSheets, camera){
+        if (this.visible === false) return;
         // ctx.strokeStyle = 'red';
         // ctx.beginPath();
         // ctx.rect(this.getLeft() - camera.pos.x, 
