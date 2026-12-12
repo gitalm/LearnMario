@@ -50,6 +50,10 @@ export default class Dragon extends GameObject {
                 
                 mario.stomp.bounce();
                 this.stompedCount += 1;
+                if (this.stompedCount === 2) {
+                    mario.quizEnergy = Math.min(10, (mario.quizEnergy || 0) + 1);
+                    window.dispatchEvent(new CustomEvent("mario-enemy-reward", { detail: { mario, amount: 1 } }));
+                }
                 if (!music.paused) {
                     if ((this.stompedCount === 1)) {
                         stomp1Sound.currentTime = 0;
@@ -62,9 +66,7 @@ export default class Dragon extends GameObject {
 
             } else {
                 if (mario.lives === 2 && !music.paused) mushroomMarioHitSound.play();
-                mario.lives -= 1;
-                mario.invincible.start();
-                mario.invinciblity = true;
+                mario.damage();
             }
         }
     }
