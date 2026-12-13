@@ -29,7 +29,7 @@ export default class Game {
         this.objects.add(this.mario);
         // Die Punktzahl wird zwischen den Leveln übernommen. Jedes neue Level
         // verlangt zusätzlich 500 / 800 / 1100 Punkte ab dem jeweiligen Startstand.
-        const additionalTargets = { 1: 500, 2: 800, 3: 1100 };
+        const additionalTargets = { 1: 300, 2: 400, 3: 500 };
         this.goalDoor = new GoalDoor(216 * 29, 12 * 29, this.mario.score + additionalTargets[this.level]);
         this.goalDoor.requiresBoss = this.level === 3;
         this.objects.add(this.goalDoor);
@@ -49,6 +49,11 @@ export default class Game {
         this.checkEnemyCollision = this.checkEnemyCollision.bind(this);
         this.checkShellCollision = this.checkShellCollision.bind(this);
         this.setTilemapLayer();
+        window.addEventListener("mario-final-test-failed", () => {
+            this.goalDoor.testStarted = false;
+            this.goalDoor.needsReentry = true;
+            this.goalDoor.lockedNoticeShown = false;
+        });
         window.addEventListener("mario-final-test-passed", (event) => {
             this.goalDoor.open = true;
             this.goalDoor.testStarted = false;
