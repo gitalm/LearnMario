@@ -181,51 +181,78 @@
     },
     {
       "id": "lf-10",
-      "type": "slider",
-      "topic": "steigung",
-      "question": "Stelle die Steigung m für f(x) = 4x − 3 ein.",
-      "slider": {
-        "label": "Steigung m",
-        "min": -5,
-        "max": 5,
-        "step": 0.5,
-        "value": 0,
-        "correct": 4,
-        "tolerance": 0.01
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die vollständige Funktion f(x) = 4x − 3 ein. Passe Steigung m und y-Achsenabschnitt b an.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 4,
+          "tolerance": 0.01
+        },
+        "b": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -3,
+          "tolerance": 0.01
+        }
       },
-      "explanation": "Der Faktor vor x ist die Steigung: m = 4."
+      "explanation": "Der Faktor vor x ist die Steigung: m = 4. Die vollständige Funktionsgleichung ist f(x) = 4x − 3."
     },
     {
       "id": "lf-11",
-      "type": "slider",
-      "topic": "achsenabschnitt",
-      "question": "Stelle den y-Achsenabschnitt b für f(x) = −2x + 1 ein.",
-      "slider": {
-        "label": "y-Achsenabschnitt b",
-        "min": -5,
-        "max": 5,
-        "step": 0.5,
-        "value": 0,
-        "correct": 1,
-        "tolerance": 0.01
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die vollständige Funktion f(x) = −2x + 1 ein. Passe Steigung m und y-Achsenabschnitt b an.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -2,
+          "tolerance": 0.01
+        },
+        "b": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 1,
+          "tolerance": 0.01
+        }
       },
-      "explanation": "Der konstante Term ist b = 1."
+      "explanation": "Der konstante Term ist b = 1. Die vollständige Funktionsgleichung ist f(x) = -2x + 1."
     },
     {
       "id": "lf-12",
-      "type": "slider",
-      "topic": "steigung",
-      "question": "Eine Gerade geht bei Δx = 2 um Δy = 6 nach oben. Stelle m ein.",
-      "slider": {
-        "label": "Steigung m",
-        "min": -5,
-        "max": 5,
-        "step": 0.5,
-        "value": 1,
-        "correct": 3,
-        "tolerance": 0.01
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Eine Gerade steigt bei Δx = 2 um Δy = 6. Stelle die Funktion f(x) = 3x − 1 ein.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 3,
+          "tolerance": 0.01
+        },
+        "b": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -1,
+          "tolerance": 0.01
+        }
       },
-      "explanation": "m = Δy / Δx = 6 / 2 = 3."
+      "explanation": "m = Δy / Δx = 6 / 2 = 3. Die vollständige Funktionsgleichung ist f(x) = 3x − 1."
     },
     {
       "id": "lf-13",
