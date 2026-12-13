@@ -104,6 +104,7 @@ export default class Game {
                 );
             }
             newEnemy.trigger = enemy.trigger;
+            if (this.level === 3) newEnemy.speed *= 1.18;
             enemies.add(newEnemy);
         })
         if (this.level === 3) {
