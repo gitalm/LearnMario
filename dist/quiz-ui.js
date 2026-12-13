@@ -55,9 +55,15 @@
     if(b.length>1 && b.findIndex(o=>o.index===correctIndex)===0){const j=1+Math.floor(Math.random()*(b.length-1));[b[0],b[j]]=[b[j],b[0]];}
     return b;
   }
+  function levelPool(){
+    const all=bank.items.filter(eligible);
+    const second=new URLSearchParams(location.search).get('level')==='2';
+    const selected=all.filter(q=>second?q.level2===true:q.level2!==true);
+    return selected.length?selected:all;
+  }
   function choose(mode){
-    let candidates=bank.items.filter(eligible);
-    if(mode==='super'){const special=candidates.filter(q=>['challenge','graph','slider'].includes(q.type));if(special.length)candidates=special;}
+    let candidates=levelPool();
+    if(mode==='super'){const special=candidates.filter(q=>['challenge','graph','slider','function'].includes(q.type));if(special.length)candidates=special;}
     const wi=wrongPool.findIndex(q=>candidates.includes(q));
     if(wi>=0&&Math.random()<0.22)return wrongPool.splice(wi,1)[0];
     let avail=pool.filter(q=>candidates.includes(q));
@@ -182,7 +188,7 @@
   });
   window.addEventListener('mario-final-test',e=>{
     currentMario=e.detail&&e.detail.mario;superMode=false;sourceReward='final';finalMode=true;
-    finalQuestions=bank?bank.items.filter(eligible).slice():[];
+    finalQuestions=bank?levelPool().slice():[];
     for(let i=finalQuestions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[finalQuestions[i],finalQuestions[j]]=[finalQuestions[j],finalQuestions[i]];}
     finalQuestions=finalQuestions.slice(0,5);finalIndex=0;finalCorrect=0;finalFinished=false;finalPassed=false;
     window.__marioQuizPaused=true;panel.hidden=false;title.textContent='🏁 Der große Abschlusstest';
