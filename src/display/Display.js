@@ -24,16 +24,16 @@ export default class Display {
     loadWorld() {
         const spriteSheets = this.spriteSheets;
         const loadedSheets = this.loadedSheets;
+        const whenReady = (image, callback) => {
+            if (image.complete && image.naturalWidth > 0) callback();
+            else image.addEventListener("load", callback, { once: true });
+        };
         whenReady(thanksImage, () => {
             const thanksSheet = new SpriteSheet(thanksImage, 600, 400);
             thanksSheet.addSprite("thanks", 0, 0);
             spriteSheets.set("thanks", thanksSheet);
             loadedSheets.add("thanks");
         });
-        const whenReady = (image, callback) => {
-            if (image.complete && image.naturalWidth > 0) callback();
-            else image.addEventListener("load", callback, { once: true });
-        };
         const loadBackgroundTiles = () => {
             const backgroundSheet = new SpriteSheet(backgroundImage, 29, 29);
             backgroundSheet1Sprites.sprites.forEach(sprite => backgroundSheet.addSprite(sprite.name, sprite.x, sprite.y));
