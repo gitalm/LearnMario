@@ -24,7 +24,9 @@ export default class Game {
             else this.mario.score = Number(sessionStorage.getItem("learnmario-total-score") || 0);
         } catch (error) {}
         this.objects.add(this.mario);
-        const scoreTargets = { 1: 500, 2: 800, 3: 1100 };
+        // Die 1000-Punkte-Abschlussprämie bleibt im Gesamtpunktestand erhalten.
+        // Daher sind die Türschwellen kumulativ: 500 + 1000 + 800 sowie danach +1000 + 1100.
+        const scoreTargets = { 1: 500, 2: 2300, 3: 4400 };
         this.goalDoor = new GoalDoor(216 * 29, 12 * 29, scoreTargets[this.level]);
         this.objects.add(this.goalDoor);
         this.gameOver = false;
