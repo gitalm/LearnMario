@@ -14,35 +14,55 @@ export default class FallingRock extends GameObject {
         this.fallSpeed = 0;
         this.armed = false;
         this.landedAt = 0;
+        this.state = 'waiting';
+        this.nextDropAt = 2 + Math.random() * 5;
+        this.shakeTime = 0;
+        this.baseX = x;
+        this.respawnAt = 0;
     }
     update(deltaTime, totalTime, objects, mario) {
-        if (!this.armed && mario && mario.pos.x > this.trigger) {
-            this.armed = true;
-            this.fallSpeed = 80;
+        if (this.state === 'waiting' && mario && totalTime >= this.nextDropAt
+            && mario.pos.x > this.trigger && mario.pos.x < this.trigger + 330) {
+            this.state = 'shaking';
+            this.shakeTime = 0.75;
         }
-        if (this.armed) {
-            this.fallSpeed = Math.min(620, this.fallSpeed + 1500 * deltaTime);
+        if (this.state === 'shaking') {
+            this.shakeTime -= deltaTime;
+            this.pos.x = this.baseX + Math.sin(totalTime * 42) * 3.5;
+            if (this.shakeTime <= 0) {
+                this.state = 'falling';
+                this.fallSpeed = 90;
+            }
+        } else if (this.state === 'falling') {
+            this.fallSpeed = Math.min(540, this.fallSpeed + 1150 * deltaTime);
             this.pos.y += this.fallSpeed * deltaTime;
             if (this.pos.y > 390) {
+                this.state = 'cooldown';
                 this.pos.y = this.startY;
+                this.pos.x = this.baseX;
                 this.fallSpeed = 0;
-                this.armed = false;
+                this.respawnAt = totalTime + 8 + Math.random() * 5;
             }
+        } else if (this.state === 'cooldown' && totalTime >= this.respawnAt) {
+            this.state = 'waiting';
+            this.nextDropAt = totalTime + 3 + Math.random() * 5;
         }
     }
     collides(mario) {
-        if (!mario.invinciblity && !mario.quizQuestionPending) {
+        if (this.state === 'falling' && !mario.invinciblity && !mario.quizQuestionPending) {
             if (mario.lives === 2 && !music.paused) mushroomMarioHitSound.play();
             mario.damage();
         }
     }
     draw(ctx, sheets, camera) {
         const x=Math.round(this.pos.x-camera.pos.x), y=Math.round(this.pos.y-camera.pos.y);
-        ctx.save();ctx.imageSmoothingEnabled=false;
-        ctx.fillStyle='#565d68';ctx.fillRect(x+7,y,24,7);ctx.fillRect(x+2,y+7,34,20);ctx.fillRect(x+7,y+27,24,8);
-        ctx.fillStyle='#858d98';ctx.fillRect(x+8,y+5,18,6);ctx.fillRect(x+5,y+14,8,7);
-        ctx.fillStyle='#343b46';ctx.fillRect(x+2,y+27,8,6);ctx.fillRect(x+27,y+25,9,8);
-        ctx.fillStyle='#c2c8ce';ctx.fillRect(x+13,y+10,5,4);
-        ctx.restore();
+        const sheet=sheets.get("fallingRock");
+        if (sheet) {
+            sheet.draw("rock",ctx,x,y);
+            if (this.state === 'shaking') {
+                ctx.save();ctx.fillStyle='#fff2a6';ctx.font='bold 14px sans-serif';ctx.fillText('!',x+14,y-5);ctx.restore();
+            }
+            return;
+        }
     }
 }
