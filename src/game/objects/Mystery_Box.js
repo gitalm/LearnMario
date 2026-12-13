@@ -35,11 +35,12 @@ export default class MysteryBox extends GameObject {
             mario.jump.cancel();
             if (this.hit) return;
             this.hit = true;
-            if (this.tile.item === "heart" && !this.heartRewardUsed) this.heartRewardUsed = true;
+            const rewardType = this.tile.item === "heart" && !this.heartRewardUsed ? "heart" : "question";
+            if (rewardType === "heart") this.heartRewardUsed = true;
             this.status = "collided";
             if (this.boxJump) this.boxJump.start();
             window.dispatchEvent(new CustomEvent('mario-quiz-question', { detail: {
-                mario, source: "box", rewardType: this.tile.item === "heart" && !this.heartRewardUsed ? "heart" : "question"
+                mario, source: "box", rewardType
             } }));
             return;
         }
