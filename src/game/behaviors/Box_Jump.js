@@ -21,7 +21,6 @@ export default class BoxJump extends Behavior {
                 box.vel.y = 0;
                 if(this.duration < 0) {
                     box.setToTile(objects);
-                    objects.delete(box);
                 }
             }
         }
