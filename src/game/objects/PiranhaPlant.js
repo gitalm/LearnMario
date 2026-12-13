@@ -5,9 +5,9 @@ import { mushroomMarioHitSound, music } from '../../files';
 export default class PiranhaPlant extends GameObject {
     constructor(x, groundY) {
         super();
-        this.pos.set(x, groundY - 42);
+        this.pos.set(x, groundY - 50);
         this.width = 36;
-        this.height = 42;
+        this.height = 50;
         this.isStatic = true;
         this.baseY = groundY - 42;
         this.phase = Math.random() * Math.PI * 2;
