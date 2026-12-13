@@ -3,7 +3,7 @@
   "title": "Mathematik – Lineare Funktionen",
   "subject": "Mathematik",
   "grade": "Jahrgangsstufe 8–10",
-  "description": "Lineare Funktionen erkennen, aus Punkten bestimmen und die vollständige Funktionsgleichung f(x)=mx+t mit zwei Schiebereglern einstellen. Ausschließlich Geraden, keine quadratischen Funktionen.",
+  "description": "Lineare Funktionen erkennen, aus Punkten bestimmen und die vollständige Funktionsgleichung y=mx+t mit zwei Schiebereglern einstellen. Ausschließlich Geraden, keine quadratischen Funktionen.",
   "items": [
     {
       "id": "lf-01",
@@ -11,19 +11,19 @@
       "topic": "grundlagen",
       "question": "Welche Form hat eine lineare Funktion?",
       "answers": [
-        "f(x) = mx + t",
-        "f(x) = ax² + b",
-        "f(x) = 1/x",
-        "f(x) = x³"
+        "y = mx + t",
+        "y = ax² + b",
+        "y = 1/x",
+        "y = x³"
       ],
       "correct": 0,
-      "explanation": "Eine lineare Funktion hat die Form f(x) = mx + t. Ihr Graph ist eine Gerade."
+      "explanation": "Eine lineare Funktion hat die Form y = mx + t. Ihr Graph ist eine Gerade."
     },
     {
       "id": "lf-02",
       "type": "question",
       "topic": "steigung",
-      "question": "Was beschreibt m in f(x) = mx + t?",
+      "question": "Was beschreibt m in y = mx + t?",
       "answers": [
         "Die Steigung",
         "Den y-Achsenabschnitt",
@@ -37,7 +37,7 @@
       "id": "lf-03",
       "type": "question",
       "topic": "achsenabschnitt",
-      "question": "Wo schneidet f(x) = 3x − 2 die y-Achse?",
+      "question": "Wo schneidet y = 3x − 2 die y-Achse?",
       "answers": [
         "Bei y = −2",
         "Bei y = 3",
@@ -67,7 +67,7 @@
       "topic": "nullstelle",
       "question": "Was ist die Nullstelle einer Funktion?",
       "answers": [
-        "Der x-Wert, bei dem f(x) = 0 gilt",
+        "Der x-Wert, bei dem y = 0 gilt",
         "Der Schnittpunkt mit der y-Achse",
         "Die Steigung",
         "Der höchste Funktionswert"
@@ -79,7 +79,7 @@
       "id": "lf-06",
       "type": "graph",
       "topic": "graph-zu-funktion",
-      "question": "Welcher Graph gehört zu f(x) = 2x + 1?",
+      "question": "Welcher Graph gehört zu y = 2x + 1?",
       "graphs": [
         {
           "kind": "linear",
@@ -110,7 +110,7 @@
       "id": "lf-07",
       "type": "graph",
       "topic": "graph-zu-funktion",
-      "question": "Welcher Graph gehört zu f(x) = −x + 2?",
+      "question": "Welcher Graph gehört zu y = −x + 2?",
       "graphs": [
         {
           "kind": "linear",
@@ -141,7 +141,7 @@
       "id": "lf-08",
       "type": "graph",
       "topic": "graph-zu-funktion",
-      "question": "Welcher Graph gehört zu f(x) = 0,5x − 1?",
+      "question": "Welcher Graph gehört zu y = 0,5x − 1?",
       "graphs": [
         {
           "kind": "linear",
@@ -174,10 +174,10 @@
       "topic": "funktion-zu-graph",
       "question": "Welche Funktionsgleichung passt zum dargestellten Graphen? (Die Gerade schneidet die y-Achse bei 2 und steigt pro Schritt nach rechts um 3.)",
       "answers": [
-        "f(x) = 3x + 2",
-        "f(x) = 2x + 3",
-        "f(x) = −3x + 2",
-        "f(x) = 3x − 2"
+        "y = 3x + 2",
+        "y = 2x + 3",
+        "y = −3x + 2",
+        "y = 3x − 2"
       ],
       "correct": 0,
       "explanation": "Die Steigung beträgt 3, der y-Achsenabschnitt 2."
@@ -186,7 +186,7 @@
       "id": "lf-10",
       "type": "function",
       "topic": "funktion-einstellen",
-      "question": "Stelle die vollständige Funktion f(x) = 4x − 3 ein. Passe Steigung m und y-Achsenabschnitt b an.",
+      "question": "Stelle die vollständige Funktion y = 4x − 3 ein. Passe Steigung m und y-Achsenabschnitt t an.",
       "function": {
         "m": {
           "min": -5,
@@ -205,13 +205,13 @@
           "tolerance": 0.01
         }
       },
-      "explanation": "Der Faktor vor x ist die Steigung: m = 4. Die vollständige Funktionsgleichung ist f(x) = 4x − 3."
+      "explanation": "Der Faktor vor x ist die Steigung: m = 4. Die vollständige Funktionsgleichung ist y = 4x − 3."
     },
     {
       "id": "lf-11",
       "type": "function",
       "topic": "funktion-einstellen",
-      "question": "Stelle die vollständige Funktion f(x) = −2x + 1 ein. Passe Steigung m und y-Achsenabschnitt b an.",
+      "question": "Stelle die vollständige Funktion y = −2x + 1 ein. Passe Steigung m und y-Achsenabschnitt t an.",
       "function": {
         "m": {
           "min": -5,
@@ -230,13 +230,13 @@
           "tolerance": 0.01
         }
       },
-      "explanation": "Der konstante Term ist t = 1. Die vollständige Funktionsgleichung ist f(x) = -2x + 1."
+      "explanation": "Der konstante Term ist t = 1. Die vollständige Funktionsgleichung ist y = -2x + 1."
     },
     {
       "id": "lf-12",
       "type": "function",
       "topic": "funktion-einstellen",
-      "question": "Eine Gerade steigt bei Δx = 2 um Δy = 6. Stelle die Funktion f(x) = 3x − 1 ein.",
+      "question": "Eine Gerade steigt bei Δx = 2 um Δy = 6. Stelle die Funktion y = 3x − 1 ein.",
       "function": {
         "m": {
           "min": -5,
@@ -255,7 +255,7 @@
           "tolerance": 0.01
         }
       },
-      "explanation": "m = Δy / Δx = 6 / 2 = 3. Die vollständige Funktionsgleichung ist f(x) = 3x − 1."
+      "explanation": "m = Δy / Δx = 6 / 2 = 3. Die vollständige Funktionsgleichung ist y = 3x − 1."
     },
     {
       "id": "lf-13",
@@ -263,10 +263,10 @@
       "topic": "gleichung-bestimmen",
       "question": "Eine Gerade geht durch P(0|−1) und Q(2|3). Welche Gleichung gehört dazu?",
       "answers": [
-        "f(x) = 2x − 1",
-        "f(x) = x − 1",
-        "f(x) = 2x + 1",
-        "f(x) = −2x − 1"
+        "y = 2x − 1",
+        "y = x − 1",
+        "y = 2x + 1",
+        "y = −2x − 1"
       ],
       "correct": 0,
       "explanation": "m = (3 − (−1)) / (2 − 0) = 2. Der y-Achsenabschnitt ist −1.",
@@ -277,7 +277,7 @@
       "id": "lf-14",
       "type": "challenge",
       "topic": "nullstelle",
-      "question": "Bestimme die Nullstelle von f(x) = 2x − 6.",
+      "question": "Bestimme die Nullstelle von y = 2x − 6.",
       "answers": [
         "x = 3",
         "x = −3",
@@ -286,7 +286,7 @@
       ],
       "correct": 0,
       "explanation": "0 = 2x − 6 ⇒ 2x = 6 ⇒ x = 3.",
-      "hint": "Setze f(x) = 0 und löse nach x auf.",
+      "hint": "Setze y = 0 und löse nach x auf.",
       "level2": true
     },
     {
@@ -295,20 +295,20 @@
       "topic": "gleichung-bestimmen",
       "question": "Eine Gerade hat m = −2 und geht durch (0|4). Welche Funktion ist richtig?",
       "answers": [
-        "f(x) = −2x + 4",
-        "f(x) = 2x + 4",
-        "f(x) = −2x − 4",
-        "f(x) = 4x − 2"
+        "y = −2x + 4",
+        "y = 2x + 4",
+        "y = −2x − 4",
+        "y = 4x − 2"
       ],
       "correct": 0,
-      "explanation": "m = −2 und t = 4. Also f(x) = −2x + 4.",
+      "explanation": "m = −2 und t = 4. Also y = −2x + 4.",
       "level2": true
     },
     {
       "id": "lf-16",
       "type": "fact",
       "topic": "merksatz",
-      "content": "📌 Merke: In f(x) = mx + t ist m die Steigung und b der Schnittpunkt mit der y-Achse (genauer: dessen y-Koordinate)."
+      "content": "📌 Merke: In y = mx + t ist m die Steigung und b der Schnittpunkt mit der y-Achse (genauer: dessen y-Koordinate)."
     },
     {
       "id": "lf-17",
@@ -320,13 +320,13 @@
       "id": "lf-18",
       "type": "hint",
       "topic": "nullstelle",
-      "content": "💡 Für die Nullstelle setzt du f(x) = 0. Bei mx + t = 0 folgt x = −b/m (für m ≠ 0)."
+      "content": "💡 Für die Nullstelle setzt du y = 0. Bei mx + t = 0 folgt x = −b/m (für m ≠ 0)."
     },
     {
       "id": "lf-19",
       "type": "question",
       "topic": "sonderfall",
-      "question": "Wie sieht der Graph von f(x) = 5 aus?",
+      "question": "Wie sieht der Graph von y = 5 aus?",
       "answers": [
         "Eine waagerechte Gerade bei y = 5",
         "Eine senkrechte Gerade bei x = 5",
@@ -334,7 +334,7 @@
         "Eine Parabel"
       ],
       "correct": 0,
-      "explanation": "f(x) = 0x + 5. Die Steigung ist null."
+      "explanation": "y = 0x + 5. Die Steigung ist null."
     },
     {
       "id": "lf-20",
@@ -348,13 +348,13 @@
         "Immer"
       ],
       "correct": 0,
-      "explanation": "Bei t = 0 verläuft die Gerade durch den Ursprung: f(x) = mx."
+      "explanation": "Bei t = 0 verläuft die Gerade durch den Ursprung: y = mx."
     },
     {
       "id": "lf-21",
       "type": "function",
       "topic": "funktion-einstellen",
-      "question": "Stelle die Gerade f(x) = 2x + 1 ein. Passe dafür sowohl die Steigung als auch den y-Achsenabschnitt an.",
+      "question": "Stelle die Gerade y = 2x + 1 ein. Passe dafür sowohl die Steigung als auch den y-Achsenabschnitt an.",
       "function": {
         "m": {
           "min": -4,
@@ -378,7 +378,7 @@
       "id": "lf-22",
       "type": "function",
       "topic": "funktion-einstellen",
-      "question": "Stelle die fallende Gerade f(x) = −x + 3 ein.",
+      "question": "Stelle die fallende Gerade y = −x + 3 ein.",
       "function": {
         "m": {
           "min": -4,
@@ -402,7 +402,7 @@
       "id": "lf-23",
       "type": "function",
       "topic": "funktion-einstellen",
-      "question": "Stelle die Gerade f(x) = 0,5x − 2 ein.",
+      "question": "Stelle die Gerade y = 0,5x − 2 ein.",
       "function": {
         "m": {
           "min": -4,
@@ -426,7 +426,7 @@
       "id": "lf-24",
       "type": "function",
       "topic": "funktion-einstellen",
-      "question": "Stelle die waagerechte Gerade f(x) = 2 ein.",
+      "question": "Stelle die waagerechte Gerade y = 2 ein.",
       "function": {
         "m": {
           "min": -4,
@@ -450,7 +450,7 @@
       "id": "lf-25",
       "type": "function",
       "topic": "funktion-einstellen",
-      "question": "Stelle die Gerade durch den Ursprung mit der Steigung 3 ein: f(x) = 3x.",
+      "question": "Stelle die Gerade durch den Ursprung mit der Steigung 3 ein: y = 3x.",
       "function": {
         "m": {
           "min": -4,
