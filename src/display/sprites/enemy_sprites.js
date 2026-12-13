@@ -3,19 +3,19 @@ export default {
         {
             "SpriteSheet": "piranhaPlant",
             "width": 36,
-            "height": 42,
+            "height": 50,
             "sprites": [
-                {"name":"plant1","x":164,"y":432},
-                {"name":"plant2","x":205,"y":432},
-                {"name":"plant3","x":246,"y":432},
-                {"name":"plant4","x":287,"y":432}
+                {"name":"plant1","x":164,"y":526},
+                {"name":"plant2","x":205,"y":526},
+                {"name":"plant3","x":246,"y":526},
+                {"name":"plant4","x":287,"y":526}
             ]
         },
         {
             "SpriteSheet": "fallingRock",
-            "width": 40,
-            "height": 40,
-            "sprites": [{"name":"rock","x":284,"y":318}]
+            "width": 36,
+            "height": 42,
+            "sprites": [{"name":"rock","x":282,"y":262}]
         },
         {
             "SpriteSheet": "ghostBoss",
