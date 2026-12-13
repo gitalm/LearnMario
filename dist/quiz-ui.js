@@ -77,7 +77,7 @@
   function plot(canvas,s){
     const c=canvas.getContext('2d'),w=320,h=240,L=38,R=308,T=12,B=207;
     canvas.width=w*2;canvas.height=h*2;c.scale(2,2);
-    const fn=x=>s.kind==='quadratic'?s.a*x*x+s.b*x+s.c:s.m*x+(s.t??s.b);
+    const fn=x=>s.kind==='quadratic'?s.a*x*x+s.b*x+s.c:s.kind==='rational'?s.a/Math.pow(x-(s.h||0),s.power||1)+(s.k||0):s.m*x+(s.t??s.b);
     const xMin=-5,xMax=5,yMin=-5,yMax=5;
     const X=x=>L+(x-xMin)/(xMax-xMin)*(R-L),Y=y=>B-(y-yMin)/(yMax-yMin)*(B-T);
     c.fillStyle='#fff';c.fillRect(0,0,w,h);

@@ -3,7 +3,7 @@
   "title": "Mathematik – Funktionen und Graphen",
   "subject": "Mathematik",
   "grade": "Sekundarstufe I / II",
-  "description": "Wiederholung zu linearen und quadratischen Funktionen sowie Ableitungen – mit Graphenauswahl und Schiebereglern.",
+  "description": "Lineare und quadratische Funktionen, Rationalfunktionen, Graphen, Ableitungsregeln und Ableitungsfunktionen.",
   "items": [
     {
       "id": "lin-01",
@@ -288,6 +288,62 @@
       ],
       "correct": 0,
       "explanation": "Der Scheitelpunkt liegt bei (0|−3), und a > 0. Daher passt f(x) = x² − 3."
+    },
+    {
+      "id": "rat-fg-01",
+      "type": "question",
+      "topic": "rationalfunktionen",
+      "question": "Welche Funktion hat bei x = −1 eine senkrechte Asymptote und bei y = 2 eine waagrechte Asymptote?",
+      "answers": [
+        "f(x) = 1/(x + 1) + 2",
+        "f(x) = 1/(x − 1) + 2",
+        "f(x) = 1/(x + 1) − 2",
+        "f(x) = x + 2"
+      ],
+      "correct": 0,
+      "explanation": "Der Nenner x + 1 wird bei x = −1 null; +2 verschiebt die waagrechte Asymptote auf y = 2."
+    },
+    {
+      "id": "rat-fg-02",
+      "type": "question",
+      "topic": "ableitungen",
+      "question": "Welche Regel ist für f(x) = 1/x besonders hilfreich?",
+      "answers": [
+        "1/x = x⁻¹ und dann die Potenzregel",
+        "Die Ableitung ist immer 1",
+        "Man darf Brüche nicht ableiten",
+        "Nur die Quotientenregel ist möglich"
+      ],
+      "correct": 0,
+      "explanation": "Die Schreibweise als negative Potenz macht die Potenzregel direkt anwendbar."
+    },
+    {
+      "id": "rat-fg-03",
+      "type": "question",
+      "topic": "ableitungen",
+      "question": "Was ist die Ableitung von f(x) = 2x³ − 5x + 4?",
+      "answers": [
+        "6x² − 5",
+        "6x − 5",
+        "2x² − 5",
+        "6x² + 4"
+      ],
+      "correct": 0,
+      "explanation": "Mit Potenzregel und Summenregel: (2x³)' = 6x², (−5x)' = −5 und 4' = 0."
+    },
+    {
+      "id": "rat-fg-04",
+      "type": "question",
+      "topic": "ableitungsgraphen",
+      "question": "Der Graph von f' liegt im Intervall vollständig unterhalb der x-Achse. Was gilt für f?",
+      "answers": [
+        "f fällt im Intervall.",
+        "f steigt im Intervall.",
+        "f ist konstant.",
+        "f hat dort zwingend ein Maximum."
+      ],
+      "correct": 0,
+      "explanation": "Negative Ableitungswerte bedeuten negative Tangentensteigungen."
     }
   ]
 }

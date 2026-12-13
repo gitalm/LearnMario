@@ -1,46 +1,44 @@
 {
   "sets": [
     {
-      "file": "nt7-dichte-magnetismus.json",
-      "title": "Natur und Technik 7 – Dichte & Magnetismus",
-      "subject": "Natur und Technik",
-      "grade": "7"
-    },
-    {
-      "file": "mathe-lineare-funktionen.json",
-      "title": "Mathematik – Lineare Funktionen (großer Übungssatz)",
+      "id": "mathe-ableitungen-lineare-funktionen",
+      "title": "Mathematik – Funktionen, Rationalfunktionen & Ableitungen",
       "subject": "Mathematik",
-      "grade": "8–10"
+      "grade": "Sekundarstufe II / Einstieg",
+      "file": "mathe-ableitungen-lineare-funktionen.json",
+      "questionCount": 40
     },
     {
-      "file": "mathe-graphen.json",
+      "id": "mathe-funktionen-graphen",
+      "title": "Mathematik – Funktionen und Graphen",
+      "subject": "Mathematik",
+      "grade": "Sekundarstufe I / II",
+      "file": "mathe-funktionen-graphen.json",
+      "questionCount": 20
+    },
+    {
+      "id": "mathe-graphen",
       "title": "Mathe-Abenteuer – Funktionen & Graphen",
       "subject": "Mathematik",
-      "grade": "7–11"
+      "grade": "7–11",
+      "file": "mathe-graphen.json",
+      "questionCount": 14
     },
     {
-      "file": "mathe-funktionen-graphen.json",
-      "title": "Mathematik – Funktionen, Graphen & Ableitungen",
+      "id": "mathe-lineare-funktionen",
+      "title": "Mathematik – Lineare Funktionen",
       "subject": "Mathematik",
-      "grade": "Sek I/II"
+      "grade": "Jahrgangsstufe 8–10",
+      "file": "mathe-lineare-funktionen.json",
+      "questionCount": 61
     },
     {
-      "file": "mathe-ableitungen-lineare-funktionen.json",
-      "title": "Mathematik – Ableitungen & lineare Funktionen",
-      "subject": "Mathematik",
-      "grade": "Sek I/II"
-    },
-    {
-      "file": "physik-klasse-8.json",
-      "title": "Physik – Klasse 8",
-      "subject": "Physik",
-      "grade": "8"
-    },
-    {
-      "file": "physik-demo.json",
-      "title": "Physik – Demo-Fragensatz",
-      "subject": "Physik",
-      "grade": "8–11"
+      "id": "nt7-dichte-magnetismus",
+      "title": "Natur und Technik 7 – Dichte & Magnetismus",
+      "subject": "Natur und Technik",
+      "grade": "7",
+      "file": "nt7-dichte-magnetismus.json",
+      "questionCount": 48
     }
   ]
 }
