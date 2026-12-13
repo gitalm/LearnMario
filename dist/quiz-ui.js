@@ -20,7 +20,7 @@
       }else if(t==='slider'){
         if(!q.question||!q.slider||typeof q.slider.correct!=='number')throw Error('Slider-Aufgabe '+(i+1)+' ist unvollständig.');
       }else if(t==='function'){
-        if(!q.question||!q.function||!q.function.m||!q.function.t||typeof q.function.m.correct!=='number'||typeof q.function.t.correct!=='number')throw Error('Funktions-Aufgabe '+(i+1)+' benötigt Zielwerte für m und b.');
+        if(!q.question||!q.function||!q.function.m||!q.function.t||typeof q.function.m.correct!=='number'||typeof q.function.t.correct!=='number')throw Error('Funktions-Aufgabe '+(i+1)+' benötigt Zielwerte für m und t.');
       }else if(!['fact','hint'].includes(t)||!(q.content||q.text))throw Error('Lernbaustein '+(i+1)+' ist unvollständig.');
     });return d;
   }
