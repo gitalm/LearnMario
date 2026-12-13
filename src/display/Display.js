@@ -24,59 +24,50 @@ export default class Display {
     loadWorld() {
         const spriteSheets = this.spriteSheets;
         const loadedSheets = this.loadedSheets;
-        thanksImage.onload = function() {
+        whenReady(thanksImage, () => {
             const thanksSheet = new SpriteSheet(thanksImage, 600, 400);
-            thanksSheet.addSprite( "thanks", 0, 0);
+            thanksSheet.addSprite("thanks", 0, 0);
             spriteSheets.set("thanks", thanksSheet);
             loadedSheets.add("thanks");
-
-        }
+        });
+        const whenReady = (image, callback) => {
+            if (image.complete && image.naturalWidth > 0) callback();
+            else image.addEventListener("load", callback, { once: true });
+        };
         const loadBackgroundTiles = () => {
             const backgroundSheet = new SpriteSheet(backgroundImage, 29, 29);
             backgroundSheet1Sprites.sprites.forEach(sprite => backgroundSheet.addSprite(sprite.name, sprite.x, sprite.y));
             spriteSheets.set("background", backgroundSheet);
             loadedSheets.add("background");
         };
-        const markLoaded = (image, key) => {
-            const done = () => loadedSheets.add(key);
-            if (image.complete && image.naturalWidth > 0) done();
-            else image.addEventListener("load", done, { once: true });
-        };
-        if (backgroundImage.complete && backgroundImage.naturalWidth > 0) loadBackgroundTiles();
-        else backgroundImage.addEventListener("load", loadBackgroundTiles, { once: true });
+        const markLoaded = (image, key) => whenReady(image, () => loadedSheets.add(key));
+        whenReady(backgroundImage, loadBackgroundTiles);
         markLoaded(backgroundFirstLayerImage, "backgroundLastLayer");
         markLoaded(level2BackgroundImage, "level2Background");   
 
-        marioImage.onload = function () {
-            marioSheetSprites.marios.forEach((mario) => {
+        whenReady(marioImage, () => {
+            marioSheetSprites.marios.forEach(mario => {
                 const marioSheet = new SpriteSheet(marioImage, mario.width, mario.height);
                 mario.sprites.forEach(sprite => {
-                    if (sprite.type === "flip") {
-                        marioSheet.addSpriteFlipped(sprite.name, sprite.x, sprite.y);
-                    } else {
-                        marioSheet.addSprite(sprite.name, sprite.x, sprite.y);
-                    }
+                    if (sprite.type === "flip") marioSheet.addSpriteFlipped(sprite.name, sprite.x, sprite.y);
+                    else marioSheet.addSprite(sprite.name, sprite.x, sprite.y);
                 });
-                spriteSheets.set( mario.SpriteSheet , marioSheet);
-            })
+                spriteSheets.set(mario.SpriteSheet, marioSheet);
+            });
             loadedSheets.add("mario");
-        }
+        });
 
-        enemiesImage.onload = function () {
-            enemiesSheetSprites.enemies.forEach((enemy) => {
+        whenReady(enemiesImage, () => {
+            enemiesSheetSprites.enemies.forEach(enemy => {
                 const enemySheet = new SpriteSheet(enemiesImage, enemy.width, enemy.height);
-                enemy.sprites.forEach( (sprite) => {
-                    if (sprite.type === "flip") {
-                        enemySheet.addSpriteFlipped(sprite.name, sprite.x, sprite.y);
-
-                    } else {
-                        enemySheet.addSprite(sprite.name, sprite.x, sprite.y);
-                    }
+                enemy.sprites.forEach(sprite => {
+                    if (sprite.type === "flip") enemySheet.addSpriteFlipped(sprite.name, sprite.x, sprite.y);
+                    else enemySheet.addSprite(sprite.name, sprite.x, sprite.y);
                 });
-                spriteSheets.set( enemy.SpriteSheet, enemySheet);
-            })
+                spriteSheets.set(enemy.SpriteSheet, enemySheet);
+            });
             loadedSheets.add("enemies");
-        }
+        });
     }
 
 
