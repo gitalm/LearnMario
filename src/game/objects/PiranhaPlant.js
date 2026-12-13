@@ -23,6 +23,12 @@ export default class PiranhaPlant extends GameObject {
         }
     }
     draw(ctx, sheets, camera) {
+        const sheet = sheets.get("piranhaPlant");
+        if (sheet) {
+            const frame = this.animationFrame(["plant1","plant2","plant3","plant4"], this.phase + this.baseY, 0.18);
+            sheet.draw(frame, ctx, this.pos.x - camera.pos.x, this.pos.y - camera.pos.y);
+            return;
+        }
         const x = Math.round(this.pos.x - camera.pos.x), y = Math.round(this.pos.y - camera.pos.y);
         ctx.save(); ctx.imageSmoothingEnabled = false;
         // grüner Stängel und Blätter
