@@ -1,6 +1,5 @@
 import GameObject from './Game_Object';
 import BoxJump from '../behaviors/Box_Jump';
-import Mushroom from './Mushroom';
 import { itemEmergingSound, stomp2Sound,music } from '../../files';
 
 export default class MysteryBox extends GameObject {
@@ -17,6 +16,7 @@ export default class MysteryBox extends GameObject {
         this.frame = "mysteryBox1";
         this.hit = false;
         this.rearmAt = null;
+        this.heartRewardUsed = false;
         this.status = "ignoreCollisions";
         this.boxIdleAnimation = ["mysteryBox1", "mysteryBox2", "mysteryBox3", "mysteryBox4"];
 
@@ -35,10 +35,11 @@ export default class MysteryBox extends GameObject {
             mario.jump.cancel();
             if (this.hit) return;
             this.hit = true;
+            if (this.tile.item === "heart" && !this.heartRewardUsed) this.heartRewardUsed = true;
             this.status = "collided";
             if (this.boxJump) this.boxJump.start();
             window.dispatchEvent(new CustomEvent('mario-quiz-question', { detail: {
-                mario, source: "box", rewardType: this.tile.item === "heart" ? "heart" : "question"
+                mario, source: "box", rewardType: this.tile.item === "heart" && !this.heartRewardUsed ? "heart" : "question"
             } }));
             return;
         }
@@ -83,9 +84,9 @@ export default class MysteryBox extends GameObject {
         this.tile.name = "singlePlatform";
         this.tile.type = "ground";
         
-        const mushroom = new Mushroom(this.pos.x, this.pos.y);
+        // Lernboxen erzeugen keine Pilze/Power-ups: Das Quiz ist die Belohnung.
+        // Die Box wird nach kurzer Pause wieder zur Fragebox und bleibt benutzbar.
         if (!music.paused) itemEmergingSound.play();
-        objects.add(mushroom);
     }
 
     draw(ctx, spriteSheets, camera) {
