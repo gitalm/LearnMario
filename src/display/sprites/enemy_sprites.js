@@ -1,5 +1,31 @@
 export default {
     "enemies": [
+        {
+            "SpriteSheet": "piranhaPlant",
+            "width": 36,
+            "height": 42,
+            "sprites": [
+                {"name":"plant1","x":164,"y":492},
+                {"name":"plant2","x":205,"y":492},
+                {"name":"plant3","x":246,"y":492},
+                {"name":"plant4","x":287,"y":492}
+            ]
+        },
+        {
+            "SpriteSheet": "fallingRock",
+            "width": 36,
+            "height": 38,
+            "sprites": [{"name":"rock","x":284,"y":356}]
+        },
+        {
+            "SpriteSheet": "ghostBoss",
+            "width": 72,
+            "height": 70,
+            "sprites": [
+                {"name":"ghost1","x":360,"y":1180},
+                {"name":"ghost2","x":360,"y":1210}
+            ]
+        },
         { 
             "SpriteSheet": "bullet",
             "width": 140,
