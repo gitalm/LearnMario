@@ -27,24 +27,26 @@ export default class Bullet extends GameObject {
     }
 
     collides(mario) {
-        if (mario.invinciblity || mario.quizQuestionPending || this.hitMario) return;
-        if (!this.falling) {
-            if (mario.vel.y > this.vel.y &&  mario.getBottom() > this.getTop() && mario.getLastBottom() <= this.getTop() ) {
-                if (!music.paused) {
-                    stomp2Sound.currentTime = 0;
-                    stomp2Sound.play();
-                }
-                mario.stomp.bounce();
-                this.vel.y += 40;
-                this.vel.x = 0;
-                this.removeBehavior("ignoreGravity");
-                this.removeBehavior("autoMove");
-                this.falling = true;
-            } else {
-                if (mario.lives === 2 && !music.paused) mushroomMarioHitSound.play();
-                this.hitMario = true;
-                mario.damage();
+        if (mario.quizQuestionPending || this.falling) return;
+        // Ein Sprung von oben besiegt die Rakete auch während Marios Schutzphase.
+        const stompedFromAbove = mario.vel.y > this.vel.y
+            && mario.getBottom() > this.getTop()
+            && mario.getLastBottom() <= this.getTop();
+        if (stompedFromAbove) {
+            if (!music.paused) {
+                stomp2Sound.currentTime = 0;
+                stomp2Sound.play();
             }
+            mario.stomp.bounce();
+            this.vel.y += 40;
+            this.vel.x = 0;
+            this.removeBehavior("ignoreGravity");
+            this.removeBehavior("autoMove");
+            this.falling = true;
+        } else if (!mario.invinciblity && !this.hitMario) {
+            if (mario.lives === 2 && !music.paused) mushroomMarioHitSound.play();
+            this.hitMario = true;
+            mario.damage();
         }
     }
     draw(ctx, spriteSheets, camera) {
