@@ -29,7 +29,7 @@ export default class Game {
         this.objects.add(this.mario);
         // Die Punktzahl wird zwischen den Leveln übernommen. Jedes neue Level
         // verlangt zusätzlich 500 / 800 / 1100 Punkte ab dem jeweiligen Startstand.
-        const additionalTargets = { 1: 200, 2: 200, 3: 200 };
+        const additionalTargets = { 1: 500, 2: 500, 3: 500 };
         this.goalDoor = new GoalDoor(216 * 29, 12 * 29, this.mario.score + additionalTargets[this.level]);
         this.goalDoor.requiresBoss = this.level === 3;
         this.objects.add(this.goalDoor);
