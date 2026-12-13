@@ -114,7 +114,7 @@
       const fmt=n=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:2});
       const update=()=>{
         const m=Number(controls[0].range.value),t=Number(controls[1].range.value);
-        equation.textContent='f(x) = '+(m===1?'':m===-1?'−':fmt(m)+' · ')+'x '+(t<0?'− '+fmt(Math.abs(t)):'+ '+fmt(t));
+        equation.textContent='y = '+(m===1?'':m===-1?'−':fmt(m)+' · ')+'x '+(t<0?'− '+fmt(Math.abs(t)):'+ '+fmt(t));
         plot(canvas,{kind:'linear',m,t});
       };
       [['Steigung m',cfg.m],['y-Achsenabschnitt t',cfg.t]].forEach(([name,s])=>{
