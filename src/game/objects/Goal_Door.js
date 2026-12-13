@@ -19,7 +19,7 @@ export default class GoalDoor extends GameObject {
     }
 
     update(deltaTime, totalTime, objects, mario) {
-        if (this.open && this.needsReentry && mario && !this.overlaps(mario)) this.needsReentry = false;
+        if (this.needsReentry && mario && !this.overlaps(mario)) this.needsReentry = false;
     }
 
     finish(mario) {
@@ -37,7 +37,7 @@ export default class GoalDoor extends GameObject {
     }
 
     collides(mario) {
-        if (this.completed) return;
+        if (this.completed || this.needsReentry) return;
         if (this.requiresBoss && !this.bossDefeated) {
             if (!this.lockedNoticeShown) {
                 this.lockedNoticeShown = true;
