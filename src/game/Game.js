@@ -14,12 +14,14 @@ export default class Game {
     constructor(height, width){
         this.height = height;
         this.width = width;
-        this.level = new URLSearchParams(window.location.search).get("level") === "2" ? 2 : 1;
+        const requestedLevel = Number(new URLSearchParams(window.location.search).get("level"));
+        this.level = [1, 2, 3].includes(requestedLevel) ? requestedLevel : 1;
         this.gravity = 20;
         this.objects = new Set();
         this.mario = new Mario();
         this.objects.add(this.mario);
-        this.goalDoor = new GoalDoor(216 * 29, 12 * 29, this.level === 2 ? 800 : 500);
+        const scoreTargets = { 1: 500, 2: 800, 3: 1100 };
+        this.goalDoor = new GoalDoor(216 * 29, 12 * 29, scoreTargets[this.level]);
         this.objects.add(this.goalDoor);
         this.gameOver = false;
         this.addSpawns()
@@ -104,6 +106,20 @@ export default class Game {
             newEnemy.trigger = enemy.trigger;
             enemies.add(newEnemy);
         })
+        if (this.level === 3) {
+            // Zwei zusätzliche Gegner machen den dritten Durchgang etwas anspruchsvoller.
+            const extraSpawns = [
+                { name: "dragon", x: 2550, y: 200, x1Limit: 2350, x2Limit: 2650, trigger: 2200 },
+                { name: "koopa", x: 4250, y: 200, x1Limit: 4050, x2Limit: 4450, trigger: 3900 }
+            ];
+            extraSpawns.forEach(enemy => {
+                let extraEnemy;
+                if (enemy.name === "dragon") extraEnemy = new Dragon(enemy.x, enemy.y, enemy.x1Limit, enemy.x2Limit);
+                else extraEnemy = new Koopa(enemy.x, enemy.y, enemy.x1Limit, enemy.x2Limit);
+                extraEnemy.trigger = enemy.trigger;
+                enemies.add(extraEnemy);
+            });
+        }
         this.mario.addBehavior(new SpawnEnemies(this.objects,enemies));
 
     }
