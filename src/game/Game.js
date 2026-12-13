@@ -19,6 +19,10 @@ export default class Game {
         this.gravity = 20;
         this.objects = new Set();
         this.mario = new Mario();
+        try {
+            if (this.level === 1) sessionStorage.removeItem("learnmario-total-score");
+            else this.mario.score = Number(sessionStorage.getItem("learnmario-total-score") || 0);
+        } catch (error) {}
         this.objects.add(this.mario);
         const scoreTargets = { 1: 500, 2: 800, 3: 1100 };
         this.goalDoor = new GoalDoor(216 * 29, 12 * 29, scoreTargets[this.level]);
