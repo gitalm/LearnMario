@@ -242,8 +242,9 @@
     }
   });
   const restart=$('#game-restart');if(restart)restart.addEventListener('click',()=>{
-    try{sessionStorage.removeItem('learnmario-total-score');}catch(e){}
-    window.location.href=window.location.pathname;
+    const level=Number(new URLSearchParams(window.location.search).get('level')||1);
+    if(level===1){try{sessionStorage.removeItem('learnmario-total-score');}catch(e){}}
+    const url=new URL(window.location.href);url.searchParams.set('level',String(level));window.location.href=url.pathname+url.search+url.hash;
   });
   const nextLevel=$('#level-next');if(nextLevel)nextLevel.addEventListener('click',()=>{
     const level=Number(new URLSearchParams(window.location.search).get('level')||1);
