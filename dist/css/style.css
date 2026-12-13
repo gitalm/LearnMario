@@ -127,3 +127,20 @@ h2 { font-size:clamp(11px,1.7vw,16px); line-height:1.6; text-align:center; margi
 .function-task .function-equation { text-align:center; font-size:clamp(18px,4vw,25px); }
 .function-task > div { display:grid; grid-template-columns:1fr auto; gap:5px 12px; align-items:center; }
 .function-task > div input { grid-column:1 / -1; width:100%; accent-color:#2457a6; }
+
+/* Funktionsaufgaben brauchen immer die volle Quizbreite, damit der Graph sichtbar bleibt. */
+#quiz-answers .function-task {
+    grid-column:1 / -1;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+}
+#quiz-answers .function-task .function-preview {
+    display:block;
+    width:min(100%,520px);
+    height:auto;
+    min-height:180px;
+    justify-self:center;
+    image-rendering:auto;
+}
+#quiz-answers .function-task > div { width:100%; box-sizing:border-box; }
