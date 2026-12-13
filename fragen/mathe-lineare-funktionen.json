@@ -103,7 +103,8 @@
         }
       ],
       "correct": 0,
-      "explanation": "Die Gerade steigt steil an und schneidet die y-Achse bei 1."
+      "explanation": "Die Gerade steigt steil an und schneidet die y-Achse bei 1.",
+      "level2": true
     },
     {
       "id": "lf-07",
@@ -133,7 +134,8 @@
         }
       ],
       "correct": 0,
-      "explanation": "Die Steigung ist −1 und der y-Achsenabschnitt 2."
+      "explanation": "Die Steigung ist −1 und der y-Achsenabschnitt 2.",
+      "level2": true
     },
     {
       "id": "lf-08",
@@ -163,7 +165,8 @@
         }
       ],
       "correct": 0,
-      "explanation": "Die Gerade steigt flach an und schneidet die y-Achse bei −1."
+      "explanation": "Die Gerade steigt flach an und schneidet die y-Achse bei −1.",
+      "level2": true
     },
     {
       "id": "lf-09",
@@ -267,7 +270,8 @@
       ],
       "correct": 0,
       "explanation": "m = (3 − (−1)) / (2 − 0) = 2. Der y-Achsenabschnitt ist −1.",
-      "hint": "Bestimme zuerst m = Δy / Δx. P liegt auf der y-Achse und verrät b."
+      "hint": "Bestimme zuerst m = Δy / Δx. P liegt auf der y-Achse und verrät b.",
+      "level2": true
     },
     {
       "id": "lf-14",
@@ -282,7 +286,8 @@
       ],
       "correct": 0,
       "explanation": "0 = 2x − 6 ⇒ 2x = 6 ⇒ x = 3.",
-      "hint": "Setze f(x) = 0 und löse nach x auf."
+      "hint": "Setze f(x) = 0 und löse nach x auf.",
+      "level2": true
     },
     {
       "id": "lf-15",
@@ -296,7 +301,8 @@
         "f(x) = 4x − 2"
       ],
       "correct": 0,
-      "explanation": "m = −2 und b = 4. Also f(x) = −2x + 4."
+      "explanation": "m = −2 und b = 4. Also f(x) = −2x + 4.",
+      "level2": true
     },
     {
       "id": "lf-16",
@@ -365,7 +371,8 @@
           "correct": 1
         }
       },
-      "explanation": "Die Gerade steigt pro Schritt nach rechts um 2. Sie schneidet die y-Achse bei 1."
+      "explanation": "Die Gerade steigt pro Schritt nach rechts um 2. Sie schneidet die y-Achse bei 1.",
+      "level2": true
     },
     {
       "id": "lf-22",
@@ -388,7 +395,8 @@
           "correct": 3
         }
       },
-      "explanation": "Die Steigung ist −1. Der Schnittpunkt mit der y-Achse liegt bei 3."
+      "explanation": "Die Steigung ist −1. Der Schnittpunkt mit der y-Achse liegt bei 3.",
+      "level2": true
     },
     {
       "id": "lf-23",
@@ -411,7 +419,8 @@
           "correct": -2
         }
       },
-      "explanation": "Die Gerade steigt flach an (m = 0,5) und schneidet die y-Achse bei −2."
+      "explanation": "Die Gerade steigt flach an (m = 0,5) und schneidet die y-Achse bei −2.",
+      "level2": true
     },
     {
       "id": "lf-24",
@@ -434,7 +443,8 @@
           "correct": 2
         }
       },
-      "explanation": "Eine waagerechte Gerade hat die Steigung m = 0 und liegt hier bei y = 2."
+      "explanation": "Eine waagerechte Gerade hat die Steigung m = 0 und liegt hier bei y = 2.",
+      "level2": true
     },
     {
       "id": "lf-25",
@@ -457,7 +467,8 @@
           "correct": 0
         }
       },
-      "explanation": "Die Gerade hat die Steigung 3 und geht durch den Ursprung. Daher ist b = 0."
+      "explanation": "Die Gerade hat die Steigung 3 und geht durch den Ursprung. Daher ist b = 0.",
+      "level2": true
     }
   ]
 }
