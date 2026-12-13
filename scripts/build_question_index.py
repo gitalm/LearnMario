@@ -90,7 +90,8 @@ def main():
                 function = item.get("function")
                 if not isinstance(item.get("question"), str) or not isinstance(function, dict):
                     fail(f"{prefix}: 'function' braucht question und function-Daten.")
-                for parameter in ("m", "b"):
+                parameters = ("m", "t") if "t" in function else ("m", "b")
+                for parameter in parameters:
                     values = function.get(parameter)
                     if not isinstance(values, dict) or not all(key in values for key in ("min", "max", "step", "value", "correct")):
                         fail(f"{prefix}: function.{parameter} benötigt min, max, step, value und correct.")
