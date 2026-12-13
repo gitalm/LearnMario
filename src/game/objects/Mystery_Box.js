@@ -16,6 +16,7 @@ export default class MysteryBox extends GameObject {
         this.originalPos = this.height * y;
         this.frame = "mysteryBox1";
         this.hit = false;
+        this.rearmAt = null;
         this.status = "ignoreCollisions";
         this.boxIdleAnimation = ["mysteryBox1", "mysteryBox2", "mysteryBox3", "mysteryBox4"];
 
@@ -35,6 +36,7 @@ export default class MysteryBox extends GameObject {
             if (this.hit) return;
             this.hit = true;
             this.status = "collided";
+            if (this.boxJump) this.boxJump.start();
             window.dispatchEvent(new CustomEvent('mario-quiz-question', { detail: {
                 mario, source: "box", rewardType: this.tile.item === "heart" ? "heart" : "question"
             } }));
@@ -54,7 +56,20 @@ export default class MysteryBox extends GameObject {
     update(deltaTime, totalTime, objects) {
         this.behaviors.forEach(behavior => {
             behavior.update(this, deltaTime, objects); //takes in object and deltaTime
-        })
+        });
+        // Getroffene Boxen werden nach kurzer Pause wieder zu Übungsboxen.
+        if (this.hit && this.tile.name === "singlePlatform") {
+            if (this.rearmAt === null) this.rearmAt = totalTime + 5;
+            if (totalTime >= this.rearmAt) {
+                this.tile.name = "mysteryBox";
+                this.tile.type = "box";
+                this.hit = false;
+                this.status = "ignoreCollisions";
+                this.pos.y = this.originalPos;
+                this.vel.y = 0;
+                this.rearmAt = null;
+            }
+        }
         this.decideFrame(totalTime, objects);
     }
     decideFrame(totalTime, objects) {
