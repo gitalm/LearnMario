@@ -20,7 +20,7 @@
       }else if(t==='slider'){
         if(!q.question||!q.slider||typeof q.slider.correct!=='number')throw Error('Slider-Aufgabe '+(i+1)+' ist unvollständig.');
       }else if(t==='function'){
-        if(!q.question||!q.function||!q.function.m||!q.function.t||typeof q.function.m.correct!=='number'||typeof q.function.t.correct!=='number')throw Error('Funktions-Aufgabe '+(i+1)+' benötigt Zielwerte für m und t.');
+        if(!q.question||!q.function||!q.function.m||!(q.function.t||q.function.b)||typeof q.function.m.correct!=='number'||typeof (q.function.t||q.function.b).correct!=='number')throw Error('Funktions-Aufgabe '+(i+1)+' benötigt Zielwerte für m und t.');
       }else if(!['fact','hint'].includes(t)||!(q.content||q.text))throw Error('Lernbaustein '+(i+1)+' ist unvollständig.');
     });return d;
   }
@@ -78,7 +78,7 @@
     for(let x=-4;x<=4;x++){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),B);c.stroke();}
     for(let y=-4;y<=4;y+=2){c.beginPath();c.moveTo(L,Y(y));c.lineTo(R,Y(y));c.stroke();}
     c.strokeStyle='#66738a';c.lineWidth=1.2;c.beginPath();c.moveTo(L,Y(0));c.lineTo(R,Y(0));c.moveTo(X(0),T);c.lineTo(X(0),B);c.stroke();
-    const fn=x=>s.kind==='quadratic'?s.a*x*x+s.t*x+s.c:s.m*x+s.t;c.strokeStyle='#2365c8';c.lineWidth=2.4;c.beginPath();let started=false;
+    const fn=x=>s.kind==='quadratic'?s.a*x*x+s.b*x+s.c:s.m*x+(s.t??s.b);c.strokeStyle='#2365c8';c.lineWidth=2.4;c.beginPath();let started=false;
     for(let px=L;px<=R;px+=1.5){const x=-4+(px-L)/(R-L)*8,y=fn(x);if(y < -8||y>8){started=false;continue;}if(!started){c.moveTo(px,Y(y));started=true;}else c.lineTo(px,Y(y));}c.stroke();
   }
   function answer(index,button){
@@ -107,7 +107,7 @@
     typeLabel.textContent=finalMode?'🏁 ABSCHLUSS '+(finalIndex+1)+'/'+finalQuestions.length:(labels[current.type||'question']||'❓ Frage');math(prompt);
     if(current.type==='function'){
       currentCorrect=0;
-      const cfg=current.function,w=document.createElement('div');w.className='slider-task function-task';
+      const cfg=current.function,interceptCfg=cfg.t||cfg.b,w=document.createElement('div');w.className='slider-task function-task';
       const canvas=document.createElement('canvas');canvas.className='function-preview';canvas.setAttribute('aria-label','Aktueller Graph der eingestellten linearen Funktion');
       const equation=document.createElement('output');equation.className='function-equation';
       const controls=[];
@@ -117,7 +117,7 @@
         equation.textContent='y = '+(m===1?'':m===-1?'−':fmt(m)+' · ')+'x '+(t<0?'− '+fmt(Math.abs(t)):'+ '+fmt(t));
         plot(canvas,{kind:'linear',m,t});
       };
-      [['Steigung m',cfg.m],['y-Achsenabschnitt t',cfg.t]].forEach(([name,s])=>{
+      [['Steigung m',cfg.m],['y-Achsenabschnitt t',interceptCfg]].forEach(([name,s])=>{
         const group=document.createElement('div'),label=document.createElement('label'),out=document.createElement('output'),range=document.createElement('input');
         label.textContent=name;range.type='range';range.min=s.min;range.max=s.max;range.step=s.step;range.value=s.value;
         out.textContent=fmt(s.value);range.addEventListener('input',()=>{out.textContent=fmt(range.value);update();});
@@ -126,7 +126,7 @@
       const check=document.createElement('button');check.type='button';check.className='quiz-answer';check.textContent='Funktion prüfen';
       check.addEventListener('click',()=>{
         const m=Number(controls[0].range.value),t=Number(controls[1].range.value);
-        const ok=Math.abs(m-cfg.m.correct)<=Number(cfg.m.tolerance||0.01)&&Math.abs(t-cfg.t.correct)<=Number(cfg.t.tolerance||0.01);
+        const ok=Math.abs(m-cfg.m.correct)<=Number(cfg.m.tolerance||0.01)&&Math.abs(t-interceptCfg.correct)<=Number(interceptCfg.tolerance||0.01);
         currentCorrect=ok?0:-1;answer(ok?0:1,check);
       });
       w.prepend(canvas,equation);w.append(check);answers.append(w);update();return;
