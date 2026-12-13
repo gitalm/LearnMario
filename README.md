@@ -51,8 +51,8 @@ Basierend auf [Super-Mario-World von jipham510](https://github.com/jipham510/Sup
 ## Drei Level
 
 - **Level 1:** ursprüngliche Wiesenwelt mit dem ursprünglichen Hintergrund und dem bewährten Laufweg; Ziel: 500 Punkte.
-- **Level 2:** Burgruinen-Hintergrund bei Abendrot und derselbe durchgängige Laufweg; es werden 800 weitere Punkte benötigt (kumulatives Türziel: 2300).
-- **Level 3:** Naturwelt im Mario-Stil, gleiche gut spielbare Streckenführung, zwei zusätzliche Gegner und anspruchsvollere Aufgaben; es werden 1100 weitere Punkte benötigt (kumulatives Türziel: 4400).
+- **Level 2:** Burgruinen-Hintergrund bei Abendrot und derselbe durchgängige Laufweg; es werden 800 weitere Punkte ab dem Startstand von Level 2 benötigt.
+- **Level 3:** Naturwelt im Mario-Stil, gleiche gut spielbare Streckenführung, zwei zusätzliche Gegner und anspruchsvollere Aufgaben; es werden 1100 weitere Punkte ab dem Startstand von Level 3 benötigt.
 - Die Punktzahl einschließlich der 1000-Punkte-Abschlussprämie wird zwischen den Leveln übernommen.
 - Jedes Level endet mit einem eigenen Abschlusstest aus fünf Fragen. Mindestens vier Antworten müssen richtig sein.
 - Nach dem bestandenen Test führt die Abschlusskarte zum nächsten Level. Nach Level 3 ist das Lernabenteuer vollständig abgeschlossen.
@@ -71,7 +71,7 @@ Dort gibt es eine Downloadübersicht. Alternativ sind die ZIP-Dateien direkt unt
 ### Abschluss und Bewertung
 
 - Level 1 und Level 2 melden den SCORM-Kurs noch nicht als bestanden.
-- Für die Level gelten Punktziele von **500** Punkten in Level 1 sowie jeweils **800** und **1100** zusätzlichen Punkten in Level 2 und 3. Die Türschwellen berücksichtigen die übertragenen Punkte und die Abschlussprämien.
+- Für die Level gelten Punktziele von **500** Punkten in Level 1 sowie jeweils **800** und **1100** zusätzlichen Punkten in Level 2 und 3. Die Türschwelle jedes Levels wird dynamisch aus dem übernommenen Punktestand plus dem jeweiligen Zusatz-Ziel berechnet.
 - In jedem Level müssen mindestens **4 von 5 Fragen** des Abschlusstests richtig sein.
 - Erst nach erfolgreichem Abschluss von Level 3 meldet LearnMario an Moodle den SCORM-Status `passed` und überträgt die erreichte Spielpunktzahl als `cmi.core.score.raw`.
 - Nach Level 1 und Level 2 wird der Zwischenstand als `incomplete` gespeichert. Der Übergang zum nächsten Level behält die SCORM-Sitzung bei.
