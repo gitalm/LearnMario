@@ -59,7 +59,7 @@ export default class MysteryBox extends GameObject {
         });
         // Getroffene Boxen werden nach kurzer Pause wieder zu Übungsboxen.
         if (this.hit && this.tile.name === "singlePlatform") {
-            if (this.rearmAt === null) this.rearmAt = totalTime + 5;
+            if (this.rearmAt === null) this.rearmAt = totalTime + 3.2;
             if (totalTime >= this.rearmAt) {
                 this.tile.name = "mysteryBox";
                 this.tile.type = "box";
