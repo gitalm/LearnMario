@@ -13,9 +13,9 @@ export default {
         },
         {
             "SpriteSheet": "fallingRock",
-            "width": 36,
-            "height": 38,
-            "sprites": [{"name":"rock","x":284,"y":356}]
+            "width": 40,
+            "height": 40,
+            "sprites": [{"name":"rock","x":284,"y":318}]
         },
         {
             "SpriteSheet": "ghostBoss",
