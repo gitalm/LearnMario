@@ -197,8 +197,8 @@
     window.__marioQuizPaused=true;panel.hidden=false;answers.replaceChildren();
     typeLabel.textContent='🔒 ZIELTÜR';
     title.textContent='Noch nicht genug Punkte!';
-    prompt.textContent='Sammle '+e.detail.requiredScore+' Punkte. Du hast aktuell '+(currentMario.score||0)+'. Springe weitere Frage- oder Herzboxen an!';
-    feedback.textContent='Jede richtig beantwortete Box bringt 100 Punkte.';
+    prompt.textContent='Du kannst Frageboxen nach kurzer Zeit erneut nutzen. Sammle '+e.detail.requiredScore+' Punkte – aktuell hast du '+(currentMario.score||0)+'. Übe weiter und versuche es danach erneut!';
+    feedback.textContent='Jede richtige Antwort bringt 100 Punkte. Die Übungsboxen laden sich wieder auf.';
     feedback.className='quiz-feedback';
     hintButton.hidden=true;hintBox.hidden=true;nextBtn.hidden=false;nextBtn.textContent='Weiter spielen ▶';updateScore();
   });
