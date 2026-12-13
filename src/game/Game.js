@@ -29,7 +29,7 @@ export default class Game {
         this.objects.add(this.mario);
         // Die Punktzahl wird zwischen den Leveln übernommen. Jedes neue Level
         // verlangt zusätzlich 500 / 800 / 1100 Punkte ab dem jeweiligen Startstand.
-        const additionalTargets = { 1: 300, 2: 400, 3: 500 };
+        const additionalTargets = { 1: 250, 2: 300, 3: 350 };
         this.goalDoor = new GoalDoor(216 * 29, 12 * 29, this.mario.score + additionalTargets[this.level]);
         this.goalDoor.requiresBoss = this.level === 3;
         this.objects.add(this.goalDoor);
@@ -181,7 +181,8 @@ export default class Game {
             platforms.forEach(([start,len,y]) => {
                 for (let x=start; x<start+len; x++) addTile(x,y,"platformMiddle","floatingPlatform");
             });
-            [[8,9],[30,9],[49,8],[74,9],[96,8],[121,9],[143,8],[162,9],[185,8],[207,9]].forEach(([x,y]) => {
+            [[8,9],[30,9],[49,8],[74,9],[96,8],[121,9],[143,8],[162,9],[185,8],[207,9],
+              [14,8],[42,8],[60,6],[88,7],[108,8],[134,7],[153,8],[173,7],[195,8],[214,8]].forEach(([x,y]) => {
                 addTile(x,y,"mysteryBox","box",x%3===0?"heart":"question");
             });
             // Kleine Zwischenstufen geben dem Level einen anderen Rhythmus.
@@ -210,6 +211,15 @@ export default class Game {
                     }
                 });
             });
+            if (this.level === 3) {
+                // Zusätzliche Übungsboxen im dritten Level – alle Frageboxen laden
+                // sich nach kurzer Zeit wieder auf.
+                [[25,9],[62,9],[94,9],[115,4],[166,4],[198,9]].forEach(([x,y]) => {
+                    const tile = {name:"mysteryBox",type:"box",item:"question"};
+                    this.setTile(x,y,tile);
+                    this.objects.add(new MysteryBox(x,y,tile));
+                });
+            }
         }
     }
     restartLevel(camera){
