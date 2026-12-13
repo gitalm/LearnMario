@@ -21,22 +21,33 @@ export default class MysteryBox extends GameObject {
 
     }
     collides(mario) {
-        if (mario.vel.y < 0) {
-            if (mario.pos.y < this.getBottom()) {
-                if (!music.paused) { 
-                    stomp2Sound.currentTime = 0;
-                    stomp2Sound.play();
-                }
-                mario.pos.y = this.getBottom();
-                mario.vel.y = 0;
-                mario.jump.cancel();
-                if (this.hit) return;
-                this.hit = true;
-                this.status = "collided";
-                // The quiz overlay pauses the game and handles the reward.
-                window.dispatchEvent(new CustomEvent('mario-quiz-question', { detail: {
-                    mario, source: "box", rewardType: this.tile.item === "heart" ? "heart" : "question"
-                } }));
+        const overlapsX = mario.getRight() > this.getLeft() && mario.getLeft() < this.getRight();
+        // Kopfstoß von unten: die vorherige Kopfposition muss unterhalb der Box liegen.
+        if (overlapsX && mario.vel.y < 0 && mario.getTop() < this.getBottom()
+            && mario.getLastTop() >= this.getBottom()) {
+            if (!music.paused) {
+                stomp2Sound.currentTime = 0;
+                stomp2Sound.play();
+            }
+            mario.pos.y = this.getBottom();
+            mario.vel.y = 0;
+            mario.jump.cancel();
+            if (this.hit) return;
+            this.hit = true;
+            this.status = "collided";
+            window.dispatchEvent(new CustomEvent('mario-quiz-question', { detail: {
+                mario, source: "box", rewardType: this.tile.item === "heart" ? "heart" : "question"
+            } }));
+            return;
+        }
+        // Auch beim Ducken bleiben Frageboxen seitlich feste Hindernisse.
+        if (mario.crouch && mario.crouch.active && mario.vel.x !== 0) {
+            if (mario.vel.x > 0 && mario.getLastRight() <= this.getLeft()) {
+                mario.pos.x = this.getLeft() - mario.width;
+                mario.vel.x = 0;
+            } else if (mario.vel.x < 0 && mario.getLastLeft() >= this.getRight()) {
+                mario.pos.x = this.getRight();
+                mario.vel.x = 0;
             }
         }
     }
