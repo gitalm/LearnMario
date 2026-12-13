@@ -102,6 +102,40 @@ export default class Display {
             
         }
     }
+    drawForestBackdrop() {
+        const c = this.ctx, w = this.width, h = this.height, shift = this.camera.pos.x / 4.6;
+        c.save();
+        c.imageSmoothingEnabled = false;
+        const sky = c.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, "#58c9ff"); sky.addColorStop(1, "#d8f6ff");
+        c.fillStyle = sky; c.fillRect(0, 0, w, h);
+        c.fillStyle = "#fff"; 
+        for (let i = 0; i < 5; i++) {
+            const x = ((i * 190 - shift * .16) % (w + 220) + (w + 220)) % (w + 220) - 110;
+            c.fillRect(x, 58 + (i % 2) * 28, 54, 12); c.fillRect(x + 12, 46 + (i % 2) * 28, 32, 12);
+        }
+        const hill = (y, color, speed, step) => {
+            c.fillStyle = color; c.beginPath(); c.moveTo(-20, h);
+            for (let x = -20; x <= w + step; x += step) {
+                const px = x - (shift * speed % step);
+                c.lineTo(px, y + Math.sin((x + shift * speed) / 95) * 22);
+            }
+            c.lineTo(w + 20, h); c.closePath(); c.fill();
+        };
+        hill(245, "#8bd65d", .18, 24); hill(285, "#42a94b", .3, 26);
+        c.fillStyle = "#277d3d";
+        for (let i = 0; i < 13; i++) {
+            const x = ((i * 83 - shift * .52) % (w + 100) + (w + 100)) % (w + 100) - 50;
+            const y = 245 + (i % 3) * 27;
+            c.fillRect(x - 5, y + 20, 10, 52);
+            c.fillRect(x - 22, y - 2, 44, 36); c.fillRect(x - 14, y - 14, 28, 12);
+            c.fillStyle = "#59bd50"; c.fillRect(x - 15, y + 3, 30, 12); c.fillStyle = "#277d3d";
+        }
+        c.fillStyle = "#5fc2ee"; c.fillRect(0, 328, w, 44);
+        c.fillStyle = "#a8edff"; c.fillRect(0, 328, w, 5);
+        c.restore();
+    }
+
     drawCastleBackdrop() {
         const c=this.ctx,w=this.width,h=this.height,shift=this.camera.pos.x/4.6;
         const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#39235f");sky.addColorStop(.55,"#e85b58");sky.addColorStop(1,"#ffb45c");
