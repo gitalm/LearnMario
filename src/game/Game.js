@@ -9,6 +9,9 @@ import enemySpawns from './enemy_spawns';
 import SpawnEnemies from './behaviors/Spawn_Enemies';
 import Coin from './objects/Coin';
 import GoalDoor from './objects/Goal_Door';
+import PiranhaPlant from './objects/PiranhaPlant';
+import FallingRock from './objects/FallingRock';
+import GhostBoss from './objects/GhostBoss';
 
 export default class Game {
     constructor(height, width){
@@ -28,6 +31,7 @@ export default class Game {
         // verlangt zusätzlich 500 / 800 / 1100 Punkte ab dem jeweiligen Startstand.
         const additionalTargets = { 1: 500, 2: 800, 3: 1100 };
         this.goalDoor = new GoalDoor(216 * 29, 12 * 29, this.mario.score + additionalTargets[this.level]);
+        this.goalDoor.requiresBoss = this.level === 3;
         this.objects.add(this.goalDoor);
         this.gameOver = false;
         this.addSpawns()
@@ -110,11 +114,26 @@ export default class Game {
                 );
             }
             newEnemy.trigger = enemy.trigger;
-            if (this.level === 3) newEnemy.speed *= 1.18;
+            if (this.level === 3 && typeof newEnemy.speed === 'number') newEnemy.speed *= 1.18;
             enemies.add(newEnemy);
         })
+        if (this.level >= 2) {
+            const plants = this.level === 2 ? [1750, 3450, 4750] : [1450, 2850, 4100, 5000];
+            plants.forEach(x => {
+                const plant = new PiranhaPlant(x, 348);
+                plant.trigger = Math.max(0, x - 260);
+                enemies.add(plant);
+            });
+            const rocks = this.level === 2
+                ? [{x:2350, trigger:2150}, {x:4250, trigger:4050}]
+                : [{x:1900, trigger:1700}, {x:3350, trigger:3150}, {x:4650, trigger:4450}, {x:5350, trigger:5150}];
+            rocks.forEach(r => enemies.add(new FallingRock(r.x, -75, r.trigger)));
+        }
         if (this.level === 3) {
-            // Zwei zusätzliche Gegner machen den dritten Durchgang etwas anspruchsvoller.
+            const ghost = new GhostBoss(5650, 205, this.goalDoor);
+            ghost.trigger = 5200;
+            enemies.add(ghost);
+            // Zusätzliche Gegner machen den dritten Durchgang etwas anspruchsvoller.
             const extraSpawns = [
                 { name: "dragon", x: 2550, y: 200, x1Limit: 2350, x2Limit: 2650, trigger: 2200 },
                 { name: "koopa", x: 4250, y: 200, x1Limit: 4050, x2Limit: 4450, trigger: 3900 }
