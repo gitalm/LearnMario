@@ -5,10 +5,10 @@ export default {
             "width": 36,
             "height": 42,
             "sprites": [
-                {"name":"plant1","x":164,"y":492},
-                {"name":"plant2","x":205,"y":492},
-                {"name":"plant3","x":246,"y":492},
-                {"name":"plant4","x":287,"y":492}
+                {"name":"plant1","x":164,"y":432},
+                {"name":"plant2","x":205,"y":432},
+                {"name":"plant3","x":246,"y":432},
+                {"name":"plant4","x":287,"y":432}
             ]
         },
         {
