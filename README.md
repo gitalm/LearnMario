@@ -48,17 +48,20 @@ GitHub Actions prüft die Fragen, baut das Spiel und veröffentlicht den Inhalt 
 Basierend auf [Super-Mario-World von jipham510](https://github.com/jipham510/Super-Mario-World).
 
 
-## Zwei Level
+## Drei Level
 
-- **Level 1:** ursprüngliche Wiesenwelt und ursprünglicher Levelaufbau mit 500-Punkte-Ziel.
-- **Level 2:** Burgruinen-Hintergrund bei Abendrot mit demselben bewährten, durchgängigen Laufweg und den bekannten Plattformen. Keine zusätzlichen Abgründe oder übereinander gestapelten Balken; das Ziel liegt bei 800 Punkten.
-- Sobald der Abschlusstest bestanden ist, endet das Level automatisch mit einer Sternen- und Konfetti-Animation. Nach Level 1 führt die Abschlusskarte direkt zu Level 2. Der ausgewählte Fragensatz bleibt erhalten; Level 2 verwendet daraus bevorzugt Aufgaben mit `"level2": true` (anspruchsvollere Varianten).
-- Level 2 kann zum Testen auch direkt mit `?level=2` aufgerufen werden.
+- **Level 1:** ursprüngliche Wiesenwelt mit dem ursprünglichen Hintergrund und dem bewährten Laufweg; Ziel: 500 Punkte.
+- **Level 2:** Burgruinen-Hintergrund bei Abendrot und derselbe durchgängige Laufweg; Ziel: 800 Punkte.
+- **Level 3:** gleiche gut spielbare Streckenführung, Burgruinen-Kulisse, zwei zusätzliche Gegner und anspruchsvollere Aufgaben; Ziel: 1100 Punkte.
+- Jedes Level endet mit einem eigenen Abschlusstest aus fünf Fragen. Mindestens vier Antworten müssen richtig sein.
+- Nach dem bestandenen Test führt die Abschlusskarte zum nächsten Level. Nach Level 3 ist das Lernabenteuer vollständig abgeschlossen.
+- Der ausgewählte Fragensatz bleibt erhalten. Für Level 2 werden bevorzugt Aufgaben mit `"level2": true`, für Level 3 Aufgaben mit `"level3": true` verwendet. Fehlt ein eigener Aufgabenpool, wird auf alle Aufgaben zurückgegriffen.
+- Level 2 und 3 können zum Testen mit `?level=2` bzw. `?level=3` direkt geöffnet werden.
 
 
 ## SCORM-Pakete für Moodle
 
-Der GitHub-Pages-Workflow erstellt nach jedem erfolgreichen Build für **jede Datei in `fragen/*.json` ein eigenes SCORM-1.2-Paket**. Die Pakete werden zusammen mit der Website veröffentlicht und liegen unter:
+Der GitHub-Pages-Workflow wird auch durch Änderungen im Ordner `fragen/` ausgelöst. Nach jedem erfolgreichen Build erstellt er für **jede Datei in `fragen/*.json` ein eigenes SCORM-1.2-Paket**. Eine neu hochgeladene JSON-Datei erhält dadurch automatisch ihr eigenes Moodle-Paket; die Pakete werden als Workflow-Artefakt und über GitHub Pages bereitgestellt. Die Pakete werden zusammen mit der Website veröffentlicht und liegen unter:
 
 - `https://gitalm.github.io/LearnMario/scorm-packages/`
 
@@ -66,10 +69,10 @@ Dort gibt es eine Downloadübersicht. Alternativ sind die ZIP-Dateien direkt unt
 
 ### Abschluss und Bewertung
 
-- Level 1 allein meldet den SCORM-Kurs noch nicht als bestanden.
-- Für Level 2 müssen mindestens **800 Spielpunkte** erreicht werden.
-- Am Ende müssen mindestens **4 von 5 Fragen** des Abschlusstests richtig sein.
-- Erst nach erfolgreichem Abschluss von Level 2 meldet LearnMario an Moodle den SCORM-Status `passed` und überträgt die erreichte Spielpunktzahl als `cmi.core.score.raw`.
-- Nach Level 1 wird der Zwischenstand als `incomplete` gespeichert. Der Übergang zu Level 2 behält die SCORM-Sitzung bei.
+- Level 1 und Level 2 melden den SCORM-Kurs noch nicht als bestanden.
+- Für die Level gelten Punktziele von **500**, **800** und **1100** Punkten.
+- In jedem Level müssen mindestens **4 von 5 Fragen** des Abschlusstests richtig sein.
+- Erst nach erfolgreichem Abschluss von Level 3 meldet LearnMario an Moodle den SCORM-Status `passed` und überträgt die erreichte Spielpunktzahl als `cmi.core.score.raw`.
+- Nach Level 1 und Level 2 wird der Zwischenstand als `incomplete` gespeichert. Der Übergang zum nächsten Level behält die SCORM-Sitzung bei.
 
 In Moodle bei Bedarf die Aktivitätsabschlussbedingung auf den SCORM-Status **Bestanden** setzen. Die Punkte werden als Rohpunktzahl übertragen; die Darstellung als Moodle-Note hängt von der Bewertungsmethode der SCORM-Aktivität ab.
