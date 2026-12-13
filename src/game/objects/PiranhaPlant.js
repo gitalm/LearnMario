@@ -5,11 +5,11 @@ import { mushroomMarioHitSound, music } from '../../files';
 export default class PiranhaPlant extends GameObject {
     constructor(x, groundY) {
         super();
-        this.pos.set(x, groundY - 50);
-        this.width = 36;
-        this.height = 50;
+        this.pos.set(x, groundY - 36);
+        this.width = 40;
+        this.height = 36;
         this.isStatic = true;
-        this.baseY = groundY - 42;
+        this.baseY = groundY - 36;
         this.phase = Math.random() * Math.PI * 2;
     }
     update(deltaTime, totalTime) {
@@ -31,7 +31,9 @@ export default class PiranhaPlant extends GameObject {
     draw(ctx, sheets, camera) {
         const sheet = sheets.get("piranhaPlant");
         if (sheet) {
-            sheet.draw(this.frame || "plant1", ctx, this.pos.x - camera.pos.x, this.pos.y - camera.pos.y);
+            const frameIndex = ["plant1","plant2","plant3","plant4"].indexOf(this.frame || "plant1");
+            // Vollständiger Ausschnitt direkt aus dem Originalatlas.
+            if (sheet.image) ctx.drawImage(sheet.image, 164 + Math.max(0, frameIndex) * 41, 493, 40, 36, this.pos.x - camera.pos.x, this.pos.y - camera.pos.y, 40, 36);
             return;
         }
         const x = Math.round(this.pos.x - camera.pos.x), y = Math.round(this.pos.y - camera.pos.y);
