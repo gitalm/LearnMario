@@ -118,9 +118,11 @@ export default class Game {
             enemies.add(newEnemy);
         })
         if (this.level >= 2) {
-            const plants = this.level === 2 ? [1750, 3450, 4750] : [1450, 2850, 4000, 5000];
-            plants.forEach(x => {
-                const plant = new PiranhaPlant(x, 348);
+            const plants = this.level === 2
+                ? [{x:1740,y:348},{x:3450,y:348},{x:4730,y:348}]
+                : [{x:1450,y:348},{x:2840,y:348},{x:3970,y:290},{x:4970,y:174}];
+            plants.forEach(({x,y}) => {
+                const plant = new PiranhaPlant(x, y);
                 plant.trigger = Math.max(0, x - 260);
                 enemies.add(plant);
             });
