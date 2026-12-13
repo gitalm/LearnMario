@@ -74,16 +74,18 @@ export default class Display {
 
     drawWorld(game){
         if (this.finishedLoading()) {
-            // Level 1 behält ausdrücklich die originale Wiesen-Kulisse aus v0.
-            // Level 2 und 3 verwenden die neue Burgruinen-Kulisse; Level 1 bleibt original.
-            const isLaterLevel = Number(game.level) >= 2;
-            if (isLaterLevel) {
+            // Strikte Zuordnung: Level 1 = unveränderte v0-Kulisse,
+            // Level 2 = Burgruine, Level 3 = Naturwelt.
+            if (Number(game.level) === 2) {
                 const bgWidth = 800, offset = -(this.camera.pos.x / 4.6 % bgWidth);
                 this.ctx.imageSmoothingEnabled = false;
                 this.ctx.drawImage(level2BackgroundImage, offset, 0, bgWidth, 457);
                 this.ctx.drawImage(level2BackgroundImage, offset + bgWidth, 0, bgWidth, 457);
                 this.ctx.imageSmoothingEnabled = true;
+            } else if (Number(game.level) === 3) {
+                this.drawForestBackdrop();
             } else {
+                // Genau der Zeichenaufruf aus dem ursprünglichen v0-Stand.
                 this.ctx.drawImage(backgroundFirstLayerImage, -this.camera.pos.x / 4.6, 0);
             }
             const backgroundSheet = this.spriteSheets.get("background");
