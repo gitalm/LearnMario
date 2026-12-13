@@ -5,11 +5,11 @@ import { mushroomMarioHitSound, music } from '../../files';
 export default class PiranhaPlant extends GameObject {
     constructor(x, groundY) {
         super();
-        this.pos.set(x, groundY - 50);
-        this.width = 36;
-        this.height = 50;
+        this.pos.set(x, groundY - 40);
+        this.width = 40;
+        this.height = 40;
         this.isStatic = true;
-        this.baseY = groundY - 50;
+        this.baseY = groundY - 40;
         this.phase = Math.random() * Math.PI * 2;
     }
     update(deltaTime, totalTime) {
@@ -18,8 +18,8 @@ export default class PiranhaPlant extends GameObject {
         // sie sich ab und zu weg und schnellt dann wieder nach oben.
         const cycle = (totalTime + this.phase) % 4.2;
         let retract = 0;
-        if (cycle < 0.48) retract = 12 * (cycle / 0.48);
-        else if (cycle < 0.72) retract = 12 * (1 - (cycle - 0.48) / 0.24);
+        if (cycle < 0.42) retract = 7 * (cycle / 0.42);
+        else if (cycle < 0.66) retract = 7 * (1 - (cycle - 0.42) / 0.24);
         this.pos.y = this.baseY + retract;
     }
     collides(mario) {
@@ -33,7 +33,7 @@ export default class PiranhaPlant extends GameObject {
         if (sheet) {
             const frameIndex = ["plant1","plant2","plant3","plant4"].indexOf(this.frame || "plant1");
             // Vollständiger Ausschnitt direkt aus dem Originalatlas.
-            if (sheet.image) ctx.drawImage(sheet.image, 164 + Math.max(0, frameIndex) * 41, 526, 36, 50, this.pos.x - camera.pos.x, this.pos.y - camera.pos.y, 36, 50);
+            if (sheet.image) ctx.drawImage(sheet.image, 164 + Math.max(0, frameIndex) * 41, 526, 40, 40, this.pos.x - camera.pos.x, this.pos.y - camera.pos.y, 40, 40);
             return;
         }
         const x = Math.round(this.pos.x - camera.pos.x), y = Math.round(this.pos.y - camera.pos.y);
