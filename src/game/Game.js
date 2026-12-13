@@ -88,10 +88,10 @@ export default class Game {
         const levelTwoEnemies = [
             // Alle Laufgegner starten direkt auf einem tragfähigen Bodenabschnitt.
             {name:"koopa",x:620,y:298,x1Limit:480,x2Limit:850,trigger:250},
-            {name:"dragon",x:1320,y:285,x1Limit:1180,x2Limit:1580,trigger:950},
+            {name:"dragon",x:1380,y:285,x1Limit:1370,x2Limit:1580,trigger:950},
             {name:"koopa",x:2050,y:298,x1Limit:1900,x2Limit:2350,trigger:1700},
             {name:"dragon",x:2920,y:285,x1Limit:2750,x2Limit:3150,trigger:2550},
-            {name:"koopa",x:4050,y:298,x1Limit:3900,x2Limit:4350,trigger:3650},
+            {name:"koopa",x:4050,y:298,x1Limit:3900,x2Limit:4260,trigger:3650},
             {name:"dragon",x:5200,y:285,x1Limit:5050,x2Limit:5500,trigger:4750},
             {name:"bullet",x:1750,y:115,trigger:1450},
             {name:"bullet",x:3500,y:90,trigger:3200},
