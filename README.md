@@ -26,7 +26,7 @@ Bei einem Treffer oder Sturz erscheint **keine Quizfrage**. Stürze setzen Mario
 Lege eine JSON-Datei im Ordner `fragen/` ab. Als Vorlage dienen:
 - `fragen/nt7-dichte-magnetismus.json`
 - `fragen/mathe-funktionen-graphen.json`
-- `fragen/mathe-lineare-funktionen.json` (Graphauswahl, Steigung, Nullstellen und vollständige Funktionseinstellung über m und b)
+- `fragen/mathe-lineare-funktionen.json` (Graphauswahl, Steigung, Nullstellen und vollständige Funktionseinstellung über m und b; 11 anspruchsvollere Aufgaben sind für Level 2 markiert)
 - `fragen/mathe-ableitungen-lineare-funktionen.json` (f- und f'-Graphen zuordnen, einfache Ableitungen)
 
 Die Datei `fragen/index.json` wird beim Build automatisch erzeugt. Der Aufgabentyp `function` bietet zwei Schieberegler für Steigung m und y-Achsenabschnitt b sowie einen Live-Graphen. Details zum Format und ein KI-Prompt stehen in `docs/JSON-ERSTELLUNG-MIT-KI.md`.
@@ -52,5 +52,5 @@ Basierend auf [Super-Mario-World von jipham510](https://github.com/jipham510/Sup
 
 - **Level 1:** bisherige Wiesenwelt mit 500-Punkte-Ziel.
 - **Level 2:** Burgruinen bei Abendrot, steinerne Laufwege und Plattformen, mehrere Sprunglücken sowie dichter platzierte Gegner. Das Ziel liegt bei 800 Punkten.
-- Sobald der Abschlusstest bestanden ist, endet das Level automatisch mit einer Sternen- und Konfetti-Animation. Nach Level 1 führt die Abschlusskarte direkt zu Level 2.
+- Sobald der Abschlusstest bestanden ist, endet das Level automatisch mit einer Sternen- und Konfetti-Animation. Nach Level 1 führt die Abschlusskarte direkt zu Level 2. Der ausgewählte Fragensatz bleibt erhalten; Level 2 verwendet daraus bevorzugt Aufgaben mit `"level2": true` (anspruchsvollere Varianten).
 - Level 2 kann zum Testen auch direkt mit `?level=2` aufgerufen werden.
