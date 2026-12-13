@@ -2,8 +2,8 @@ export default {
     "enemies": [
         {
             "SpriteSheet": "piranhaPlant",
-            "width": 36,
-            "height": 50,
+            "width": 40,
+            "height": 40,
             "sprites": [
                 {"name":"plant1","x":164,"y":526},
                 {"name":"plant2","x":205,"y":526},
