@@ -96,8 +96,9 @@
     setValue("cmi.suspend_data", JSON.stringify({
       level1Completed: true,
       level2Completed: true,
+      level3Completed: true,
       finalScore: finalScore,
-      completionRequirement: "Level 2 und Abschlusstest bestanden"
+      completionRequirement: "Alle drei Level und den jeweiligen Abschlusstest bestanden"
     }));
     commit();
     const result = call("LMSFinish", [""], "false");
