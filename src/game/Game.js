@@ -144,7 +144,7 @@ export default class Game {
                 for(let i=0;i<len;i++) this.setTile(x+i,y+1,{name:"stoneSoil",type:"ground"});
             });
             // Jede Fragebox liegt direkt über einem erreichbaren Podest oder Laufweg.
-            [[20,7],[32,5],[56,7],[71,5],[106,7],[121,5],[156,7],[171,5],[194,7],[208,5]].forEach(([x,y])=>{
+            [[20,6],[32,4],[56,6],[71,4],[106,6],[121,4],[156,6],[171,4],[194,6],[208,4]].forEach(([x,y])=>{
                 const tile={name:"mysteryBox",type:"box",item:"question"};
                 this.setTile(x,y,tile);this.objects.add(new MysteryBox(x,y,tile));
             });
