@@ -127,7 +127,7 @@ export default class Game {
             const rocks = this.level === 2
                 ? [{x:2350, trigger:2150}, {x:4250, trigger:4050}]
                 : [{x:1900, trigger:1700}, {x:3350, trigger:3150}, {x:4650, trigger:4450}, {x:5350, trigger:5150}];
-            rocks.forEach(r => enemies.add(new FallingRock(r.x, -75, r.trigger)));
+            rocks.forEach(r => enemies.add(new FallingRock(r.x, 92, r.trigger)));
         }
         if (this.level === 3) {
             const ghost = new GhostBoss(6000, 205, this.goalDoor);
@@ -152,27 +152,58 @@ export default class Game {
     setTilemapLayer() {
         this.cameraPanelCache = null;
         this.cameraPanelCacheKey = null;
-        tilemap.backgrounds.forEach(background => {
-            background.ranges.forEach(range => {
-                const [xStart, xLength, yStart, yLength] = range;
-                const xEnd = xStart + xLength;
-                const yEnd = yStart + yLength;
-                for (let x = xStart; x < xEnd; x++) {
-                    for (let y = yStart; y < yEnd; y++) {
-                        const tile = {
-                            name: background.tile,
-                            type: background.type,
-                            item: background.item || "question"
-                        };
-                        this.setTile(x, y, tile)
-                        if (background.tile === "mysteryBox") {
-                            const box = new MysteryBox(x, y, tile);
-                            this.objects.add(box);
-                        }
-                    }
+        const addTile = (x, y, name, type = "ground", item = "question") => {
+            const tile = { name, type, item };
+            this.setTile(x, y, tile);
+            if (name === "mysteryBox") this.objects.add(new MysteryBox(x, y, tile));
+        };
+        if (this.level === 2) {
+            // Eigenständiger Burgen-Parcours: mehrere kurze Täler, Treppen und schwebende Steinbrücken.
+            const groundRuns = [[0,20],[24,18],[46,19],[69,17],[90,21],[115,17],[136,19],[158,18],[179,37]];
+            groundRuns.forEach(([start,len]) => {
+                for (let x=start; x<start+len; x++) {
+                    addTile(x,12,"stoneTop");
+                    addTile(x,13,"stoneSoil");
                 }
             });
-        });
+            const platforms = [
+                [20,3,9],[22,3,8],[40,4,9],[54,4,7],[66,3,9],
+                [83,5,8],[104,4,9],[113,3,7],[130,4,8],
+                [150,4,9],[169,4,7],[190,5,9]
+            ];
+            platforms.forEach(([start,len,y]) => {
+                for (let x=start; x<start+len; x++) addTile(x,y,"platformMiddle","floatingPlatform");
+            });
+            [[8,9],[30,9],[49,8],[74,9],[96,8],[121,9],[143,8],[162,9],[185,8],[207,9]].forEach(([x,y]) => {
+                addTile(x,y,"mysteryBox","box",x%3===0?"heart":"question");
+            });
+            // Kleine Zwischenstufen geben dem Level einen anderen Rhythmus.
+            [[34,10],[59,10],[78,10],[100,10],[126,10],[155,10],[176,10],[198,10]].forEach(([x,y]) => {
+                addTile(x,y,"singlePlatform","floatingPlatform");
+            });
+        } else {
+            tilemap.backgrounds.forEach(background => {
+                background.ranges.forEach(range => {
+                    const [xStart, xLength, yStart, yLength] = range;
+                    const xEnd = xStart + xLength;
+                    const yEnd = yStart + yLength;
+                    for (let x = xStart; x < xEnd; x++) {
+                        for (let y = yStart; y < yEnd; y++) {
+                            const tile = {
+                                name: background.tile,
+                                type: background.type,
+                                item: background.item || "question"
+                            };
+                            this.setTile(x, y, tile);
+                            if (background.tile === "mysteryBox") {
+                                const box = new MysteryBox(x, y, tile);
+                                this.objects.add(box);
+                            }
+                        }
+                    }
+                });
+            });
+        }
     }
     restartLevel(camera){
         if(this.mario.status === "ignoreCollisions" && !this.restarting){
