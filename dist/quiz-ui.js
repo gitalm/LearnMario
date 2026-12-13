@@ -5,7 +5,7 @@
   let bank=null,pool=[],wrongPool=[],current=null,currentMario=null,answered=false,correctCount=0,askedCount=0;
   let superMode=false,sourceReward='question',currentCorrect=0;
   let finalMode=false,finalQuestions=[],finalIndex=0,finalCorrect=0,finalFinished=false,finalPassed=false;
-  const labels={question:'❓ Fragebox',quiz:'❓ Fragebox',challenge:'🌟 Superfrage',graph:'📈 Graphenfrage',slider:'🎚️ Parameter-Challenge'};
+  const labels={question:'❓ Fragebox',quiz:'❓ Fragebox',challenge:'🌟 Superfrage',graph:'📈 Graphenfrage',slider:'🎚️ Parameter-Challenge',function:'📈 Funktion einstellen'};
   function math(el){if(window.renderMathInElement)window.renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
   function normalize(d){if(Array.isArray(d.items))return d.items;if(Array.isArray(d.questions))return d.questions.map(q=>({...q,type:q.type||'question'}));throw Error('Keine items- oder questions-Liste gefunden.');}
   const eligible=q=>['question','quiz','challenge','graph','slider','function'].includes(q.type||'question');
@@ -36,14 +36,19 @@
     try{const r=await fetch('fragen/index.json');if(!r.ok)throw Error();const d=await r.json();
       (d.sets||[]).forEach(s=>{const o=document.createElement('option');o.value=s.file;o.textContent=s.title||s.file;setSelect.append(o);});
       if(d.sets&&d.sets.length){
-        const initial=d.sets.find(s=>s.file==='nt7-dichte-magnetismus.json')||d.sets[0];
+        let preferred=null;
+        try{preferred=localStorage.getItem('learnmario-question-set');}catch(e){}
+        const initial=d.sets.find(s=>s.file===preferred)||d.sets.find(s=>s.file==='nt7-dichte-magnetismus.json')||d.sets[0];
         setSelect.value=initial.file;
         await loadSet(initial.file);
       }
     }catch(e){status.textContent='Noch kein Fragensatz geladen – bitte JSON auswählen.';}
   }
-  setSelect.addEventListener('change',()=>loadSet(setSelect.value).catch(e=>status.textContent=e.message));
-  fileInput.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{useBank(JSON.parse(await f.text()),f.name);}catch(err){status.textContent='JSON-Fehler: '+err.message;}});
+  setSelect.addEventListener('change',()=>{
+    try{localStorage.setItem('learnmario-question-set',setSelect.value);}catch(e){}
+    loadSet(setSelect.value).catch(e=>status.textContent=e.message);
+  });
+  fileInput.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{useBank(JSON.parse(await f.text()),f.name);try{localStorage.removeItem('learnmario-question-set');}catch(ignore){}}catch(err){status.textContent='JSON-Fehler: '+err.message;}});
   function shuffle(a, correctIndex){
     const b=a.map((value,index)=>({value,index}));
     for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
