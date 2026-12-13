@@ -3,7 +3,7 @@
   "title": "Mathematik – Lineare Funktionen",
   "subject": "Mathematik",
   "grade": "Jahrgangsstufe 8–10",
-  "description": "Lineare Funktionen erkennen, aus Punkten bestimmen und die vollständige Funktionsgleichung f(x)=mx+b mit zwei Schiebereglern einstellen. Ausschließlich Geraden, keine quadratischen Funktionen.",
+  "description": "Lineare Funktionen erkennen, aus Punkten bestimmen und die vollständige Funktionsgleichung f(x)=mx+t mit zwei Schiebereglern einstellen. Ausschließlich Geraden, keine quadratischen Funktionen.",
   "items": [
     {
       "id": "lf-01",
@@ -11,19 +11,19 @@
       "topic": "grundlagen",
       "question": "Welche Form hat eine lineare Funktion?",
       "answers": [
-        "f(x) = mx + b",
+        "f(x) = mx + t",
         "f(x) = ax² + b",
         "f(x) = 1/x",
         "f(x) = x³"
       ],
       "correct": 0,
-      "explanation": "Eine lineare Funktion hat die Form f(x) = mx + b. Ihr Graph ist eine Gerade."
+      "explanation": "Eine lineare Funktion hat die Form f(x) = mx + t. Ihr Graph ist eine Gerade."
     },
     {
       "id": "lf-02",
       "type": "question",
       "topic": "steigung",
-      "question": "Was beschreibt m in f(x) = mx + b?",
+      "question": "Was beschreibt m in f(x) = mx + t?",
       "answers": [
         "Die Steigung",
         "Den y-Achsenabschnitt",
@@ -45,7 +45,7 @@
         "Bei y = 0"
       ],
       "correct": 0,
-      "explanation": "Der y-Achsenabschnitt ist b = −2. Der Schnittpunkt ist (0|−2)."
+      "explanation": "Der y-Achsenabschnitt ist t = −2. Der Schnittpunkt ist (0|−2)."
     },
     {
       "id": "lf-04",
@@ -84,22 +84,22 @@
         {
           "kind": "linear",
           "m": 2,
-          "b": 1
+          "t": 1
         },
         {
           "kind": "linear",
           "m": 1,
-          "b": 2
+          "t": 2
         },
         {
           "kind": "linear",
           "m": -2,
-          "b": 1
+          "t": 1
         },
         {
           "kind": "linear",
           "m": 2,
-          "b": -1
+          "t": -1
         }
       ],
       "correct": 0,
@@ -115,22 +115,22 @@
         {
           "kind": "linear",
           "m": -1,
-          "b": 2
+          "t": 2
         },
         {
           "kind": "linear",
           "m": 1,
-          "b": 2
+          "t": 2
         },
         {
           "kind": "linear",
           "m": -2,
-          "b": 1
+          "t": 1
         },
         {
           "kind": "linear",
           "m": -1,
-          "b": -2
+          "t": -2
         }
       ],
       "correct": 0,
@@ -146,22 +146,22 @@
         {
           "kind": "linear",
           "m": 0.5,
-          "b": -1
+          "t": -1
         },
         {
           "kind": "linear",
           "m": 2,
-          "b": -1
+          "t": -1
         },
         {
           "kind": "linear",
           "m": 0.5,
-          "b": 1
+          "t": 1
         },
         {
           "kind": "linear",
           "m": -0.5,
-          "b": -1
+          "t": -1
         }
       ],
       "correct": 0,
@@ -196,7 +196,7 @@
           "correct": 4,
           "tolerance": 0.01
         },
-        "b": {
+        "t": {
           "min": -5,
           "max": 5,
           "step": 0.5,
@@ -221,7 +221,7 @@
           "correct": -2,
           "tolerance": 0.01
         },
-        "b": {
+        "t": {
           "min": -5,
           "max": 5,
           "step": 0.5,
@@ -230,7 +230,7 @@
           "tolerance": 0.01
         }
       },
-      "explanation": "Der konstante Term ist b = 1. Die vollständige Funktionsgleichung ist f(x) = -2x + 1."
+      "explanation": "Der konstante Term ist t = 1. Die vollständige Funktionsgleichung ist f(x) = -2x + 1."
     },
     {
       "id": "lf-12",
@@ -246,7 +246,7 @@
           "correct": 3,
           "tolerance": 0.01
         },
-        "b": {
+        "t": {
           "min": -5,
           "max": 5,
           "step": 0.5,
@@ -301,14 +301,14 @@
         "f(x) = 4x − 2"
       ],
       "correct": 0,
-      "explanation": "m = −2 und b = 4. Also f(x) = −2x + 4.",
+      "explanation": "m = −2 und t = 4. Also f(x) = −2x + 4.",
       "level2": true
     },
     {
       "id": "lf-16",
       "type": "fact",
       "topic": "merksatz",
-      "content": "📌 Merke: In f(x) = mx + b ist m die Steigung und b der Schnittpunkt mit der y-Achse (genauer: dessen y-Koordinate)."
+      "content": "📌 Merke: In f(x) = mx + t ist m die Steigung und b der Schnittpunkt mit der y-Achse (genauer: dessen y-Koordinate)."
     },
     {
       "id": "lf-17",
@@ -320,7 +320,7 @@
       "id": "lf-18",
       "type": "hint",
       "topic": "nullstelle",
-      "content": "💡 Für die Nullstelle setzt du f(x) = 0. Bei mx + b = 0 folgt x = −b/m (für m ≠ 0)."
+      "content": "💡 Für die Nullstelle setzt du f(x) = 0. Bei mx + t = 0 folgt x = −b/m (für m ≠ 0)."
     },
     {
       "id": "lf-19",
@@ -342,13 +342,13 @@
       "topic": "proportional",
       "question": "Wann ist eine lineare Funktion proportional?",
       "answers": [
-        "Wenn b = 0",
+        "Wenn t = 0",
         "Wenn m = 0",
-        "Wenn b = 1",
+        "Wenn t = 1",
         "Immer"
       ],
       "correct": 0,
-      "explanation": "Bei b = 0 verläuft die Gerade durch den Ursprung: f(x) = mx."
+      "explanation": "Bei t = 0 verläuft die Gerade durch den Ursprung: f(x) = mx."
     },
     {
       "id": "lf-21",
@@ -363,7 +363,7 @@
           "value": 0,
           "correct": 2
         },
-        "b": {
+        "t": {
           "min": -4,
           "max": 4,
           "step": 0.5,
@@ -387,7 +387,7 @@
           "value": 1,
           "correct": -1
         },
-        "b": {
+        "t": {
           "min": -4,
           "max": 4,
           "step": 0.5,
@@ -411,7 +411,7 @@
           "value": 2,
           "correct": 0.5
         },
-        "b": {
+        "t": {
           "min": -4,
           "max": 4,
           "step": 0.5,
@@ -435,7 +435,7 @@
           "value": 1,
           "correct": 0
         },
-        "b": {
+        "t": {
           "min": -4,
           "max": 4,
           "step": 0.5,
@@ -459,7 +459,7 @@
           "value": 1,
           "correct": 3
         },
-        "b": {
+        "t": {
           "min": -4,
           "max": 4,
           "step": 0.5,
@@ -467,7 +467,7 @@
           "correct": 0
         }
       },
-      "explanation": "Die Gerade hat die Steigung 3 und geht durch den Ursprung. Daher ist b = 0.",
+      "explanation": "Die Gerade hat die Steigung 3 und geht durch den Ursprung. Daher ist t = 0.",
       "level2": true
     }
   ]
