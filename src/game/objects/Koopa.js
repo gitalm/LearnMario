@@ -98,7 +98,7 @@ export default class Koopa extends GameObject {
                             stomp1Sound.currentTime = 0;
                             stomp1Sound.play();
                         }
-                    } else {
+                    } else if (!mario.invinciblity) {
                         mario.damage();
                     }
                 }
