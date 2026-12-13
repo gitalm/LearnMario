@@ -86,16 +86,16 @@ export default class Game {
         const enemies = new Set();
         let newEnemy;
         const levelTwoEnemies = [
-            {name:"koopa",x:520,y:300,x1Limit:350,x2Limit:900,trigger:0},
-            {name:"dragon",x:1050,y:190,x1Limit:900,x2Limit:1450,trigger:700},
-            {name:"bullet",x:1550,y:70,trigger:1250},
-            {name:"koopa",x:2100,y:170,x1Limit:1900,x2Limit:2500,trigger:1700},
-            {name:"dragon",x:2850,y:150,x1Limit:2650,x2Limit:3150,trigger:2400},
-            {name:"bullet",x:3450,y:40,trigger:3100},
-            {name:"koopa",x:4050,y:100,x1Limit:3850,x2Limit:4450,trigger:3650},
-            {name:"dragon",x:4750,y:160,x1Limit:4550,x2Limit:5100,trigger:4300},
-            {name:"bullet",x:5250,y:20,trigger:4900},
-            {name:"koopa",x:5700,y:80,x1Limit:5500,x2Limit:6100,trigger:5300}
+            // Alle Laufgegner starten direkt auf einem tragfähigen Bodenabschnitt.
+            {name:"koopa",x:620,y:298,x1Limit:480,x2Limit:850,trigger:250},
+            {name:"dragon",x:1320,y:285,x1Limit:1180,x2Limit:1580,trigger:950},
+            {name:"koopa",x:2050,y:298,x1Limit:1900,x2Limit:2350,trigger:1700},
+            {name:"dragon",x:2920,y:285,x1Limit:2750,x2Limit:3150,trigger:2550},
+            {name:"koopa",x:4050,y:298,x1Limit:3900,x2Limit:4350,trigger:3650},
+            {name:"dragon",x:5200,y:285,x1Limit:5050,x2Limit:5500,trigger:4750},
+            {name:"bullet",x:1750,y:115,trigger:1450},
+            {name:"bullet",x:3500,y:90,trigger:3200},
+            {name:"bullet",x:4850,y:100,trigger:4550}
         ];
         (this.level === 2 ? levelTwoEnemies : enemySpawns.enemies).forEach( enemy => {
             if (enemy.name === "dragon") {
@@ -123,22 +123,32 @@ export default class Game {
         this.cameraPanelCache = null;
         this.cameraPanelCacheKey = null;
         if (this.level === 2) {
+            // Durchgehende, gut lesbare Laufstrecke mit kurzen, überspringbaren Lücken.
             for (let x = 0; x < 222; x++) {
-                const gap = [[38,42],[91,96],[143,148],[187,191]].some(([a,b]) => x >= a && x <= b);
+                const gap = [[43,45],[96,98],[150,152],[194,196]].some(([a,b]) => x >= a && x <= b);
                 if (!gap) {
                     this.setTile(x,12,{name:"stoneTop",type:"ground"});
                     this.setTile(x,13,{name:"stoneSoil",type:"ground"});
                 }
             }
-            [[18,9,7],[30,7,5],[54,9,8],[73,7,6],[103,9,8],[121,6,6],[151,9,8],[169,7,6],[196,9,8]].forEach(([x,y,len])=>{
+            // Stufen und erhöhte Wege: Sprünge bleiben innerhalb der Sprunghöhe.
+            const platforms = [
+                [17,9,8],[29,7,7],
+                [53,9,8],[68,7,7],
+                [103,9,8],[118,7,7],
+                [153,9,8],[168,7,7],
+                [191,9,8],[205,7,7]
+            ];
+            platforms.forEach(([x,y,len])=>{
                 for(let i=0;i<len;i++) this.setTile(x+i,y,{name:"stoneTop",type:"ground"});
                 for(let i=0;i<len;i++) this.setTile(x+i,y+1,{name:"stoneSoil",type:"ground"});
             });
-            [[15,8],[49,8],[68,6],[99,8],[117,5],[147,8],[165,6],[192,8],[207,8]].forEach(([x,y])=>{
+            // Jede Fragebox liegt direkt über einem erreichbaren Podest oder Laufweg.
+            [[20,7],[32,5],[56,7],[71,5],[106,7],[121,5],[156,7],[171,5],[194,7],[208,5]].forEach(([x,y])=>{
                 const tile={name:"mysteryBox",type:"box",item:"question"};
                 this.setTile(x,y,tile);this.objects.add(new MysteryBox(x,y,tile));
             });
-            [[34,6],[85,6],[137,6],[181,6]].forEach(([x,y])=>{
+            [[40,9],[88,9],[139,9],[181,9]].forEach(([x,y])=>{
                 const tile={name:"mysteryBox",type:"box",item:"heart"};
                 this.setTile(x,y,tile);this.objects.add(new MysteryBox(x,y,tile));
             });
