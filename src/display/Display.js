@@ -75,9 +75,9 @@ export default class Display {
     drawWorld(game){
         if (this.finishedLoading()) {
             // Level 1 behält ausdrücklich die originale Wiesen-Kulisse aus v0.
-            // Ausschließlich Level 2 verwendet das neue Burgruinen-Pixelart.
-            const isLevelTwo = Number(game.level) === 2;
-            if (isLevelTwo) {
+            // Level 2 und 3 verwenden die neue Burgruinen-Kulisse; Level 1 bleibt original.
+            const isLaterLevel = Number(game.level) >= 2;
+            if (isLaterLevel) {
                 const bgWidth = 800, offset = -(this.camera.pos.x / 4.6 % bgWidth);
                 this.ctx.imageSmoothingEnabled = false;
                 this.ctx.drawImage(level2BackgroundImage, offset, 0, bgWidth, 457);
