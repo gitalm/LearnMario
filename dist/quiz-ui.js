@@ -104,7 +104,7 @@
       if(currentMario){
         if(!rewardedQuestions.has(current)){
           rewardedQuestions.add(current);
-          currentMario.score=(currentMario.score||0)+(superMode?500:100);
+          currentMario.score=(currentMario.score||0)+100;
         }else{
           feedback.textContent+=' Diese Aufgabe kennst du schon – sie zählt weiter als Übung, bringt aber keine zusätzlichen Punkte.';
         }
