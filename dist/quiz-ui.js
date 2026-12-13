@@ -174,7 +174,7 @@
         prompt.textContent='Du hast '+finalCorrect+' von '+finalQuestions.length+' Aufgaben richtig beantwortet.';
         feedback.textContent=finalPassed?'Du hast den Abschlusstest bestanden! Das Level ist geschafft.':'Du brauchst mindestens 80 Prozent richtige Antworten. Du kannst den Test direkt wiederholen.';
         feedback.className='quiz-feedback '+(finalPassed?'good':'bad');
-        nextBtn.textContent=finalPassed?'Abschluss anzeigen ▶':'Test wiederholen';
+        nextBtn.textContent=finalPassed?'Abschluss anzeigen ▶':'Weiter üben ↩';
         if(finalPassed)window.dispatchEvent(new CustomEvent('mario-final-test-passed',{detail:{mario:currentMario}}));
         else window.dispatchEvent(new CustomEvent('mario-final-test-failed',{detail:{mario:currentMario}}));
         updateScore();return;
@@ -182,7 +182,8 @@
       if(finalPassed){
         panel.hidden=true;window.__marioQuizPaused=false;currentMario=null;finalMode=false;finalQuestions=[];nextBtn.textContent='Weiter spielen ▶';return;
       }
-      finalIndex=0;finalCorrect=0;finalFinished=false;next('final');return;
+      // Nach einem nicht bestandenen Test zurück ins Level: erst üben, dann erneut zur Tür.
+      panel.hidden=true;window.__marioQuizPaused=false;currentMario=null;finalMode=false;finalQuestions=[];nextBtn.textContent='Weiter spielen ▶';return;
     }
     panel.hidden=true;window.__marioQuizPaused=false;currentMario=null;superMode=false;sourceReward='question';nextBtn.textContent='Weiter spielen ▶';
   });
