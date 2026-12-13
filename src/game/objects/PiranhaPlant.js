@@ -5,17 +5,22 @@ import { mushroomMarioHitSound, music } from '../../files';
 export default class PiranhaPlant extends GameObject {
     constructor(x, groundY) {
         super();
-        this.pos.set(x, groundY - 54);
-        this.width = 42;
-        this.height = 54;
+        this.pos.set(x, groundY - 42);
+        this.width = 36;
+        this.height = 42;
         this.isStatic = true;
-        this.baseY = groundY - 54;
+        this.baseY = groundY - 42;
         this.phase = Math.random() * Math.PI * 2;
     }
     update(deltaTime, totalTime) {
-        this.frame = this.animationFrame(["plant1","plant2","plant3","plant4"], totalTime, 0.18);
-        const wave = (Math.sin(totalTime * 2.2 + this.phase) + 1) / 2;
-        this.pos.y = this.baseY + (wave < 0.28 ? 42 : 0);
+        this.frame = this.animationFrame(["plant1","plant2","plant3","plant4"], totalTime, 0.22);
+        // Die Pflanze bleibt immer sichtbar über der Oberfläche. Nur kurz duckt
+        // sie sich ab und zu weg und schnellt dann wieder nach oben.
+        const cycle = (totalTime + this.phase) % 4.2;
+        let retract = 0;
+        if (cycle < 0.48) retract = 12 * (cycle / 0.48);
+        else if (cycle < 0.72) retract = 12 * (1 - (cycle - 0.48) / 0.24);
+        this.pos.y = this.baseY + retract;
     }
     collides(mario) {
         if (!mario.invinciblity && !mario.quizQuestionPending) {
