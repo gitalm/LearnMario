@@ -8,6 +8,7 @@ from xml.sax.saxutils import escape
 import json
 import re
 import sys
+from html import escape as html_escape
 
 ROOT = Path(__file__).resolve().parents[1]
 BANKS = ROOT / "fragen"
@@ -66,6 +67,7 @@ def main():
     for old in OUTPUT.glob("*.zip"):
         old.unlink()
 
+    catalog = []
     with TemporaryDirectory(prefix="learnmario-scorm-") as temp:
         temp_root = Path(temp)
         for bank_path in banks:
@@ -118,8 +120,22 @@ def main():
             with ZipFile(output_file, "w", ZIP_DEFLATED) as archive:
                 for file_path in sorted(p for p in package.rglob("*") if p.is_file()):
                     archive.write(file_path, file_path.relative_to(package).as_posix())
+            catalog.append((output_file.name, str(bank["title"]), str(bank["grade"])))
             print(f"OK: {output_file.relative_to(ROOT)} ({len(files) + 1} Dateien)")
 
+    cards = "\\n".join(
+        '<li><strong>' + html_escape(title) + '</strong> – Jahrgang ' + html_escape(grade)
+        + ' · <a href="' + html_escape(filename) + '" download>SCORM-Paket herunterladen</a></li>'
+        for filename, title, grade in catalog
+    )
+    page = (
+        '<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>LearnMario – Moodle-Pakete</title><body style="font:16px/1.6 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem">'
+        '<h1>LearnMario – SCORM-Pakete für Moodle</h1><p>Jede ZIP-Datei enthält genau einen Fragensatz. '
+        'In Moodle als SCORM-Paket hinzufügen und die ZIP-Datei unverändert hochladen.</p><ul>'
+        + cards + '</ul></body></html>\\n'
+    )
+    (OUTPUT / "index.html").write_text(page, encoding="utf-8")
     print(f"OK: {len(banks)} SCORM-1.2-Paket(e) erstellt.")
 
 
