@@ -924,7 +924,7 @@
         "Nirgends"
       ],
       "correct": 2,
-      "explanation": "Die Ableitung ist für alle x ≠ 0 negativ. Die Funktion fällt auf beiden Definitionsintervallen tatsächlich? Achtung: Auf beiden Intervallen ist f' negativ."
+      "explanation": "Die Ableitung −1/x² ist für alle x ≠ 0 negativ. Deshalb fällt f auf beiden Definitionsintervallen (−∞, 0) und (0, ∞)."
     },
     {
       "id": "rat-27",
