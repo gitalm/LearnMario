@@ -75,26 +75,35 @@
     return q||candidates[Math.floor(Math.random()*candidates.length)];
   }
   function plot(canvas,s){
-    const c=canvas.getContext('2d'),w=220,h=144,L=28,R=210,T=10,B=124;
+    const c=canvas.getContext('2d'),w=320,h=240,L=38,R=308,T=12,B=207;
     canvas.width=w*2;canvas.height=h*2;c.scale(2,2);
     const fn=x=>s.kind==='quadratic'?s.a*x*x+s.b*x+s.c:s.m*x+(s.t??s.b);
-    const xMin=-5,xMax=5,values=[];
-    for(let i=0;i<=100;i++){const x=xMin+(xMax-xMin)*i/100;const y=fn(x);if(Number.isFinite(y))values.push(y);}
-    let yMin=Math.min(0,...values),yMax=Math.max(0,...values);
-    if(yMax-yMin<4){yMin-=2;yMax+=2;}
-    const pad=(yMax-yMin)*.12;yMin-=pad;yMax+=pad;
+    const xMin=-5,xMax=5,yMin=-5,yMax=5;
     const X=x=>L+(x-xMin)/(xMax-xMin)*(R-L),Y=y=>B-(y-yMin)/(yMax-yMin)*(B-T);
-    c.fillStyle='#fbfcff';c.fillRect(0,0,w,h);
-    c.font='10px Arial';c.textAlign='center';c.textBaseline='top';
-    c.strokeStyle='#e3e8f0';c.lineWidth=.7;
-    for(let x=-4;x<=4;x+=2){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),B);c.stroke();c.fillStyle='#596579';c.fillText(String(x),X(x),B+3);}
-    const step=(yMax-yMin)/4;
-    for(let i=0;i<=4;i++){const y=yMin+i*step;c.beginPath();c.moveTo(L,Y(y));c.lineTo(R,Y(y));c.stroke();c.textAlign='right';c.fillStyle='#596579';c.fillText(y.toFixed(1).replace('.',','),L-4,Y(y)-5);}
-    c.strokeStyle='#66738a';c.lineWidth=1.3;c.beginPath();
-    if(yMin<=0&&yMax>=0){c.moveTo(L,Y(0));c.lineTo(R,Y(0));}
-    if(xMin<=0&&xMax>=0){c.moveTo(X(0),T);c.lineTo(X(0),B);}c.stroke();
-    c.strokeStyle='#2365c8';c.lineWidth=2.8;c.beginPath();let started=false;
-    for(let px=L;px<=R;px+=1){const x=xMin+(px-L)/(R-L)*(xMax-xMin),y=fn(x);if(!Number.isFinite(y)){started=false;continue;}if(!started){c.moveTo(px,Y(y));started=true;}else c.lineTo(px,Y(y));}c.stroke();
+    c.fillStyle='#fff';c.fillRect(0,0,w,h);
+    c.font='12px Arial';c.textAlign='center';c.textBaseline='top';
+    c.strokeStyle='#dce3ed';c.lineWidth=.8;
+    for(let x=-5;x<=5;x++){
+      c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),B);c.stroke();
+      if(x!==0){c.fillStyle='#42516a';c.fillText(String(x),X(x),B+5);}
+    }
+    for(let y=-5;y<=5;y++){
+      c.beginPath();c.moveTo(L,Y(y));c.lineTo(R,Y(y));c.stroke();
+      if(y!==0){c.textAlign='right';c.textBaseline='middle';c.fillStyle='#42516a';c.fillText(String(y),L-7,Y(y));}
+    }
+    c.strokeStyle='#26364d';c.lineWidth=1.8;
+    c.beginPath();c.moveTo(L,Y(0));c.lineTo(R,Y(0));c.moveTo(X(0),T);c.lineTo(X(0),B);c.stroke();
+    c.fillStyle='#17263c';c.font='bold 12px Arial';c.textAlign='center';c.textBaseline='top';c.fillText('0',X(0)-9,B+5);
+    c.fillText('x',R+3,Y(0)-7);c.textAlign='left';c.textBaseline='top';c.fillText('y',X(0)+6,T-1);
+    c.save();c.beginPath();c.rect(L,T,R-L,B-T);c.clip();
+    c.strokeStyle='#1769c2';c.lineWidth=3;c.lineJoin='round';c.beginPath();
+    let started=false;
+    for(let px=L;px<=R;px+=1){
+      const x=xMin+(px-L)/(R-L)*(xMax-xMin),y=fn(x);
+      if(!Number.isFinite(y)||y<yMin-1||y>yMax+1){started=false;continue;}
+      if(!started){c.moveTo(px,Y(y));started=true;}else c.lineTo(px,Y(y));
+    }
+    c.stroke();c.restore();
   }
   function answer(index,button){
     if(answered)return;answered=true;askedCount++;
