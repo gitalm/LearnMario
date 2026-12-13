@@ -29,7 +29,7 @@ Lege eine JSON-Datei im Ordner `fragen/` ab. Als Vorlage dienen:
 - `fragen/mathe-lineare-funktionen.json` (Graphauswahl, Steigung, Nullstellen und vollständige Funktionseinstellung über m und t; 11 anspruchsvollere Aufgaben sind für Level 2 markiert)
 - `fragen/mathe-ableitungen-lineare-funktionen.json` (f- und f'-Graphen zuordnen, einfache Ableitungen)
 
-Die Datei `fragen/index.json` wird beim Build automatisch erzeugt. Der Aufgabentyp `function` bietet zwei Schieberegler für Steigung m und y-Achsenabschnitt t sowie einen Live-Graphen. Details zum Format und ein KI-Prompt stehen in `docs/JSON-ERSTELLUNG-MIT-KI.md`.
+Die Datei `fragen/index.json` wird beim Build automatisch erzeugt. Der Aufgabentyp `function` bietet zwei Schieberegler für Steigung m und y-Achsenabschnitt t (Funktionsform y = mx + t) sowie einen Live-Graphen. Details zum Format und ein KI-Prompt stehen in `docs/JSON-ERSTELLUNG-MIT-KI.md`.
 
 ## Lokal entwickeln
 
@@ -50,7 +50,7 @@ Basierend auf [Super-Mario-World von jipham510](https://github.com/jipham510/Sup
 
 ## Zwei Level
 
-- **Level 1:** bisherige Wiesenwelt mit 500-Punkte-Ziel.
-- **Level 2:** Burgruinen bei Abendrot, steinerne Laufwege und Plattformen, mehrere Sprunglücken sowie dichter platzierte Gegner. Das Ziel liegt bei 800 Punkten.
+- **Level 1:** ursprüngliche Wiesenwelt und ursprünglicher Levelaufbau mit 500-Punkte-Ziel.
+- **Level 2:** Burgruinen-Hintergrund bei Abendrot mit demselben bewährten, durchgängigen Laufweg und den bekannten Plattformen. Keine zusätzlichen Abgründe oder übereinander gestapelten Balken; das Ziel liegt bei 800 Punkten.
 - Sobald der Abschlusstest bestanden ist, endet das Level automatisch mit einer Sternen- und Konfetti-Animation. Nach Level 1 führt die Abschlusskarte direkt zu Level 2. Der ausgewählte Fragensatz bleibt erhalten; Level 2 verwendet daraus bevorzugt Aufgaben mit `"level2": true` (anspruchsvollere Varianten).
 - Level 2 kann zum Testen auch direkt mit `?level=2` aufgerufen werden.
