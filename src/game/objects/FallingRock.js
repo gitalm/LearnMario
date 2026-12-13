@@ -24,7 +24,7 @@ export default class FallingRock extends GameObject {
         if (this.state === 'waiting' && mario && totalTime >= this.nextDropAt
             && mario.pos.x > this.trigger && mario.pos.x < this.trigger + 190) {
             this.state = 'shaking';
-            this.shakeTime = 3.2;
+            this.shakeTime = 1.15;
         }
         if (this.state === 'shaking') {
             this.shakeTime -= deltaTime;
