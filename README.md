@@ -26,10 +26,10 @@ Bei einem Treffer oder Sturz erscheint **keine Quizfrage**. Stürze setzen Mario
 Lege eine JSON-Datei im Ordner `fragen/` ab. Als Vorlage dienen:
 - `fragen/nt7-dichte-magnetismus.json`
 - `fragen/mathe-funktionen-graphen.json`
-- `fragen/mathe-lineare-funktionen.json` (Graphauswahl, Steigung, Nullstellen und vollständige Funktionseinstellung über m und b; 11 anspruchsvollere Aufgaben sind für Level 2 markiert)
+- `fragen/mathe-lineare-funktionen.json` (Graphauswahl, Steigung, Nullstellen und vollständige Funktionseinstellung über m und t; 11 anspruchsvollere Aufgaben sind für Level 2 markiert)
 - `fragen/mathe-ableitungen-lineare-funktionen.json` (f- und f'-Graphen zuordnen, einfache Ableitungen)
 
-Die Datei `fragen/index.json` wird beim Build automatisch erzeugt. Der Aufgabentyp `function` bietet zwei Schieberegler für Steigung m und y-Achsenabschnitt b sowie einen Live-Graphen. Details zum Format und ein KI-Prompt stehen in `docs/JSON-ERSTELLUNG-MIT-KI.md`.
+Die Datei `fragen/index.json` wird beim Build automatisch erzeugt. Der Aufgabentyp `function` bietet zwei Schieberegler für Steigung m und y-Achsenabschnitt t sowie einen Live-Graphen. Details zum Format und ein KI-Prompt stehen in `docs/JSON-ERSTELLUNG-MIT-KI.md`.
 
 ## Lokal entwickeln
 
