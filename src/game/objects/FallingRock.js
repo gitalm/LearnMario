@@ -7,8 +7,8 @@ export default class FallingRock extends GameObject {
         super();
         this.pos.set(x, startY);
         this.startY = startY;
-        this.width = 38;
-        this.height = 38;
+        this.width = 40;
+        this.height = 40;
         this.trigger = trigger;
         this.isStatic = true;
         this.fallSpeed = 0;
@@ -24,14 +24,14 @@ export default class FallingRock extends GameObject {
         if (this.state === 'waiting' && mario && totalTime >= this.nextDropAt
             && mario.pos.x > this.trigger && mario.pos.x < this.trigger + 330) {
             this.state = 'shaking';
-            this.shakeTime = 0.75;
+            this.shakeTime = 1.45;
         }
         if (this.state === 'shaking') {
             this.shakeTime -= deltaTime;
             this.pos.x = this.baseX + Math.sin(totalTime * 42) * 3.5;
             if (this.shakeTime <= 0) {
                 this.state = 'falling';
-                this.fallSpeed = 90;
+                this.fallSpeed = 45;
             }
         } else if (this.state === 'falling') {
             this.fallSpeed = Math.min(540, this.fallSpeed + 1150 * deltaTime);
