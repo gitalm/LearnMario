@@ -24,7 +24,7 @@ export default class FallingRock extends GameObject {
         if (this.state === 'waiting' && mario && totalTime >= this.nextDropAt
             && mario.pos.x > this.trigger && mario.pos.x < this.trigger + 190) {
             this.state = 'shaking';
-            this.shakeTime = 2.25;
+            this.shakeTime = 3.2;
         }
         if (this.state === 'shaking') {
             this.shakeTime -= deltaTime;
@@ -34,7 +34,7 @@ export default class FallingRock extends GameObject {
                 this.fallSpeed = 0;
             }
         } else if (this.state === 'falling') {
-            this.fallSpeed = Math.min(540, this.fallSpeed + 1150 * deltaTime);
+            this.fallSpeed = Math.min(430, this.fallSpeed + 820 * deltaTime);
             this.pos.y += this.fallSpeed * deltaTime;
             if (this.pos.y > 390) {
                 this.state = 'cooldown';
@@ -58,7 +58,8 @@ export default class FallingRock extends GameObject {
         const x=Math.round(this.pos.x-camera.pos.x), y=Math.round(this.pos.y-camera.pos.y);
         const sheet=sheets.get("fallingRock");
         if (sheet) {
-            sheet.draw("rock",ctx,x,y);
+            // Vollständigen Fels direkt aus dem Originalatlas zeichnen.
+            if (sheet.image) ctx.drawImage(sheet.image,282,262,36,42,x-3,y-3,46,46);
             if (this.state === 'shaking') {
                 ctx.save();ctx.fillStyle='#fff2a6';ctx.font='bold 14px sans-serif';ctx.fillText('!',x+14,y-5);ctx.restore();
             }
