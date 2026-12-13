@@ -60,8 +60,8 @@
   }
   function levelPool(){
     const all=bank.items.filter(eligible);
-    const second=new URLSearchParams(location.search).get('level')==='2';
-    const selected=all.filter(q=>second?q.level2===true:q.level2!==true);
+    const stage=new URLSearchParams(location.search).get('level')||'1';
+    const selected=all.filter(q=>stage==='3'?q.level3===true:stage==='2'?q.level2===true:(q.level2!==true&&q.level3!==true));
     return selected.length?selected:all;
   }
   function choose(mode){
@@ -206,21 +206,25 @@
   window.addEventListener('mario-level-complete',e=>{
     currentMario=e.detail&&e.detail.mario;panel.hidden=true;window.__marioQuizPaused=true;
     const done=$('#level-complete-panel');if(done){
-      const second=new URLSearchParams(window.location.search).get('level')==='2';
+      const level=Number(new URLSearchParams(window.location.search).get('level'))||1;
       if(window.LearnMarioSCORM){
-        if(second)window.LearnMarioSCORM.complete(currentMario.score||0);
-        else window.LearnMarioSCORM.progress({level1Completed:true,score:currentMario.score||0});
+        const progress={level1Completed:level>=1,level2Completed:level>=2,level3Completed:level>=3,score:currentMario.score||0};
+        if(level>=3)window.LearnMarioSCORM.complete(currentMario.score||0);
+        else window.LearnMarioSCORM.progress(progress);
       }
-      done.querySelector('h2').textContent=second?'🏆 Beide Level geschafft!':'🏆 Level 1 geschafft!';
-      done.querySelector('p').textContent=second?'Du hast auch das anspruchsvollere Burgruinen-Level gemeistert!':'Das erste Abenteuer ist geschafft. Das nächste Level wartet!';
+      done.querySelector('h2').textContent=level>=3?'🏆 Alle drei Level geschafft!':'🏆 Level '+level+' geschafft!';
+      done.querySelector('p').textContent=level===1?'Das erste Abenteuer ist geschafft. Level 2 wartet!':level===2?'Die Burgruinen sind gemeistert. Das letzte Abenteuer wartet!':'Du hast auch das anspruchsvollste Natur-und-Technik-Level gemeistert!';
       $('#level-final-score').textContent='Endpunktzahl: '+currentMario.score;
-      if(nextLevel)nextLevel.hidden=second;
+      if(nextLevel){nextLevel.hidden=level>=3;if(level<3)nextLevel.textContent='Weiter zu Level '+(level+1)+' ▶';}
       done.hidden=false;
     }
   });
   const restart=$('#game-restart');if(restart)restart.addEventListener('click',()=>window.location.reload());
   const nextLevel=$('#level-next');if(nextLevel)nextLevel.addEventListener('click',()=>{
-    const url=new URL(window.location.href);url.searchParams.set('level','2');window.location.href=url.pathname+url.search+url.hash;
+    const url=new URL(window.location.href);
+    const currentLevel=Number(url.searchParams.get('level'))||1;
+    url.searchParams.set('level',String(Math.min(3,currentLevel+1)));
+    window.location.href=url.pathname+url.search+url.hash;
   });
   const replay=$('#level-replay');if(replay)replay.addEventListener('click',()=>window.location.reload());
   window.addEventListener('mario-super-question',e=>{
