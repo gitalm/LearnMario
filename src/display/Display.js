@@ -107,34 +107,82 @@ export default class Display {
     drawForestBackdrop() {
         const c = this.ctx, w = this.width, h = this.height, shift = this.camera.pos.x / 4.6;
         c.save();
-        c.imageSmoothingEnabled = false;
+        c.imageSmoothingEnabled = true;
         const sky = c.createLinearGradient(0, 0, 0, h);
-        sky.addColorStop(0, "#58c9ff"); sky.addColorStop(1, "#d8f6ff");
+        sky.addColorStop(0, "#56b9f4"); sky.addColorStop(.58, "#b8e9ff"); sky.addColorStop(1, "#e5f7df");
         c.fillStyle = sky; c.fillRect(0, 0, w, h);
-        c.fillStyle = "#fff"; 
+
+        // Warmes Sonnenlicht und weiche Wolken
+        const glow = c.createRadialGradient(590, 72, 8, 590, 72, 92);
+        glow.addColorStop(0, "rgba(255,247,184,.9)"); glow.addColorStop(1, "rgba(255,247,184,0)");
+        c.fillStyle = glow; c.fillRect(480, 0, 220, 180);
+        c.fillStyle = "#fff8d2"; c.beginPath(); c.arc(590, 72, 28, 0, Math.PI * 2); c.fill();
         for (let i = 0; i < 5; i++) {
-            const x = ((i * 190 - shift * .16) % (w + 220) + (w + 220)) % (w + 220) - 110;
-            c.fillRect(x, 58 + (i % 2) * 28, 54, 12); c.fillRect(x + 12, 46 + (i % 2) * 28, 32, 12);
+            const x = ((i * 181 - shift * .14) % (w + 240) + (w + 240)) % (w + 240) - 120;
+            const y = 42 + (i % 3) * 27;
+            c.fillStyle = "rgba(255,255,255,.82)";
+            c.beginPath(); c.ellipse(x, y + 8, 27, 9, 0, 0, Math.PI * 2);
+            c.ellipse(x - 13, y + 3, 13, 12, 0, 0, Math.PI * 2);
+            c.ellipse(x + 5, y, 17, 15, 0, 0, Math.PI * 2); c.fill();
         }
-        const hill = (y, color, speed, step) => {
-            c.fillStyle = color; c.beginPath(); c.moveTo(-20, h);
-            for (let x = -20; x <= w + step; x += step) {
-                const px = x - (shift * speed % step);
-                c.lineTo(px, y + Math.sin((x + shift * speed) / 95) * 22);
+
+        // Ferne Berge und sanfte Hügel
+        const mountain = (offset, color, speed) => {
+            c.fillStyle = color; c.beginPath(); c.moveTo(-30, 310);
+            for (let x = -30; x <= w + 40; x += 8) {
+                const world = x + shift * speed;
+                const y = 244 + Math.sin(world / 82 + offset) * 24 + Math.sin(world / 39 + offset) * 8;
+                c.lineTo(x, y);
             }
-            c.lineTo(w + 20, h); c.closePath(); c.fill();
+            c.lineTo(w + 30, 350); c.lineTo(-30, 350); c.closePath(); c.fill();
         };
-        hill(245, "#8bd65d", .18, 24); hill(285, "#42a94b", .3, 26);
-        c.fillStyle = "#277d3d";
-        for (let i = 0; i < 13; i++) {
-            const x = ((i * 83 - shift * .52) % (w + 100) + (w + 100)) % (w + 100) - 50;
-            const y = 245 + (i % 3) * 27;
-            c.fillRect(x - 5, y + 20, 10, 52);
-            c.fillRect(x - 22, y - 2, 44, 36); c.fillRect(x - 14, y - 14, 28, 12);
-            c.fillStyle = "#59bd50"; c.fillRect(x - 15, y + 3, 30, 12); c.fillStyle = "#277d3d";
+        mountain(.2, "#a6d9a1", .16);
+        mountain(1.7, "#70bf78", .25);
+        const hill = (base, color, speed) => {
+            c.fillStyle = color; c.beginPath(); c.moveTo(0, h);
+            for (let x = 0; x <= w + 4; x += 5) c.lineTo(x, base + Math.sin((x + shift * speed) / 105) * 18 + Math.sin((x + shift * speed) / 51) * 6);
+            c.lineTo(w, h); c.closePath(); c.fill();
+        };
+        hill(292, "#62ad61", .34);
+        hill(315, "#3d914d", .48);
+
+        // Mehrere Baumreihen mit runden Laubkronen und Tannen – Parallax-Bewegung
+        const tree = (x, ground, scale, kind, palette) => {
+            c.save(); c.translate(x, ground); c.scale(scale, scale);
+            c.fillStyle = "#765035"; c.fillRect(-5, -42, 10, 44);
+            if (kind === 0) {
+                c.fillStyle = palette[0];
+                c.beginPath(); c.moveTo(0, -112); c.lineTo(-34, -58); c.lineTo(-17, -58);
+                c.lineTo(-43, -27); c.lineTo(43, -27); c.lineTo(17, -58); c.lineTo(34, -58); c.closePath(); c.fill();
+                c.fillStyle = palette[1]; c.beginPath(); c.moveTo(0, -104); c.lineTo(-9, -78); c.lineTo(3, -78); c.lineTo(-18, -48); c.lineTo(0, -53); c.closePath(); c.fill();
+            } else {
+                c.fillStyle = palette[0];
+                c.beginPath(); c.arc(-18, -66, 25, 0, Math.PI * 2); c.arc(12, -79, 30, 0, Math.PI * 2); c.arc(31, -57, 24, 0, Math.PI * 2); c.arc(0, -48, 29, 0, Math.PI * 2); c.fill();
+                c.fillStyle = palette[1];
+                c.beginPath(); c.arc(-9, -85, 12, 0, Math.PI * 2); c.arc(20, -64, 13, 0, Math.PI * 2); c.fill();
+            }
+            c.restore();
+        };
+        const palettes = [["#2c8050","#4da76a"],["#367f45","#66ad51"],["#276c50","#45966b"],["#478b3e","#75b84e"]];
+        for (let layer = 0; layer < 3; layer++) {
+            const spacing = [112, 145, 178][layer], speed = [.28, .43, .62][layer], base = [303, 325, 345][layer];
+            for (let i = -2; i < 9; i++) {
+                const worldIndex = i + Math.floor(shift * speed / spacing);
+                const x = ((i * spacing - shift * speed) % (w + spacing) + (w + spacing)) % (w + spacing) - 35;
+                const p = palettes[Math.abs(worldIndex * 3 + layer) % palettes.length];
+                tree(x, base + (i % 2) * 7, [.62, .78, .92][layer] * (0.9 + (Math.abs(worldIndex) % 3) * .06), (worldIndex + layer) % 3 === 0 ? 0 : 1, p);
+            }
         }
-        c.fillStyle = "#5fc2ee"; c.fillRect(0, 328, w, 44);
-        c.fillStyle = "#a8edff"; c.fillRect(0, 328, w, 5);
+
+        // Kleine Wiesenblüten und Gräser als ruhige Details am Horizont
+        for (let i = 0; i < 24; i++) {
+            const x = ((i * 47 - shift * .72) % (w + 50) + (w + 50)) % (w + 50) - 20;
+            const y = 320 + (i % 3) * 7;
+            c.strokeStyle = "#286b3b"; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y + 8); c.lineTo(x, y - 5); c.stroke();
+            c.fillStyle = i % 2 ? "#fff2a8" : "#f7b7d0"; c.beginPath(); c.arc(x, y - 7, 3.2, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#75c96a"; c.fillRect(0, 342, w, 58);
+        c.fillStyle = "#b5e98a"; c.fillRect(0, 342, w, 5);
         c.restore();
     }
 
