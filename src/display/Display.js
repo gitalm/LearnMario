@@ -31,22 +31,21 @@ export default class Display {
             loadedSheets.add("thanks");
 
         }
-        backgroundImage.onload = function () {
+        const loadBackgroundTiles = () => {
             const backgroundSheet = new SpriteSheet(backgroundImage, 29, 29);
-            backgroundSheet1Sprites.sprites.forEach( (sprite) => {
-                backgroundSheet.addSprite( sprite.name, sprite.x, sprite.y );
-            });
-           spriteSheets.set("background", backgroundSheet);
-           loadedSheets.add("background");
-        }   
-
-        backgroundFirstLayerImage.onload = function () {
-            loadedSheets.add("backgroundLastLayer");
-        }
-        if (level2BackgroundImage.complete) loadedSheets.add("level2Background");
-        else level2BackgroundImage.onload = function () {
-            loadedSheets.add("level2Background");
-        }   
+            backgroundSheet1Sprites.sprites.forEach(sprite => backgroundSheet.addSprite(sprite.name, sprite.x, sprite.y));
+            spriteSheets.set("background", backgroundSheet);
+            loadedSheets.add("background");
+        };
+        const markLoaded = (image, key) => {
+            const done = () => loadedSheets.add(key);
+            if (image.complete && image.naturalWidth > 0) done();
+            else image.addEventListener("load", done, { once: true });
+        };
+        if (backgroundImage.complete && backgroundImage.naturalWidth > 0) loadBackgroundTiles();
+        else backgroundImage.addEventListener("load", loadBackgroundTiles, { once: true });
+        markLoaded(backgroundFirstLayerImage, "backgroundLastLayer");
+        markLoaded(level2BackgroundImage, "level2Background");   
 
         marioImage.onload = function () {
             marioSheetSprites.marios.forEach((mario) => {
@@ -84,13 +83,18 @@ export default class Display {
 
     drawWorld(game){
         if (this.finishedLoading()) {
-            if (game.level === 2) {
-                const bgWidth=800, offset=-(this.camera.pos.x/4.6 % bgWidth);
-                this.ctx.imageSmoothingEnabled=false;
-                this.ctx.drawImage(level2BackgroundImage,offset,0,bgWidth,457);
-                this.ctx.drawImage(level2BackgroundImage,offset+bgWidth,0,bgWidth,457);
-                this.ctx.imageSmoothingEnabled=true;
-            } else this.ctx.drawImage(backgroundFirstLayerImage, -this.camera.pos.x / 4.6, 0);
+            // Level 1 behält ausdrücklich die originale Wiesen-Kulisse aus v0.
+            // Ausschließlich Level 2 verwendet das neue Burgruinen-Pixelart.
+            const isLevelTwo = Number(game.level) === 2;
+            if (isLevelTwo) {
+                const bgWidth = 800, offset = -(this.camera.pos.x / 4.6 % bgWidth);
+                this.ctx.imageSmoothingEnabled = false;
+                this.ctx.drawImage(level2BackgroundImage, offset, 0, bgWidth, 457);
+                this.ctx.drawImage(level2BackgroundImage, offset + bgWidth, 0, bgWidth, 457);
+                this.ctx.imageSmoothingEnabled = true;
+            } else {
+                this.ctx.drawImage(backgroundFirstLayerImage, -this.camera.pos.x / 4.6, 0);
+            }
             const backgroundSheet = this.spriteSheets.get("background");
 
             // only draw the tiles that the camera is viewing
