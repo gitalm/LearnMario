@@ -46,7 +46,7 @@ export default class Bullet extends GameObject {
         } else if (!mario.invinciblity && !this.hitMario) {
             if (mario.lives === 2 && !music.paused) mushroomMarioHitSound.play();
             this.hitMario = true;
-            mario.damage();
+            mario.damage('rocket');
         }
     }
     draw(ctx, spriteSheets, camera) {
