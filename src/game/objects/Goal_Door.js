@@ -14,6 +14,8 @@ export default class GoalDoor extends GameObject {
         this.needsReentry = false;
         this.lockedNoticeShown = false;
         this.completed = false;
+        this.requiresBoss = false;
+        this.bossDefeated = false;
     }
 
     update(deltaTime, totalTime, objects, mario) {
@@ -36,6 +38,15 @@ export default class GoalDoor extends GameObject {
 
     collides(mario) {
         if (this.completed) return;
+        if (this.requiresBoss && !this.bossDefeated) {
+            if (!this.lockedNoticeShown) {
+                this.lockedNoticeShown = true;
+                window.dispatchEvent(new CustomEvent('mario-door-locked', {
+                    detail: { mario, requiredScore: this.requiredScore, reason: 'boss' }
+                }));
+            }
+            return;
+        }
         if (!this.open) {
             if ((mario.score || 0) < this.requiredScore) {
                 if (!this.lockedNoticeShown) {
@@ -78,7 +89,7 @@ export default class GoalDoor extends GameObject {
         ctx.font = 'bold 10px Arial';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#fff';
-        ctx.fillText(this.open ? 'OFFEN' : this.requiredScore + ' ⭐', x + this.width / 2, y - 6);
+        ctx.fillText(this.open ? 'OFFEN' : (this.requiresBoss && !this.bossDefeated ? 'GEIST' : this.requiredScore + ' ⭐'), x + this.width / 2, y - 6);
         ctx.restore();
         if (this.completed && this.celebrationStarted) {
             const elapsed = Math.min(1.6,(Date.now()-this.celebrationStarted)/1000);
