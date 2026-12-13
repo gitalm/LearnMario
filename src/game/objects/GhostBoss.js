@@ -34,6 +34,14 @@ export default class GhostBoss extends GameObject {
     }
     draw(ctx,sheets,camera) {
         const x=Math.round(this.pos.x-camera.pos.x), y=Math.round(this.pos.y-camera.pos.y);
+        const sheet=sheets.get("ghostBoss");
+        if (sheet && !this.defeated) {
+            sheet.draw(this.hits % 2 ? "ghost2" : "ghost1",ctx,x,y);
+            ctx.save();ctx.fillStyle='#16243b';ctx.font='bold 12px Arial';ctx.textAlign='center';
+            ctx.fillText('GEIST '+this.hits+'/4',x+36,y-7);
+            for(let i=0;i<4;i++){ctx.fillStyle=i<this.hits?'#7b8795':'#ffd95b';ctx.fillRect(x+13+i*12,y+62,9,5);}
+            ctx.restore();return;
+        }
         ctx.save();ctx.imageSmoothingEnabled=false;
         if (!this.defeated) {
             // Geist mit ausdrucksstarkem Gesicht; die vier Treffer werden oben angezeigt.
