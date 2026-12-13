@@ -85,7 +85,7 @@ export default class Game {
     addSpawns() {
         const enemies = new Set();
         let newEnemy;
-        enemySpawns.enemies.forEach{
+        enemySpawns.enemies.forEach(enemy => {
             if (enemy.name === "dragon") {
                 newEnemy = new Dragon(
                     enemy.x, enemy.y,  //initial spawn
