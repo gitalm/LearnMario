@@ -118,7 +118,7 @@ export default class Game {
             enemies.add(newEnemy);
         })
         if (this.level >= 2) {
-            const plants = this.level === 2 ? [1750, 3450, 4750] : [1450, 2850, 4100, 5000];
+            const plants = this.level === 2 ? [1750, 3450, 4750] : [1450, 2850, 4000, 5000];
             plants.forEach(x => {
                 const plant = new PiranhaPlant(x, 348);
                 plant.trigger = Math.max(0, x - 260);
@@ -130,8 +130,8 @@ export default class Game {
             rocks.forEach(r => enemies.add(new FallingRock(r.x, -75, r.trigger)));
         }
         if (this.level === 3) {
-            const ghost = new GhostBoss(5650, 205, this.goalDoor);
-            ghost.trigger = 5200;
+            const ghost = new GhostBoss(6000, 205, this.goalDoor);
+            ghost.trigger = 5750;
             enemies.add(ghost);
             // Zusätzliche Gegner machen den dritten Durchgang etwas anspruchsvoller.
             const extraSpawns = [
