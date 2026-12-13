@@ -104,7 +104,8 @@
       ],
       "correct": 0,
       "explanation": "Einsetzen: \\(\\rho=\\frac{m}{V}=\\frac{120\\,\\mathrm{g}}{40\\,\\mathrm{cm^3}}=3\\,\\mathrm{g/cm^3}\\).",
-      "hint": "Teile die Masse durch das Volumen."
+      "hint": "Teile die Masse durch das Volumen.",
+      "level2": true
     },
     {
       "id": "dichte-09",
@@ -127,7 +128,8 @@
       ],
       "correct": 0,
       "explanation": "Aus \\(\\rho=\\frac{m}{V}\\) folgt \\(m=\\rho\\cdot V\\). Also \\(m=0{,}8\\cdot50=40\\,\\mathrm{g}\\).",
-      "hint": "Stelle \\(\\rho=\\frac{m}{V}\\) nach der Masse \\(m\\) um."
+      "hint": "Stelle \\(\\rho=\\frac{m}{V}\\) nach der Masse \\(m\\) um.",
+      "level2": true
     },
     {
       "id": "dichte-11",
@@ -142,7 +144,8 @@
       ],
       "correct": 0,
       "explanation": "Aus \\(\\rho=\\frac{m}{V}\\) folgt \\(V=\\frac{m}{\\rho}\\). Damit \\(V=\\frac{156}{7{,}8}=20\\,\\mathrm{cm^3}\\).",
-      "hint": "Stelle die Dichteformel nach dem Volumen um."
+      "hint": "Stelle die Dichteformel nach dem Volumen um.",
+      "level2": true
     },
     {
       "id": "dichte-12",
@@ -193,7 +196,8 @@
       ],
       "correct": 0,
       "explanation": "Die Differenz ist \\(48-35=13\\,\\mathrm{mL}\\). Da \\(1\\,\\mathrm{mL}=1\\,\\mathrm{cm^3}\\), beträgt das Volumen \\(13\\,\\mathrm{cm^3}\\).",
-      "hint": "Ziehe den Anfangswert vom Endwert ab."
+      "hint": "Ziehe den Anfangswert vom Endwert ab.",
+      "level2": true
     },
     {
       "id": "dichte-16",
@@ -222,7 +226,8 @@
       ],
       "correct": 0,
       "explanation": "\\(V=l\\cdot b\\cdot h=2\\cdot3\\cdot4=24\\,\\mathrm{cm^3}\\).",
-      "hint": "Multipliziere die drei Kantenlängen."
+      "hint": "Multipliziere die drei Kantenlängen.",
+      "level2": true
     },
     {
       "id": "dichte-18",
@@ -237,7 +242,8 @@
       ],
       "correct": 0,
       "explanation": "\\(\\rho=\\frac{48\\,\\mathrm{g}}{24\\,\\mathrm{cm^3}}=2\\,\\mathrm{g/cm^3}\\).",
-      "hint": "Nutze Masse geteilt durch Volumen."
+      "hint": "Nutze Masse geteilt durch Volumen.",
+      "level2": true
     },
     {
       "id": "dichte-19",
@@ -279,7 +285,8 @@
         "Weil die Masse des Schiffs null ist."
       ],
       "correct": 0,
-      "explanation": "Für das Schwimmen zählt die mittlere Dichte des gesamten Schiffs einschließlich der Luft im Inneren, nicht nur die Dichte des Stahls."
+      "explanation": "Für das Schwimmen zählt die mittlere Dichte des gesamten Schiffs einschließlich der Luft im Inneren, nicht nur die Dichte des Stahls.",
+      "level2": true
     },
     {
       "id": "dichte-22",
@@ -301,7 +308,8 @@
         "Blei"
       ],
       "correct": 0,
-      "explanation": "Aluminium hat eine Dichte von ungefähr \\(2{,}7\\,\\mathrm{g/cm^3}\\)."
+      "explanation": "Aluminium hat eine Dichte von ungefähr \\(2{,}7\\,\\mathrm{g/cm^3}\\).",
+      "level2": true
     },
     {
       "id": "dichte-24",
@@ -373,7 +381,8 @@
         "Magnete ziehen ausschließlich Gold an."
       ],
       "correct": 0,
-      "explanation": "Eisen, Nickel und Kobalt werden stark angezogen; viele andere Metalle wie Kupfer oder Aluminium im Schulversuch nicht merklich."
+      "explanation": "Eisen, Nickel und Kobalt werden stark angezogen; viele andere Metalle wie Kupfer oder Aluminium im Schulversuch nicht merklich.",
+      "level2": true
     },
     {
       "id": "magnet-06",
@@ -417,7 +426,8 @@
         "Nur genau in der Mitte des Magneten"
       ],
       "correct": 0,
-      "explanation": "In der Nähe der Pole ist die magnetische Wirkung besonders stark."
+      "explanation": "In der Nähe der Pole ist die magnetische Wirkung besonders stark.",
+      "level2": true
     },
     {
       "id": "magnet-10",
@@ -431,7 +441,8 @@
         "Es entstehen zwei elektrische Ladungen."
       ],
       "correct": 0,
-      "explanation": "Ein einzelner Nordpol oder Südpol entsteht beim gewöhnlichen Zerteilen eines Magneten nicht."
+      "explanation": "Ein einzelner Nordpol oder Südpol entsteht beim gewöhnlichen Zerteilen eines Magneten nicht.",
+      "level2": true
     },
     {
       "id": "magnet-11",
@@ -468,7 +479,8 @@
       ],
       "correct": 0,
       "explanation": "Das Magnetfeld des Magneten kann die Büroklammer vorübergehend magnetisch machen. Sie kann dadurch selbst weitere kleine Eisenstücke anziehen.",
-      "hint": "Ein Magnet kann in geeignetem Material selbst eine magnetische Wirkung hervorrufen."
+      "hint": "Ein Magnet kann in geeignetem Material selbst eine magnetische Wirkung hervorrufen.",
+      "level2": true
     },
     {
       "id": "magnet-14",
@@ -483,6 +495,160 @@
       ],
       "correct": 0,
       "explanation": "Im Kompass richtet sich eine magnetische Nadel am Erdmagnetfeld aus."
+    },
+    {
+      "id": "dichte-39",
+      "type": "challenge",
+      "topic": "berechnen",
+      "level3": true,
+      "question": "Ein Metallstück hat eine Masse von \\(210\\,\\mathrm{g}\\) und ein Volumen von \\(30\\,\\mathrm{cm^3}\\). Welche Dichte besitzt es?",
+      "answers": [
+        "\\(7\\,\\mathrm{g/cm^3}\\)",
+        "\\(6\\,\\mathrm{g/cm^3}\\)",
+        "\\(180\\,\\mathrm{g/cm^3}\\)",
+        "\\(240\\,\\mathrm{g/cm^3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(\\rho=\\frac{m}{V}=\\frac{210\\,\\mathrm{g}}{30\\,\\mathrm{cm^3}}=7\\,\\mathrm{g/cm^3}\\).",
+      "hint": "Teile die Masse durch das Volumen."
+    },
+    {
+      "id": "dichte-40",
+      "type": "challenge",
+      "topic": "berechnen",
+      "level3": true,
+      "question": "Ein Kunststoff hat die Dichte \\(2{,}7\\,\\mathrm{g/cm^3}\\). Welche Masse haben \\(15\\,\\mathrm{cm^3}\\) davon?",
+      "answers": [
+        "\\(40{,}5\\,\\mathrm{g}\\)",
+        "\\(17{,}7\\,\\mathrm{g}\\)",
+        "\\(2{,}7\\,\\mathrm{g}\\)",
+        "\\(405\\,\\mathrm{g}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(m=\\rho\\cdot V=2{,}7\\cdot15=40{,}5\\,\\mathrm{g}\\).",
+      "hint": "Multipliziere Dichte und Volumen."
+    },
+    {
+      "id": "dichte-41",
+      "type": "challenge",
+      "topic": "berechnen",
+      "level3": true,
+      "question": "Ein Körper hat eine Masse von \\(90\\,\\mathrm{g}\\) und eine Dichte von \\(3\\,\\mathrm{g/cm^3}\\). Wie groß ist sein Volumen?",
+      "answers": [
+        "\\(30\\,\\mathrm{cm^3}\\)",
+        "\\(270\\,\\mathrm{cm^3}\\)",
+        "\\(93\\,\\mathrm{cm^3}\\)",
+        "\\(0{,}03\\,\\mathrm{cm^3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(V=\\frac{m}{\\rho}=\\frac{90}{3}=30\\,\\mathrm{cm^3}\\).",
+      "hint": "Stelle \\(\\rho=\\frac{m}{V}\\) nach V um."
+    },
+    {
+      "id": "dichte-42",
+      "type": "challenge",
+      "topic": "messung",
+      "level3": true,
+      "question": "Der Wasserstand steigt von \\(68\\,\\mathrm{mL}\\) auf \\(93\\,\\mathrm{mL}\\). Wie groß ist das Volumen des eingetauchten Körpers?",
+      "answers": [
+        "\\(25\\,\\mathrm{cm^3}\\)",
+        "\\(161\\,\\mathrm{cm^3}\\)",
+        "\\(93\\,\\mathrm{cm^3}\\)",
+        "\\(68\\,\\mathrm{cm^3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(93-68=25\\,\\mathrm{mL}=25\\,\\mathrm{cm^3}\\).",
+      "hint": "Bilde die Differenz aus End- und Anfangsstand."
+    },
+    {
+      "id": "dichte-43",
+      "type": "challenge",
+      "topic": "schwimmen",
+      "level3": true,
+      "question": "Ein vollständig eingetauchter Körper hat eine mittlere Dichte von \\(0{,}9\\,\\mathrm{g/cm^3}\\). Wasser hat ungefähr \\(1{,}0\\,\\mathrm{g/cm^3}\\). Was passiert nach dem Loslassen?",
+      "answers": [
+        "Er steigt nach oben und schwimmt.",
+        "Er sinkt auf den Boden.",
+        "Er bleibt immer in jeder Tiefe stehen.",
+        "Er wird schwerelos."
+      ],
+      "correct": 0,
+      "explanation": "Seine mittlere Dichte ist kleiner als die von Wasser. Deshalb steigt er auf und schwimmt."
+    },
+    {
+      "id": "dichte-44",
+      "type": "challenge",
+      "topic": "stoffvergleich",
+      "level3": true,
+      "question": "Probe A hat \\(m=50\\,\\mathrm{g}\\) und \\(V=20\\,\\mathrm{cm^3}\\). Probe B hat \\(m=100\\,\\mathrm{g}\\) und \\(V=40\\,\\mathrm{cm^3}\\). Was folgt daraus?",
+      "answers": [
+        "Beide Proben haben dieselbe Dichte von \\(2{,}5\\,\\mathrm{g/cm^3}\\).",
+        "Probe B hat die doppelte Dichte.",
+        "Probe A hat die doppelte Dichte.",
+        "Die Dichte lässt sich nicht vergleichen."
+      ],
+      "correct": 0,
+      "explanation": "Für A gilt \\(50/20=2{,}5\\), für B gilt \\(100/40=2{,}5\\). Die Dichten sind gleich."
+    },
+    {
+      "id": "magnet-15",
+      "type": "challenge",
+      "topic": "magnetismus",
+      "level3": true,
+      "question": "In welche Richtung verlaufen die Feldlinien außerhalb eines Stabmagneten?",
+      "answers": [
+        "Vom Nordpol zum Südpol.",
+        "Vom Südpol zum Nordpol.",
+        "Immer im rechten Winkel zum Magneten.",
+        "Sie haben keine Richtung."
+      ],
+      "correct": 0,
+      "explanation": "Außerhalb des Magneten zeigen die Feldlinien vom Nordpol zum Südpol. Im Inneren schließen sie sich."
+    },
+    {
+      "id": "magnet-16",
+      "type": "challenge",
+      "topic": "magnetismus",
+      "level3": true,
+      "question": "Ein Stabmagnet wird in zwei Teile zerbrochen. Welche Aussage ist richtig?",
+      "answers": [
+        "Jedes Teilstück besitzt wieder einen Nordpol und einen Südpol.",
+        "Ein Teilstück ist nur noch ein Nordpol, das andere nur ein Südpol.",
+        "Nur eines der Teilstücke bleibt magnetisch.",
+        "Die Pole verschwinden vollständig."
+      ],
+      "correct": 0,
+      "explanation": "Es entstehen zwei kleinere Magnete. Einzelne magnetische Pole treten bei einem gewöhnlichen Stabmagneten nicht isoliert auf."
+    },
+    {
+      "id": "magnet-17",
+      "type": "challenge",
+      "topic": "magnetismus",
+      "level3": true,
+      "question": "Welche Stoffe gehören zu den typischen ferromagnetischen Stoffen?",
+      "answers": [
+        "Eisen, Nickel und Cobalt",
+        "Kupfer, Aluminium und Gold",
+        "Glas, Holz und Kunststoff",
+        "Wasser, Papier und Gummi"
+      ],
+      "correct": 0,
+      "explanation": "Eisen, Nickel und Cobalt sind typische ferromagnetische Stoffe."
+    },
+    {
+      "id": "magnet-18",
+      "type": "challenge",
+      "topic": "magnetismus",
+      "level3": true,
+      "question": "Eine Kompassnadel wird an verschiedenen Stellen neben einem Stabmagneten ausgerichtet. Was zeigt ihre Richtung an?",
+      "answers": [
+        "Die lokale Richtung des Magnetfeldes.",
+        "Die Richtung zur größten Masse.",
+        "Immer genau nach oben.",
+        "Die Richtung der Schwerkraft."
+      ],
+      "correct": 0,
+      "explanation": "Die Kompassnadel richtet sich entlang des lokalen Magnetfeldes."
     }
   ]
 }
