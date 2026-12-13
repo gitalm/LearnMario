@@ -5,7 +5,7 @@
   const scormMode=new URLSearchParams(location.search).get('scorm')==='1';
   if(scormMode){document.body.classList.add('scorm-mode');const gear=$('#settings-toggle'),settings=$('#settings-panel');if(gear)gear.hidden=true;if(settings)settings.hidden=true;}
   if(window.LearnMarioSCORM)window.LearnMarioSCORM.initialize();
-  let bank=null,pool=[],wrongPool=[],current=null,currentMario=null,answered=false,correctCount=0,askedCount=0;
+  let bank=null,pool=[],wrongPool=[],current=null,currentMario=null,answered=false,correctCount=0,askedCount=0,rewardedQuestions=new Set();
   let superMode=false,sourceReward='question',currentCorrect=0;
   let finalMode=false,finalQuestions=[],finalIndex=0,finalCorrect=0,finalFinished=false,finalPassed=false;
   const labels={question:'❓ Fragebox',quiz:'❓ Fragebox',challenge:'🌟 Superfrage',graph:'📈 Graphenfrage',slider:'🎚️ Parameter-Challenge',function:'📈 Funktion einstellen'};
@@ -31,7 +31,7 @@
     const m=currentMario;$('#quiz-score').textContent='♥ '+(m?m.hearts:3)+'   🟡 '+(m?m.coins:0)+'   ⭐ '+(m?m.score:0)+'   Richtig: '+correctCount+'/'+askedCount;
   }
   function useBank(d,label){
-    bank=validate(d);pool=bank.items.filter(eligible);wrongPool=[];correctCount=0;askedCount=0;
+    bank=validate(d);pool=bank.items.filter(eligible);wrongPool=[];rewardedQuestions=new Set();correctCount=0;askedCount=0;
     title.textContent=bank.title||label||'Lernabenteuer';status.textContent=title.textContent+': '+pool.length+' Aufgaben geladen';updateScore();
   }
   async function loadSet(file){const r=await fetch('fragen/'+encodeURIComponent(file));if(!r.ok)throw Error('Fragensatz konnte nicht geladen werden.');useBank(await r.json(),file);}
@@ -102,7 +102,12 @@
     if(index===currentCorrect){
       correctCount++;feedback.textContent='⭐ Richtig! '+(current.explanation||'Sehr gut!');feedback.className='quiz-feedback good';
       if(currentMario){
-        currentMario.score=(currentMario.score||0)+(superMode?500:100);
+        if(!rewardedQuestions.has(current)){
+          rewardedQuestions.add(current);
+          currentMario.score=(currentMario.score||0)+(superMode?500:100);
+        }else{
+          feedback.textContent+=' Diese Aufgabe kennst du schon – sie zählt weiter als Übung, bringt aber keine zusätzlichen Punkte.';
+        }
         if(finalMode)finalCorrect++;
         if(sourceReward==='heart'){currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);feedback.textContent+=' ❤️ Ein Herz eingesammelt!';}
         if(superMode){currentMario.lives=2;currentMario.hearts=Math.min(5,(currentMario.hearts||0)+1);feedback.textContent+=' 🏆 Extra-Herz und Power-up!';}
@@ -197,8 +202,8 @@
     window.__marioQuizPaused=true;panel.hidden=false;answers.replaceChildren();
     typeLabel.textContent='🔒 ZIELTÜR';
     title.textContent='Noch nicht genug Punkte!';
-    prompt.textContent='Du kannst Frageboxen nach kurzer Zeit erneut nutzen. Sammle '+e.detail.requiredScore+' Punkte – aktuell hast du '+(currentMario.score||0)+'. Übe weiter und versuche es danach erneut!';
-    feedback.textContent='Jede richtige Antwort bringt 100 Punkte. Die Übungsboxen laden sich wieder auf.';
+    prompt.textContent='Du kannst umkehren und weiterüben: Die Frageboxen kommen nach kurzer Zeit wieder. Falsche Aufgaben tauchen erneut auf. Sammle '+e.detail.requiredScore+' Punkte – aktuell hast du '+(currentMario.score||0)+'. Jede Aufgabe bringt die Punkte nur beim ersten richtigen Lösen.';
+    feedback.textContent='Für fünf verschiedene richtig gelöste Aufgaben gibt es genug Punkte. Wiederholen ist jederzeit möglich – ohne endlos Punkte oder Power-ups zu sammeln.';
     feedback.className='quiz-feedback';
     hintButton.hidden=true;hintBox.hidden=true;nextBtn.hidden=false;nextBtn.textContent='Weiter spielen ▶';updateScore();
   });
