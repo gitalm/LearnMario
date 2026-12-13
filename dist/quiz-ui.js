@@ -2,6 +2,9 @@
   const $=s=>document.querySelector(s), panel=$('#quiz-panel'), title=$('#quiz-title'), prompt=$('#quiz-question');
   const answers=$('#quiz-answers'), feedback=$('#quiz-feedback'), nextBtn=$('#quiz-continue'), setSelect=$('#question-set');
   const fileInput=$('#question-file'), status=$('#question-status'), typeLabel=$('#quiz-type'), hintButton=$('#quiz-show-hint'), hintBox=$('#quiz-hint');
+  const scormMode=new URLSearchParams(location.search).get('scorm')==='1';
+  if(scormMode){document.body.classList.add('scorm-mode');const gear=$('#settings-toggle'),settings=$('#settings-panel');if(gear)gear.hidden=true;if(settings)settings.hidden=true;}
+  if(window.LearnMarioSCORM)window.LearnMarioSCORM.initialize();
   let bank=null,pool=[],wrongPool=[],current=null,currentMario=null,answered=false,correctCount=0,askedCount=0;
   let superMode=false,sourceReward='question',currentCorrect=0;
   let finalMode=false,finalQuestions=[],finalIndex=0,finalCorrect=0,finalFinished=false,finalPassed=false;
@@ -38,7 +41,7 @@
       if(d.sets&&d.sets.length){
         let preferred=null;
         try{preferred=localStorage.getItem('learnmario-question-set');}catch(e){}
-        const initial=d.sets.find(s=>s.file===preferred)||d.sets.find(s=>s.file==='nt7-dichte-magnetismus.json')||d.sets[0];
+        const initial=scormMode?d.sets[0]:(d.sets.find(s=>s.file===preferred)||d.sets.find(s=>s.file==='nt7-dichte-magnetismus.json')||d.sets[0]);
         setSelect.value=initial.file;
         await loadSet(initial.file);
       }
@@ -204,6 +207,10 @@
     currentMario=e.detail&&e.detail.mario;panel.hidden=true;window.__marioQuizPaused=true;
     const done=$('#level-complete-panel');if(done){
       const second=new URLSearchParams(window.location.search).get('level')==='2';
+      if(window.LearnMarioSCORM){
+        if(second)window.LearnMarioSCORM.complete(currentMario.score||0);
+        else window.LearnMarioSCORM.progress({level1Completed:true,score:currentMario.score||0});
+      }
       done.querySelector('h2').textContent=second?'🏆 Beide Level geschafft!':'🏆 Level 1 geschafft!';
       done.querySelector('p').textContent=second?'Du hast auch das anspruchsvollere Burgruinen-Level gemeistert!':'Das erste Abenteuer ist geschafft. Das nächste Level wartet!';
       $('#level-final-score').textContent='Endpunktzahl: '+currentMario.score;
@@ -212,7 +219,9 @@
     }
   });
   const restart=$('#game-restart');if(restart)restart.addEventListener('click',()=>window.location.reload());
-  const nextLevel=$('#level-next');if(nextLevel)nextLevel.addEventListener('click',()=>{window.location.href=window.location.pathname+'?level=2';});
+  const nextLevel=$('#level-next');if(nextLevel)nextLevel.addEventListener('click',()=>{
+    const url=new URL(window.location.href);url.searchParams.set('level','2');window.location.href=url.pathname+url.search+url.hash;
+  });
   const replay=$('#level-replay');if(replay)replay.addEventListener('click',()=>window.location.reload());
   window.addEventListener('mario-super-question',e=>{
     currentMario=e.detail&&e.detail.mario;superMode=true;sourceReward='super';
