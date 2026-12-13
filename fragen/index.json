@@ -1,10 +1,46 @@
-[
-  {
-    "id": "physik-klasse-8",
-    "title": "Physik – Klasse 8",
-    "subject": "Physik",
-    "grade": "8",
-    "file": "physik-klasse-8.json",
-    "questionCount": 2
-  }
-]
+{
+  "sets": [
+    {
+      "file": "nt7-dichte-magnetismus.json",
+      "title": "Natur und Technik 7 – Dichte & Magnetismus",
+      "subject": "Natur und Technik",
+      "grade": "7"
+    },
+    {
+      "file": "mathe-lineare-funktionen.json",
+      "title": "Mathematik – Lineare Funktionen (großer Übungssatz)",
+      "subject": "Mathematik",
+      "grade": "8–10"
+    },
+    {
+      "file": "mathe-graphen.json",
+      "title": "Mathe-Abenteuer – Funktionen & Graphen",
+      "subject": "Mathematik",
+      "grade": "7–11"
+    },
+    {
+      "file": "mathe-funktionen-graphen.json",
+      "title": "Mathematik – Funktionen, Graphen & Ableitungen",
+      "subject": "Mathematik",
+      "grade": "Sek I/II"
+    },
+    {
+      "file": "mathe-ableitungen-lineare-funktionen.json",
+      "title": "Mathematik – Ableitungen & lineare Funktionen",
+      "subject": "Mathematik",
+      "grade": "Sek I/II"
+    },
+    {
+      "file": "physik-klasse-8.json",
+      "title": "Physik – Klasse 8",
+      "subject": "Physik",
+      "grade": "8"
+    },
+    {
+      "file": "physik-demo.json",
+      "title": "Physik – Demo-Fragensatz",
+      "subject": "Physik",
+      "grade": "8–11"
+    }
+  ]
+}
