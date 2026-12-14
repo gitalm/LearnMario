@@ -12,9 +12,9 @@ export default class BoxJump extends Behavior {
         this.elapsed = 0;
         this.duration = this.totalDuration;
     }
-    update(box) {
+    update(box, deltaTime) {
         if (this.duration <= 0) return;
-        this.elapsed = Math.min(this.totalDuration, this.elapsed + (window.__learnMarioDelta || 1 / 60));
+        this.elapsed = Math.min(this.totalDuration, this.elapsed + deltaTime);
         const progress = this.elapsed / this.totalDuration;
         box.pos.y = box.originalPos - Math.sin(progress * Math.PI) * this.height;
         this.duration = Math.max(0, this.totalDuration - this.elapsed);
