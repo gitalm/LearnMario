@@ -1,0 +1,552 @@
+{
+  "id": "mathe6-grundwissen-ganze-zahlen-brueche",
+  "title": "Mathematik 6 – Grundwissen, ganze Zahlen & Brüche",
+  "subject": "Mathematik",
+  "grade": "6",
+  "description": "Lockere Wiederholung zum Schuljahresbeginn: mathematisches Grundwissen, Addition und Subtraktion ganzer Zahlen sowie einfache Bruchrechnung mit gleichnamigen Brüchen, Erweitern, Kürzen und Vergleichen.",
+  "items": [
+    {
+      "id": "m6-gw-01",
+      "type": "question",
+      "topic": "grundwissen",
+      "question": "Welche Zahl ist die größte?",
+      "answers": [
+        "\\(0\\)",
+        "\\(-3\\)",
+        "\\(-8\\)",
+        "\\(-1\\)"
+      ],
+      "correct": 0,
+      "explanation": "Jede negative Zahl ist kleiner als null. Daher ist \\(0\\) hier die größte Zahl."
+    },
+    {
+      "id": "m6-gw-02",
+      "type": "question",
+      "topic": "grundwissen",
+      "question": "Welche Zahl liegt auf dem Zahlenstrahl am weitesten links?",
+      "answers": [
+        "\\(-7\\)",
+        "\\(-2\\)",
+        "\\(0\\)",
+        "\\(4\\)"
+      ],
+      "correct": 0,
+      "explanation": "Je kleiner eine Zahl ist, desto weiter links liegt sie. Von den vier Zahlen ist \\(-7\\) die kleinste."
+    },
+    {
+      "id": "m6-gw-03",
+      "type": "question",
+      "topic": "grundwissen",
+      "question": "Was ist der Betrag von \\(-6\\)?",
+      "answers": [
+        "\\(6\\)",
+        "\\(-6\\)",
+        "\\(0\\)",
+        "\\(12\\)"
+      ],
+      "correct": 0,
+      "explanation": "Der Betrag ist der Abstand zur Null. Deshalb gilt \\(|-6|=6\\)."
+    },
+    {
+      "id": "m6-gw-04",
+      "type": "question",
+      "topic": "grundwissen",
+      "question": "Welche Zahl ist die Gegenzahl von \\(+9\\)?",
+      "answers": [
+        "\\(-9\\)",
+        "\\(+9\\)",
+        "\\(0\\)",
+        "\\(-18\\)"
+      ],
+      "correct": 0,
+      "explanation": "Die Gegenzahl hat das entgegengesetzte Vorzeichen. Die Gegenzahl von \\(+9\\) ist \\(-9\\)."
+    },
+    {
+      "id": "m6-gw-05",
+      "type": "question",
+      "topic": "grundwissen",
+      "question": "Wie lautet das Ergebnis von \\(5+3\\cdot2\\)?",
+      "answers": [
+        "\\(11\\)",
+        "\\(16\\)",
+        "\\(13\\)",
+        "\\(10\\)"
+      ],
+      "correct": 0,
+      "explanation": "Punktrechnung geht vor Strichrechnung: \\(5+3\\cdot2=5+6=11\\)."
+    },
+    {
+      "id": "m6-gw-06",
+      "type": "challenge",
+      "topic": "grundwissen",
+      "question": "Berechne: \\(18-7+4\\).",
+      "answers": [
+        "\\(15\\)",
+        "\\(7\\)",
+        "\\(25\\)",
+        "\\(11\\)"
+      ],
+      "correct": 0,
+      "explanation": "Addition und Subtraktion haben denselben Rang und werden von links nach rechts gerechnet: \\(18-7+4=11+4=15\\)."
+    },
+    {
+      "id": "m6-gw-07",
+      "type": "fact",
+      "topic": "grundwissen",
+      "title": "Punkt vor Strich",
+      "content": "Bei gemischten Rechnungen gilt: zuerst Klammern, dann Multiplikation und Division, danach Addition und Subtraktion.",
+      "explanation": "Bei gleicher Rechenstufe rechnest du von links nach rechts."
+    },
+    {
+      "id": "m6-gw-08",
+      "type": "hint",
+      "topic": "grundwissen",
+      "title": "Tipp zum Zahlenstrahl",
+      "content": "Auf dem Zahlenstrahl werden die Zahlen nach rechts größer und nach links kleiner."
+    },
+    {
+      "id": "m6-ganze-01",
+      "type": "question",
+      "topic": "ganze-zahlen",
+      "question": "Berechne: \\((-3)+(+8)\\).",
+      "answers": [
+        "\\(5\\)",
+        "\\(-11\\)",
+        "\\(11\\)",
+        "\\(-5\\)"
+      ],
+      "correct": 0,
+      "explanation": "Du gehst von \\(-3\\) aus acht Schritte nach rechts: \\(-3+8=5\\)."
+    },
+    {
+      "id": "m6-ganze-02",
+      "type": "question",
+      "topic": "ganze-zahlen",
+      "question": "Berechne: \\((+4)+(-9)\\).",
+      "answers": [
+        "\\(-5\\)",
+        "\\(+5\\)",
+        "\\(-13\\)",
+        "\\(+13\\)"
+      ],
+      "correct": 0,
+      "explanation": "Vier Schritte nach rechts und neun nach links ergeben \\(4-9=-5\\)."
+    },
+    {
+      "id": "m6-ganze-03",
+      "type": "challenge",
+      "topic": "ganze-zahlen",
+      "question": "Wie viel ist \\((-6)+(-2)\\)?",
+      "answers": [
+        "\\(-8\\)",
+        "\\(-4\\)",
+        "\\(+8\\)",
+        "\\(+4\\)"
+      ],
+      "correct": 0,
+      "explanation": "Zwei negative Zahlen werden addiert: \\(-6-2=-8\\)."
+    },
+    {
+      "id": "m6-ganze-04",
+      "type": "question",
+      "topic": "ganze-zahlen",
+      "question": "Berechne: \\(7-12\\).",
+      "answers": [
+        "\\(-5\\)",
+        "\\(+5\\)",
+        "\\(-19\\)",
+        "\\(+19\\)"
+      ],
+      "correct": 0,
+      "explanation": "Von 7 fünf Schritte nach links: \\(7-12=-5\\)."
+    },
+    {
+      "id": "m6-ganze-05",
+      "type": "question",
+      "topic": "ganze-zahlen",
+      "question": "Berechne: \\((-4)-3\\).",
+      "answers": [
+        "\\(-7\\)",
+        "\\(-1\\)",
+        "\\(+7\\)",
+        "\\(+1\\)"
+      ],
+      "correct": 0,
+      "explanation": "Du gehst von \\(-4\\) noch drei Schritte nach links: \\(-4-3=-7\\)."
+    },
+    {
+      "id": "m6-ganze-06",
+      "type": "challenge",
+      "topic": "ganze-zahlen",
+      "question": "Berechne: \\((-5)-(-2)\\).",
+      "answers": [
+        "\\(-3\\)",
+        "\\(-7\\)",
+        "\\(+3\\)",
+        "\\(+7\\)"
+      ],
+      "correct": 0,
+      "explanation": "Eine negative Zahl zu subtrahieren bedeutet, die entsprechende positive Zahl zu addieren: \\(-5-(-2)=-5+2=-3\\).",
+      "hint": "Minus vor einer negativen Zahl wird zu Plus.",
+      "level2": true
+    },
+    {
+      "id": "m6-ganze-07",
+      "type": "question",
+      "topic": "ganze-zahlen",
+      "question": "Am Morgen sind es \\(-2\\,^{\\circ}\\mathrm C\\), am Nachmittag \\(+4\\,^{\\circ}\\mathrm C\\). Um wie viele Grad ist die Temperatur gestiegen?",
+      "answers": [
+        "\\(6\\,^{\\circ}\\mathrm C\\)",
+        "\\(2\\,^{\\circ}\\mathrm C\\)",
+        "\\(4\\,^{\\circ}\\mathrm C\\)",
+        "\\(8\\,^{\\circ}\\mathrm C\\)"
+      ],
+      "correct": 0,
+      "explanation": "Der Temperaturunterschied ist \\(4-(-2)=4+2=6\\) Grad."
+    },
+    {
+      "id": "m6-ganze-08",
+      "type": "fact",
+      "topic": "ganze-zahlen",
+      "title": "Addieren und Subtrahieren",
+      "content": "Beim Addieren einer positiven Zahl gehst du auf dem Zahlenstrahl nach rechts, bei einer negativen Zahl nach links. Beim Subtrahieren gehst du in die entgegengesetzte Richtung.",
+      "explanation": "Ein Zahlenstrahl hilft besonders bei kleinen Zahlen."
+    },
+    {
+      "id": "m6-ganze-09",
+      "type": "challenge",
+      "topic": "ganze-zahlen",
+      "question": "Ein Aufzug steht im 3. Untergeschoss (\\(-3\\)) und fährt 5 Stockwerke nach oben. Wo hält er?",
+      "answers": [
+        "Im 2. Obergeschoss (\\(+2\\))",
+        "Im 8. Untergeschoss (\\(-8\\))",
+        "Im Erdgeschoss (\\(0\\))",
+        "Im 1. Untergeschoss (\\(-1\\))"
+      ],
+      "correct": 0,
+      "explanation": "\\(-3+5=+2\\). Der Aufzug hält im 2. Obergeschoss.",
+      "level2": true
+    },
+    {
+      "id": "m6-bruch-01",
+      "type": "question",
+      "topic": "brueche-grundlagen",
+      "question": "Was gibt der Nenner eines Bruchs an?",
+      "answers": [
+        "In wie viele gleich große Teile das Ganze geteilt wird",
+        "Wie viele Teile genommen werden",
+        "Wie groß das Ganze ist",
+        "Wie viele Zahlen addiert werden"
+      ],
+      "correct": 0,
+      "explanation": "Der Nenner steht unten und gibt an, in wie viele gleich große Teile das Ganze geteilt ist."
+    },
+    {
+      "id": "m6-bruch-02",
+      "type": "question",
+      "topic": "brueche-grundlagen",
+      "question": "Was gibt der Zähler eines Bruchs an?",
+      "answers": [
+        "Wie viele Teile gemeint sind",
+        "In wie viele Teile das Ganze geteilt ist",
+        "Wie groß der Nenner ist",
+        "Wie viele Ganze vorhanden sind"
+      ],
+      "correct": 0,
+      "explanation": "Der Zähler steht oben und gibt an, wie viele Teile betrachtet werden."
+    },
+    {
+      "id": "m6-bruch-03",
+      "type": "question",
+      "topic": "brueche-grundlagen",
+      "question": "Welcher Bruch ist gleich groß wie \\(\\frac{1}{2}\\)?",
+      "answers": [
+        "\\(\\frac{2}{4}\\)",
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{2}{3}\\)",
+        "\\(\\frac{3}{4}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Erweitere Zähler und Nenner mit 2: \\(\\frac{1}{2}=\\frac{2}{4}\\)."
+    },
+    {
+      "id": "m6-bruch-04",
+      "type": "challenge",
+      "topic": "brueche-grundlagen",
+      "question": "Kürze den Bruch \\(\\frac{6}{8}\\) so weit wie möglich.",
+      "answers": [
+        "\\(\\frac{3}{4}\\)",
+        "\\(\\frac{2}{4}\\)",
+        "\\(\\frac{6}{4}\\)",
+        "\\(\\frac{1}{2}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Zähler und Nenner durch 2 teilen: \\(\\frac{6}{8}=\\frac{3}{4}\\)."
+    },
+    {
+      "id": "m6-bruch-05",
+      "type": "question",
+      "topic": "brueche-grundlagen",
+      "question": "Welcher Bruch ist größer?",
+      "answers": [
+        "\\(\\frac{3}{5}\\)",
+        "\\(\\frac{2}{5}\\)",
+        "Beide sind gleich groß",
+        "Das kann man nicht entscheiden"
+      ],
+      "correct": 0,
+      "explanation": "Bei gleichem Nenner ist der Bruch mit dem größeren Zähler größer: \\(3/5>2/5\\)."
+    },
+    {
+      "id": "m6-bruch-06",
+      "type": "question",
+      "topic": "brueche-grundlagen",
+      "question": "Welcher Bruch ist kleiner?",
+      "answers": [
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{3}{4}\\)",
+        "Beide sind gleich groß",
+        "Das kann man nicht entscheiden"
+      ],
+      "correct": 0,
+      "explanation": "Bei gleichem Nenner ist der Bruch mit dem kleineren Zähler kleiner."
+    },
+    {
+      "id": "m6-bruch-07",
+      "type": "fact",
+      "topic": "brueche-grundlagen",
+      "title": "Brüche vergleichen",
+      "content": "Haben zwei Brüche denselben Nenner, vergleichst du nur die Zähler. Der größere Zähler bedeutet den größeren Bruch.",
+      "explanation": "Zum Beispiel gilt \\(\\frac{4}{7}>\\frac{2}{7}\\)."
+    },
+    {
+      "id": "m6-bruch-08",
+      "type": "question",
+      "topic": "brueche-vergleichen",
+      "question": "Welcher Bruch ist größer?",
+      "answers": [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{1}{3}\\)",
+        "Beide sind gleich groß",
+        "Das kann man nicht entscheiden"
+      ],
+      "correct": 0,
+      "explanation": "Bei gleichem Zähler ist der Bruch mit dem kleineren Nenner größer: Eine Hälfte ist größer als ein Drittel."
+    },
+    {
+      "id": "m6-bruch-09",
+      "type": "challenge",
+      "topic": "brueche-vergleichen",
+      "question": "Ordne gedanklich: Welcher Bruch liegt näher bei 1?",
+      "answers": [
+        "\\(\\frac{4}{5}\\)",
+        "\\(\\frac{2}{5}\\)",
+        "Beide gleich weit",
+        "\\(\\frac{1}{5}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(4/5\\) fehlt nur \\(1/5\\) bis zum Ganzen; \\(2/5\\) fehlt \\(3/5\\).",
+      "level2": true
+    },
+    {
+      "id": "m6-bruch-10",
+      "type": "question",
+      "topic": "brueche-addieren",
+      "question": "Berechne: \\(\\frac{1}{5}+\\frac{2}{5}\\).",
+      "answers": [
+        "\\(\\frac{3}{5}\\)",
+        "\\(\\frac{3}{10}\\)",
+        "\\(\\frac{2}{5}\\)",
+        "\\(\\frac{3}{25}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Bei gleichnamigen Brüchen addierst du die Zähler und behältst den Nenner: \\(\\frac{1}{5}+\\frac{2}{5}=\\frac{3}{5}\\)."
+    },
+    {
+      "id": "m6-bruch-11",
+      "type": "question",
+      "topic": "brueche-addieren",
+      "question": "Berechne: \\(\\frac{2}{7}+\\frac{3}{7}\\).",
+      "answers": [
+        "\\(\\frac{5}{7}\\)",
+        "\\(\\frac{5}{14}\\)",
+        "\\(\\frac{6}{7}\\)",
+        "\\(\\frac{1}{7}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(\\frac{2}{7}+\\frac{3}{7}=\\frac{2+3}{7}=\\frac{5}{7}\\)."
+    },
+    {
+      "id": "m6-bruch-12",
+      "type": "challenge",
+      "topic": "brueche-addieren",
+      "question": "Berechne: \\(\\frac{3}{8}+\\frac{2}{8}\\).",
+      "answers": [
+        "\\(\\frac{5}{8}\\)",
+        "\\(\\frac{5}{16}\\)",
+        "\\(\\frac{6}{8}\\)",
+        "\\(\\frac{1}{8}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Nur die Zähler addieren: \\(\\frac{3}{8}+\\frac{2}{8}=\\frac{5}{8}\\)."
+    },
+    {
+      "id": "m6-bruch-13",
+      "type": "question",
+      "topic": "brueche-subtrahieren",
+      "question": "Berechne: \\(\\frac{4}{6}-\\frac{1}{6}\\).",
+      "answers": [
+        "\\(\\frac{3}{6}\\)",
+        "\\(\\frac{3}{0}\\)",
+        "\\(\\frac{5}{6}\\)",
+        "\\(\\frac{3}{12}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(\\frac{4}{6}-\\frac{1}{6}=\\frac{4-1}{6}=\\frac{3}{6}\\). Das lässt sich noch zu \\(\\frac{1}{2}\\) kürzen."
+    },
+    {
+      "id": "m6-bruch-14",
+      "type": "challenge",
+      "topic": "brueche-subtrahieren",
+      "question": "Berechne: \\(\\frac{7}{10}-\\frac{3}{10}\\).",
+      "answers": [
+        "\\(\\frac{4}{10}\\)",
+        "\\(\\frac{4}{0}\\)",
+        "\\(\\frac{10}{10}\\)",
+        "\\(\\frac{3}{10}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(\\frac{7}{10}-\\frac{3}{10}=\\frac{7-3}{10}=\\frac{4}{10}=\\frac{2}{5}\\)."
+    },
+    {
+      "id": "m6-bruch-15",
+      "type": "question",
+      "topic": "brueche-addieren",
+      "question": "Welche Rechnung ergibt genau 1?",
+      "answers": [
+        "\\(\\frac{2}{5}+\\frac{3}{5}\\)",
+        "\\(\\frac{1}{5}+\\frac{3}{5}\\)",
+        "\\(\\frac{1}{4}+\\frac{2}{4}\\)",
+        "\\(\\frac{2}{6}+\\frac{2}{6}\\)"
+      ],
+      "correct": 0,
+      "explanation": "\\(\\frac{2}{5}+\\frac{3}{5}=\\frac{5}{5}=1\\)."
+    },
+    {
+      "id": "m6-bruch-16",
+      "type": "hint",
+      "topic": "brueche-addieren",
+      "title": "Tipp: gleichnamige Brüche",
+      "content": "Bei gleichnamigen Brüchen bleibt der Nenner gleich. Addiere oder subtrahiere nur die Zähler."
+    },
+    {
+      "id": "m6-bruch-17",
+      "type": "question",
+      "topic": "brueche-erweitern",
+      "question": "Erweitere \\(\\frac{2}{3}\\) mit 2.",
+      "answers": [
+        "\\(\\frac{4}{6}\\)",
+        "\\(\\frac{2}{6}\\)",
+        "\\(\\frac{3}{5}\\)",
+        "\\(\\frac{4}{3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Zähler und Nenner mit 2 multiplizieren: \\(\\frac{2}{3}=\\frac{2\\cdot2}{3\\cdot2}=\\frac{4}{6}\\)."
+    },
+    {
+      "id": "m6-bruch-18",
+      "type": "challenge",
+      "topic": "brueche-erweitern",
+      "question": "Welcher Bruch ist gleich groß wie \\(\\frac{3}{4}\\) und hat den Nenner 8?",
+      "answers": [
+        "\\(\\frac{6}{8}\\)",
+        "\\(\\frac{3}{8}\\)",
+        "\\(\\frac{4}{8}\\)",
+        "\\(\\frac{8}{3}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Den Nenner 4 mit 2 multiplizieren, also auch den Zähler: \\(\\frac{3}{4}=\\frac{6}{8}\\).",
+      "level2": true
+    },
+    {
+      "id": "m6-bruch-19",
+      "type": "question",
+      "topic": "brueche-vergleichen",
+      "question": "Welcher Bruch ist größer?",
+      "answers": [
+        "\\(\\frac{3}{4}\\)",
+        "\\(\\frac{2}{4}\\)",
+        "Beide sind gleich groß",
+        "\\(\\frac{1}{4}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Die Nenner sind gleich. Weil \\(3>2\\), ist \\(\\frac{3}{4}\\) größer."
+    },
+    {
+      "id": "m6-bruch-20",
+      "type": "challenge",
+      "topic": "brueche-vergleichen",
+      "question": "Welche Aussage stimmt?",
+      "answers": [
+        "\\(\\frac{2}{6}=\\frac{1}{3}\\)",
+        "\\(\\frac{2}{6}=\\frac{2}{3}\\)",
+        "\\(\\frac{2}{6}=\\frac{1}{2}\\)",
+        "\\(\\frac{2}{6}=\\frac{3}{4}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Kürze Zähler und Nenner durch 2: \\(\\frac{2}{6}=\\frac{1}{3}\\).",
+      "level2": true
+    },
+    {
+      "id": "m6-bruch-21",
+      "type": "question",
+      "topic": "brueche-alltag",
+      "question": "Eine Pizza ist in 8 gleich große Stücke geteilt. Du isst 3 Stücke. Welcher Bruchteil bleibt übrig?",
+      "answers": [
+        "\\(\\frac{5}{8}\\)",
+        "\\(\\frac{3}{8}\\)",
+        "\\(\\frac{8}{3}\\)",
+        "\\(\\frac{1}{8}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Von 8 Stücken bleiben nach 3 gegessenen Stücken 5 übrig: \\(\\frac{5}{8}\\)."
+    },
+    {
+      "id": "m6-bruch-22",
+      "type": "challenge",
+      "topic": "brueche-addieren",
+      "question": "Du trinkst vormittags \\(\\frac{2}{8}\\) Liter und nachmittags \\(\\frac{3}{8}\\) Liter Saft. Wie viel ist das zusammen?",
+      "answers": [
+        "\\(\\frac{5}{8}\\) Liter",
+        "\\(\\frac{5}{16}\\) Liter",
+        "\\(\\frac{6}{8}\\) Liter",
+        "\\(\\frac{1}{8}\\) Liter"
+      ],
+      "correct": 0,
+      "explanation": "\\(\\frac{2}{8}+\\frac{3}{8}=\\frac{5}{8}\\) Liter.",
+      "level2": true
+    },
+    {
+      "id": "m6-bruch-23",
+      "type": "fact",
+      "topic": "brueche-erweitern",
+      "title": "Erweitern und Kürzen",
+      "content": "Beim Erweitern und Kürzen multiplizierst oder dividierst du Zähler und Nenner mit derselben Zahl. Der Wert des Bruchs bleibt gleich.",
+      "explanation": "Zum Beispiel: \\(\\frac{1}{2}=\\frac{2}{4}=\\frac{4}{8}\\)."
+    },
+    {
+      "id": "m6-bruch-24",
+      "type": "question",
+      "topic": "brueche-vergleichen",
+      "question": "Welcher Bruch ist kleiner?",
+      "answers": [
+        "\\(\\frac{2}{8}\\)",
+        "\\(\\frac{3}{8}\\)",
+        "\\(\\frac{5}{8}\\)",
+        "\\(\\frac{7}{8}\\)"
+      ],
+      "correct": 0,
+      "explanation": "Alle Brüche haben denselben Nenner. Der kleinste Zähler gehört zum kleinsten Bruch."
+    }
+  ]
+}
