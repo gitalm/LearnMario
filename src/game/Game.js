@@ -10,7 +10,8 @@ import SpawnEnemies from './behaviors/Spawn_Enemies';
 import Coin from './objects/Coin';
 import GoalDoor from './objects/Goal_Door';
 import PiranhaPlant from './objects/PiranhaPlant';
-import FallingRock from './objects/FallingRock';
+import FallingFlower from './objects/FallingFlower';
+import MovingPlatform from './objects/MovingPlatform';
 import GhostBoss from './objects/GhostBoss';
 
 export default class Game {
@@ -101,27 +102,36 @@ export default class Game {
     }
     addSpawns() {
         const enemies = new Set();
-        let newEnemy;
-        enemySpawns.enemies.forEach(enemy => {
+        const levelSpawns = this.level === 1 ? enemySpawns.enemies : this.level === 2 ? [
+            {name:"koopa",x:260,y:298,x1Limit:120,x2Limit:500,trigger:0},
+            {name:"dragon",x:900,y:285,x1Limit:760,x2Limit:1150,trigger:700},
+            {name:"koopa",x:1500,y:298,x1Limit:1400,x2Limit:1800,trigger:1300},
+            {name:"dragon",x:2250,y:285,x1Limit:2100,x2Limit:2420,trigger:2000},
+            {name:"koopa",x:2900,y:298,x1Limit:2700,x2Limit:3150,trigger:2600},
+            {name:"dragon",x:3500,y:285,x1Limit:3380,x2Limit:3780,trigger:3300},
+            {name:"koopa",x:4150,y:298,x1Limit:4000,x2Limit:4420,trigger:3900},
+            {name:"dragon",x:4800,y:285,x1Limit:4650,x2Limit:5000,trigger:4500}
+        ] : [
+            {name:"koopa",x:820,y:298,x1Limit:710,x2Limit:1110,trigger:650},
+            {name:"dragon",x:2200,y:285,x1Limit:2050,x2Limit:2400,trigger:1950},
+            {name:"koopa",x:3050,y:298,x1Limit:2700,x2Limit:3150,trigger:2600},
+            {name:"dragon",x:4100,y:227,x1Limit:3980,x2Limit:4250,trigger:3900},
+            {name:"koopa",x:4750,y:124,x1Limit:4620,x2Limit:5000,trigger:4500}
+        ];
+        levelSpawns.forEach(enemy => {
+            let newEnemy;
             if (enemy.name === "dragon") {
-                newEnemy = new Dragon(
-                    enemy.x, enemy.y,  //initial spawn
-                    enemy.x1Limit, enemy.x2Limit // walk path
-                );
-            } else if ( enemy.name === "bullet") {
-                newEnemy = new Bullet(
-                    enemy.x, enemy.y //initial spawn
-                );
-            } else if ( enemy.name === "koopa") {
-                newEnemy = new Koopa(
-                    enemy.x, enemy.y,  //initial spawn
-                    enemy.x1Limit, enemy.x2Limit // walk path
-                );
+                newEnemy = new Dragon(enemy.x, enemy.y, enemy.x1Limit, enemy.x2Limit);
+            } else if (enemy.name === "bullet") {
+                newEnemy = new Bullet(enemy.x, enemy.y);
+            } else if (enemy.name === "koopa") {
+                newEnemy = new Koopa(enemy.x, enemy.y, enemy.x1Limit, enemy.x2Limit);
             }
+            if (!newEnemy) return;
             newEnemy.trigger = enemy.trigger;
-            if (this.level === 3 && typeof newEnemy.speed === 'number') newEnemy.speed *= 1.18;
+            if (this.level === 3 && typeof newEnemy.speed === 'number') newEnemy.speed *= 1.24;
             enemies.add(newEnemy);
-        })
+        });
         if (this.level >= 2) {
             const plants = this.level === 2
                 ? [{x:1740,y:348},{x:3450,y:348},{x:4730,y:348}]
@@ -131,30 +141,30 @@ export default class Game {
                 plant.trigger = Math.max(0, x - 260);
                 enemies.add(plant);
             });
-            const rocks = this.level === 2
-                ? [{x:2350, trigger:2150}, {x:4250, trigger:4050}]
-                : [{x:1900, trigger:1700}, {x:3350, trigger:3150}, {x:4650, trigger:4450}, {x:5350, trigger:5150}];
-            rocks.forEach(r => enemies.add(new FallingRock(r.x, 92, r.trigger)));
+            const flowers = this.level === 2
+                ? [{x:2350,trigger:2150},{x:4250,trigger:4050}]
+                : [{x:1900,trigger:1700},{x:3350,trigger:3150},{x:4650,trigger:4450},{x:5350,trigger:5150}];
+            flowers.forEach(f => enemies.add(new FallingFlower(f.x, 70, f.trigger)));
         }
         if (this.level === 3) {
             const ghost = new GhostBoss(6000, 205, this.goalDoor);
             ghost.trigger = 5750;
             enemies.add(ghost);
-            // Zusätzliche Gegner machen den dritten Durchgang etwas anspruchsvoller.
+            // Zusätzliche Gegner patrouillieren ausschließlich auf tragfähigen Abschnitten.
             const extraSpawns = [
-                { name: "dragon", x: 2550, y: 200, x1Limit: 2350, x2Limit: 2650, trigger: 2200 },
-                { name: "koopa", x: 4250, y: 200, x1Limit: 4050, x2Limit: 4450, trigger: 3900 }
+                { name: "dragon", x: 2550, y: 285, x1Limit: 2050, x2Limit: 2450, trigger: 2200 },
+                { name: "koopa", x: 4180, y: 240, x1Limit: 3980, x2Limit: 4250, trigger: 3900 }
             ];
             extraSpawns.forEach(enemy => {
-                let extraEnemy;
-                if (enemy.name === "dragon") extraEnemy = new Dragon(enemy.x, enemy.y, enemy.x1Limit, enemy.x2Limit);
-                else extraEnemy = new Koopa(enemy.x, enemy.y, enemy.x1Limit, enemy.x2Limit);
+                const extraEnemy = enemy.name === "dragon"
+                    ? new Dragon(enemy.x, enemy.y, enemy.x1Limit, enemy.x2Limit)
+                    : new Koopa(enemy.x, enemy.y, enemy.x1Limit, enemy.x2Limit);
                 extraEnemy.trigger = enemy.trigger;
+                extraEnemy.speed *= 1.24;
                 enemies.add(extraEnemy);
             });
         }
         this.mario.addBehavior(new SpawnEnemies(this.objects,enemies));
-
     }
     setTilemapLayer() {
         this.cameraPanelCache = null;
@@ -224,6 +234,10 @@ export default class Game {
                 });
             }
             if (this.level === 3) {
+                // Bewegliche Balken überbrücken drei unterschiedlich hohe Schluchten.
+                this.objects.add(new MovingPlatform(3600, 3690, 300, 112, 0.62));
+                this.objects.add(new MovingPlatform(4290, 4390, 232, 112, 0.78));
+                this.objects.add(new MovingPlatform(5200, 5650, 260, 128, 0.48));
                 // Zusätzliche Übungsboxen im dritten Level – alle Frageboxen laden
                 // sich nach kurzer Zeit wieder auf.
                 [[25,9],[62,9],[94,9],[115,4],[166,4],[198,9]].forEach(([x,y]) => {
