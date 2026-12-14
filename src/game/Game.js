@@ -237,7 +237,7 @@ export default class Game {
                 // Bewegliche Balken überbrücken drei unterschiedlich hohe Schluchten.
                 this.objects.add(new MovingPlatform(3600, 3690, 300, 112, 0.62));
                 this.objects.add(new MovingPlatform(4290, 4390, 232, 112, 0.78));
-                this.objects.add(new MovingPlatform(5200, 5650, 260, 128, 0.48));
+                this.objects.add(new MovingPlatform(5200, 5730, 260, 128, 0.48));
                 // Zusätzliche Übungsboxen im dritten Level – alle Frageboxen laden
                 // sich nach kurzer Zeit wieder auf.
                 [[25,9],[62,9],[94,9],[115,4],[166,4],[198,9]].forEach(([x,y]) => {
