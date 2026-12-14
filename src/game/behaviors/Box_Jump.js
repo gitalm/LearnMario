@@ -1,32 +1,26 @@
 import Behavior from './Behavior';
+
 export default class BoxJump extends Behavior {
     constructor() {
         super('boxJump');
-        this.maxDuration = 0.1;
-        this.vel = 150;
         this.duration = 0;
+        this.elapsed = 0;
+        this.totalDuration = 0.24;
+        this.height = 9;
     }
-
     start() {
-        this.duration = this.maxDuration;
+        this.elapsed = 0;
+        this.duration = this.totalDuration;
     }
-    update(box, deltaTime, objects) {
-        if (this.duration > 0) {
-            box.vel.y = -this.vel;
-            this.duration -= deltaTime;
-        }
-        if (box.vel.y > 0) {
-            if (box.getTop() > box.originalPos) {
-                box.pos.y = box.originalPos;
-                box.vel.y = 0;
-                if(this.duration < 0) {
-                    box.setToTile(objects);
-                }
-            }
+    update(box) {
+        if (this.duration <= 0) return;
+        this.elapsed = Math.min(this.totalDuration, this.elapsed + (window.__learnMarioDelta || 1 / 60));
+        const progress = this.elapsed / this.totalDuration;
+        box.pos.y = box.originalPos - Math.sin(progress * Math.PI) * this.height;
+        this.duration = Math.max(0, this.totalDuration - this.elapsed);
+        if (this.duration === 0) {
+            box.pos.y = box.originalPos;
+            box.setToTile();
         }
     }
-
 }
-
-
-
