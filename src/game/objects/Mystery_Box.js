@@ -10,6 +10,7 @@ export default class MysteryBox extends GameObject {
         this.addBehavior(new BoxJump());
         this.width = 29;
         this.height = 29;
+        this.isStatic = true;
         this.pos.x = this.width * x;
         this.pos.y = this.height * y;
         this.originalPos = this.height * y;
@@ -81,7 +82,7 @@ export default class MysteryBox extends GameObject {
             this.frame = "singlePlatform";
         }
     }
-    setToTile(objects){
+    setToTile(){
         this.tile.name = "singlePlatform";
         this.tile.type = "ground";
         
