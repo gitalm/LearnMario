@@ -16,7 +16,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const noSound = document.querySelector(".noSound");
     const soundControls = document.querySelector(".sound-controls");
     const expand = document.querySelector(".expand");
-    const touchControls = document.querySelector(".input-controls-wrapper")
 
     
     sound.addEventListener("click", ()=> {
@@ -28,6 +27,22 @@ document.addEventListener("DOMContentLoaded", function () {
         gameMain.start();
         soundControls.parentNode.removeChild(soundControls);
     }, { once: true })
+
+    const touchToggle = document.getElementById("touch-controls-toggle");
+    const touchMedia = window.matchMedia && window.matchMedia("(pointer: coarse)");
+    const updateTouchToggle = () => {
+        const enabled = document.body.classList.contains("touch-controls-enabled");
+        if (touchToggle) {
+            touchToggle.textContent = enabled ? "🎮 Touch: AN" : "🎮 Touch: AUS";
+            touchToggle.setAttribute("aria-pressed", String(enabled));
+        }
+    };
+    if (touchMedia && touchMedia.matches) document.body.classList.add("touch-controls-enabled");
+    updateTouchToggle();
+    if (touchToggle) touchToggle.addEventListener("click", () => {
+        document.body.classList.toggle("touch-controls-enabled");
+        updateTouchToggle();
+    });
 
     const gameScreen = document.querySelector(".canvasScreen");
     const fullscreenButton = document.querySelector(".expand");
