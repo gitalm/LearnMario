@@ -12,6 +12,9 @@ h2 { font-size:clamp(11px,1.7vw,16px); line-height:1.6; text-align:center; margi
 .heading { display:flex; flex-direction:column; align-items:flex-start; min-width:0; }
 .heading h1 { margin:5px 0 3px; padding:0; font-size:clamp(16px,3vw,24px); text-align:left; }
 .heading p { margin:0; font:600 12px/1.4 Arial,sans-serif; color:#ffe36e; }
+.header-actions { display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.touch-toggle { min-height:42px; padding:7px 10px; border:2px solid #ffe36e; border-radius:10px; background:#242426; color:#ffe36e; font:700 12px Arial,sans-serif; cursor:pointer; white-space:nowrap; }
+.touch-toggle[aria-pressed="true"] { background:#ffe36e; color:#242426; }
 .settings-toggle { flex:0 0 46px; width:46px; height:46px; border:2px solid #ffe36e; border-radius:12px; background:#242426; color:#ffe36e; font-size:27px; cursor:pointer; }
 .settings-panel { width:min(660px,calc(100% - 24px)); box-sizing:border-box; margin:0 auto 10px; padding:14px; border:2px solid #ffe36e; border-radius:12px; background:#29292c; color:#fff; font:14px/1.5 Arial,sans-serif; }
 .settings-panel[hidden] { display:none; }
@@ -24,13 +27,14 @@ h2 { font-size:clamp(11px,1.7vw,16px); line-height:1.6; text-align:center; margi
 .sound-controls { position:absolute; inset:0; display:flex; align-items:center; justify-content:space-evenly; gap:12px; }
 .btn { font-size:clamp(14px,2vw,20px); width:min(42%,220px); font-family:sans-serif; padding:14px 10px; background:#00f0f4; border-radius:8px; color:#1B1B1D; border:2px solid #000; font-weight:bold; cursor:pointer; }
 .expand { position:absolute; right:6px; top:6px; width:42px; height:42px; border-radius:6px; border:2px solid #111; background:#00daf4; color:#1B1B1D; z-index:30; cursor:pointer; }
-.input-controls-wrapper { display:none; position:absolute; left:0; right:0; bottom:8px; width:100%; z-index:40; pointer-events:none; }
+.input-controls-wrapper { display:none !important; position:absolute; left:0; right:0; bottom:8px; width:100%; z-index:40; pointer-events:none; }
 .input-controls { display:none; flex-direction:row; justify-content:space-between; align-items:flex-end; padding:0 12px; gap:12px; }
 .controller-side { display:flex; flex-direction:row; align-items:center; gap:12px; pointer-events:auto; }
 .btn-input { display:flex; justify-content:center; align-items:center; min-width:70px; min-height:66px; padding:12px 18px; border:3px solid #171717; border-radius:12px; background:rgba(0,240,244,.92); color:#1B1B1D; font-family:Arial,sans-serif; font-size:26px; font-weight:900; box-shadow:0 4px 0 rgba(0,0,0,.4); touch-action:none; user-select:none; -webkit-user-select:none; cursor:pointer; }
 #touch-input-crouch { min-width:82px; min-height:62px; background:rgba(170,220,255,.96); font-size:16px; }
 #touch-input-jump { min-width:112px; min-height:76px; background:rgba(255,227,110,.96); font-size:20px; }
 .touch-btn-active { transform:translateY(3px); background:#2d44f4 !important; color:white !important; box-shadow:0 1px 0 rgba(0,0,0,.4); }
+body.touch-controls-enabled .input-controls-wrapper { display:block !important; }
 .mobile-portrait-view-text { display:none; align-items:flex-end; justify-content:center; text-align:center; }
 .quiz-panel { position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,.82); display:flex; align-items:center; justify-content:center; padding:14px; font-family:Arial,sans-serif; }
 .quiz-panel[hidden] { display:none; }
@@ -50,7 +54,6 @@ h2 { font-size:clamp(11px,1.7vw,16px); line-height:1.6; text-align:center; margi
 .quiz-card #quiz-continue[hidden] { display:none; }
 .question-loader button,.quiz-answer,.quiz-card button { touch-action:manipulation; }
 @media (pointer:coarse) {
-    .input-controls-wrapper { display:block; }
     .input-controls { display:flex; }
     .input-controls-wrapper { bottom:10px; }
     .btn-input { min-width:76px; min-height:72px; }
@@ -58,6 +61,7 @@ h2 { font-size:clamp(11px,1.7vw,16px); line-height:1.6; text-align:center; margi
 @media (max-width:520px) {
     .quiz-answers { grid-template-columns:1fr; }
     .game-header { padding:5px 10px 8px; }
+    .touch-toggle { font-size:10px; padding:6px 7px; }
     .settings-controls { align-items:stretch; }
     .settings-controls select { max-width:100%; }
     .quiz-top { font-size:10px; }
