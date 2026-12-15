@@ -26,8 +26,6 @@ export default class GameMain {
 
         const controller = new Controller(this);
         controller.listenForInput();
-        const touchControls = document.querySelector(".input-controls-wrapper");
-        touchControls.style.display = "block";
         window.scrollTo(0, document.body.scrollHeight);
 
         //start fixed timestep of 1/60
