@@ -35,6 +35,7 @@ h2 { font-size:clamp(11px,1.7vw,16px); line-height:1.6; text-align:center; margi
 #touch-input-jump { min-width:112px; min-height:76px; background:rgba(255,227,110,.96); font-size:20px; }
 .touch-btn-active { transform:translateY(3px); background:#2d44f4 !important; color:white !important; box-shadow:0 1px 0 rgba(0,0,0,.4); }
 body.touch-controls-enabled .input-controls-wrapper { display:block !important; }
+body.touch-controls-enabled .input-controls { display:flex !important; }
 .mobile-portrait-view-text { display:none; align-items:flex-end; justify-content:center; text-align:center; }
 .quiz-panel { position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,.82); display:flex; align-items:center; justify-content:center; padding:14px; font-family:Arial,sans-serif; }
 .quiz-panel[hidden] { display:none; }
