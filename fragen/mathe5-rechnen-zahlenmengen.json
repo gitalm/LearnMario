@@ -1,0 +1,471 @@
+{
+  "id": "mathe5-rechnen-zahlenmengen",
+  "title": "Mathematik 5 – Rechnen und Zahlenmengen",
+  "subject": "Mathematik",
+  "grade": "5",
+  "description": "Kurze Wiederholung zu Fachbegriffen der Addition und Subtraktion, natürlichen und ganzen Zahlen, einfachen Additionen und Primzahlen. Konvention: N = {1, 2, 3, ...}; Z enthält zusätzlich 0 und negative ganze Zahlen.",
+  "items": [
+    {
+      "id": "begriffe-add-01",
+      "type": "question",
+      "topic": "begriffe-add",
+      "question": "Wie heißt das Ergebnis einer Addition?",
+      "answers": [
+        "Die Summe",
+        "Die Differenz",
+        "Der Minuend",
+        "Der Subtrahend"
+      ],
+      "correct": 0,
+      "explanation": "Das Ergebnis einer Addition heißt Summe."
+    },
+    {
+      "id": "begriffe-add-02",
+      "type": "question",
+      "topic": "begriffe-add",
+      "question": "Wie nennt man die Zahlen, die addiert werden?",
+      "answers": [
+        "Summanden",
+        "Differenzen",
+        "Minuenden",
+        "Produkte"
+      ],
+      "correct": 0,
+      "explanation": "Die Zahlen, die addiert werden, heißen Summanden."
+    },
+    {
+      "id": "begriffe-add-03",
+      "type": "question",
+      "topic": "begriffe-add",
+      "question": "Wie heißt die erste Zahl bei \\(7+5\\)?",
+      "answers": [
+        "Erster Summand",
+        "Zweiter Summand",
+        "Summe",
+        "Subtrahend"
+      ],
+      "correct": 0,
+      "explanation": "Bei einer Addition heißen beide Zahlen Summanden. Die 7 ist hier der erste Summand."
+    },
+    {
+      "id": "begriffe-add-04",
+      "type": "question",
+      "topic": "begriffe-add",
+      "question": "Wie heißt die zweite Zahl bei \\(7+5\\)?",
+      "answers": [
+        "Zweiter Summand",
+        "Erster Summand",
+        "Differenz",
+        "Minuend"
+      ],
+      "correct": 0,
+      "explanation": "Die 5 ist der zweite Summand."
+    },
+    {
+      "id": "begriffe-add-05",
+      "type": "question",
+      "topic": "begriffe-add",
+      "question": "Welche Rechnung passt zum Begriff Summe?",
+      "answers": [
+        "\\(8+4=12\\)",
+        "\\(8-4=4\\)",
+        "\\(8\\cdot4=32\\)",
+        "\\(8:4=2\\)"
+      ],
+      "correct": 0,
+      "explanation": "Die Summe ist das Ergebnis einer Addition: 8 + 4 = 12."
+    },
+    {
+      "id": "begriffe-sub-01",
+      "type": "question",
+      "topic": "begriffe-sub",
+      "question": "Wie heißt das Ergebnis einer Subtraktion?",
+      "answers": [
+        "Differenz",
+        "Summe",
+        "Produkt",
+        "Quotient"
+      ],
+      "correct": 0,
+      "explanation": "Das Ergebnis einer Subtraktion heißt Differenz."
+    },
+    {
+      "id": "begriffe-sub-02",
+      "type": "question",
+      "topic": "begriffe-sub",
+      "question": "Wie heißt die erste Zahl bei \\(13-6\\)?",
+      "answers": [
+        "Minuend",
+        "Subtrahend",
+        "Differenz",
+        "Summand"
+      ],
+      "correct": 0,
+      "explanation": "Die Zahl, von der etwas abgezogen wird, heißt Minuend."
+    },
+    {
+      "id": "begriffe-sub-03",
+      "type": "question",
+      "topic": "begriffe-sub",
+      "question": "Wie heißt die zweite Zahl bei \\(13-6\\)?",
+      "answers": [
+        "Subtrahend",
+        "Minuend",
+        "Differenz",
+        "Summe"
+      ],
+      "correct": 0,
+      "explanation": "Die Zahl, die abgezogen wird, heißt Subtrahend."
+    },
+    {
+      "id": "begriffe-sub-04",
+      "type": "question",
+      "topic": "begriffe-sub",
+      "question": "Was ist bei \\(13-6=7\\) der Minuend?",
+      "answers": [
+        "\\(13\\)",
+        "\\(6\\)",
+        "\\(7\\)",
+        "\\(19\\)"
+      ],
+      "correct": 0,
+      "explanation": "Der Minuend ist die erste Zahl der Subtraktion: 13."
+    },
+    {
+      "id": "begriffe-sub-05",
+      "type": "question",
+      "topic": "begriffe-sub",
+      "question": "Was ist bei \\(13-6=7\\) der Subtrahend?",
+      "answers": [
+        "\\(6\\)",
+        "\\(13\\)",
+        "\\(7\\)",
+        "\\(19\\)"
+      ],
+      "correct": 0,
+      "explanation": "Der Subtrahend ist die Zahl, die abgezogen wird: 6."
+    },
+    {
+      "id": "begriffe-sub-06",
+      "type": "question",
+      "topic": "begriffe-sub",
+      "question": "Was ist bei \\(13-6=7\\) die Differenz?",
+      "answers": [
+        "\\(7\\)",
+        "\\(13\\)",
+        "\\(6\\)",
+        "\\(19\\)"
+      ],
+      "correct": 0,
+      "explanation": "Die Differenz ist das Ergebnis: 7."
+    },
+    {
+      "id": "zahlen-nat-01",
+      "type": "question",
+      "topic": "zahlen-nat",
+      "question": "Welche Zahl ist eine natürliche Zahl?",
+      "answers": [
+        "\\(8\\)",
+        "\\(-3\\)",
+        "\\(-1\\)",
+        "\\(-8\\)"
+      ],
+      "correct": 0,
+      "explanation": "Natürliche Zahlen sind hier 1, 2, 3, 4, …"
+    },
+    {
+      "id": "zahlen-nat-02",
+      "type": "question",
+      "topic": "zahlen-nat",
+      "question": "Welche Zahl gehört nicht zu den natürlichen Zahlen \\(\\mathbb{N}\\)?",
+      "answers": [
+        "\\(0\\)",
+        "\\(4\\)",
+        "\\(12\\)",
+        "\\(100\\)"
+      ],
+      "correct": 0,
+      "explanation": "In dieser Sammlung gilt \\(\\mathbb{N}=\\{1,2,3,\\ldots\\}\\). Die Null gehört nicht dazu."
+    },
+    {
+      "id": "zahlen-nat-03",
+      "type": "question",
+      "topic": "zahlen-nat",
+      "question": "Welche Zahl ist die kleinste natürliche Zahl?",
+      "answers": [
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(-1\\)",
+        "\\(2\\)"
+      ],
+      "correct": 0,
+      "explanation": "Hier beginnen die natürlichen Zahlen bei 1."
+    },
+    {
+      "id": "zahlen-nat-04",
+      "type": "question",
+      "topic": "zahlen-nat",
+      "question": "Welche Zahl ist eine natürliche Zahl?",
+      "answers": [
+        "\\(25\\)",
+        "\\(-25\\)",
+        "\\(-2\\)",
+        "\\(-10\\)"
+      ],
+      "correct": 0,
+      "explanation": "25 ist eine positive ganze Zahl und damit natürlich."
+    },
+    {
+      "id": "zahlen-ganz-01",
+      "type": "question",
+      "topic": "zahlen-ganz",
+      "question": "Welche Zahl ist eine ganze Zahl, aber keine natürliche Zahl?",
+      "answers": [
+        "\\(-4\\)",
+        "\\(4\\)",
+        "\\(9\\)",
+        "\\(1\\)"
+      ],
+      "correct": 0,
+      "explanation": "Negative ganze Zahlen gehören zu den ganzen Zahlen, aber nicht zu den natürlichen Zahlen."
+    },
+    {
+      "id": "zahlen-ganz-02",
+      "type": "question",
+      "topic": "zahlen-ganz",
+      "question": "Welche Zahl gehört zu den ganzen Zahlen?",
+      "answers": [
+        "\\(-7\\)",
+        "\\(2{,}5\\)",
+        "\\(\\frac{1}{2}\\)",
+        "\\(3{,}8\\)"
+      ],
+      "correct": 0,
+      "explanation": "Ganze Zahlen sind negative Zahlen, die Null und positive natürliche Zahlen."
+    },
+    {
+      "id": "zahlen-ganz-03",
+      "type": "question",
+      "topic": "zahlen-ganz",
+      "question": "Welche Aussage ist richtig?",
+      "answers": [
+        "Jede natürliche Zahl ist auch eine ganze Zahl.",
+        "Jede ganze Zahl ist natürlich.",
+        "Negative Zahlen sind natürlich.",
+        "Es gibt keine negative ganze Zahl."
+      ],
+      "correct": 0,
+      "explanation": "Die natürlichen Zahlen sind in den ganzen Zahlen enthalten."
+    },
+    {
+      "id": "zahlen-ganz-04",
+      "type": "question",
+      "topic": "zahlen-ganz",
+      "question": "Welche Zahl ist weder positiv noch negativ?",
+      "answers": [
+        "\\(0\\)",
+        "\\(-1\\)",
+        "\\(+1\\)",
+        "\\(-10\\)"
+      ],
+      "correct": 0,
+      "explanation": "Die Null ist weder positiv noch negativ und gehört zu den ganzen Zahlen."
+    },
+    {
+      "id": "zahlen-menge-01",
+      "type": "question",
+      "topic": "zahlen-menge",
+      "question": "Welche Zahlenmenge enthält auch negative ganze Zahlen?",
+      "answers": [
+        "Ganze Zahlen \\(\\mathbb{Z}\\)",
+        "Natürliche Zahlen \\(\\mathbb{N}\\)",
+        "Nur positive Zahlen",
+        "Nur Primzahlen"
+      ],
+      "correct": 0,
+      "explanation": "Die ganzen Zahlen enthalten negative Zahlen, die Null und positive Zahlen."
+    },
+    {
+      "id": "zahlen-menge-02",
+      "type": "question",
+      "topic": "zahlen-menge",
+      "question": "Welche Aussage stimmt für \\(-5\\)?",
+      "answers": [
+        "\\(-5\\) ist eine ganze Zahl.",
+        "\\(-5\\) ist eine natürliche Zahl.",
+        "\\(-5\\) ist eine Primzahl.",
+        "\\(-5\\) ist größer als 0."
+      ],
+      "correct": 0,
+      "explanation": "−5 ist eine negative ganze Zahl."
+    },
+    {
+      "id": "add-01",
+      "type": "question",
+      "topic": "add-01",
+      "question": "Berechne: \\(6+3\\).",
+      "answers": [
+        "\\(9\\)",
+        "\\(8\\)",
+        "\\(10\\)",
+        "\\(7\\)"
+      ],
+      "correct": 0,
+      "explanation": "6 + 3 = 9."
+    },
+    {
+      "id": "add-02",
+      "type": "question",
+      "topic": "add-02",
+      "question": "Berechne: \\(12+5\\).",
+      "answers": [
+        "\\(17\\)",
+        "\\(16\\)",
+        "\\(18\\)",
+        "\\(15\\)"
+      ],
+      "correct": 0,
+      "explanation": "12 + 5 = 17."
+    },
+    {
+      "id": "add-03",
+      "type": "question",
+      "topic": "add-03",
+      "question": "Berechne: \\(20+30\\).",
+      "answers": [
+        "\\(50\\)",
+        "\\(40\\)",
+        "\\(60\\)",
+        "\\(23\\)"
+      ],
+      "correct": 0,
+      "explanation": "20 + 30 = 50."
+    },
+    {
+      "id": "add-04",
+      "type": "question",
+      "topic": "add-04",
+      "question": "Welche Zahl fehlt? \\(8+\\square=13\\)",
+      "answers": [
+        "\\(5\\)",
+        "\\(4\\)",
+        "\\(6\\)",
+        "\\(3\\)"
+      ],
+      "correct": 0,
+      "explanation": "13 − 8 = 5. Also fehlt die 5."
+    },
+    {
+      "id": "add-05",
+      "type": "question",
+      "topic": "add-05",
+      "question": "Berechne: \\(14+9\\).",
+      "answers": [
+        "\\(23\\)",
+        "\\(22\\)",
+        "\\(24\\)",
+        "\\(25\\)"
+      ],
+      "correct": 0,
+      "explanation": "14 + 9 = 23."
+    },
+    {
+      "id": "add-06",
+      "type": "question",
+      "topic": "add-06",
+      "question": "Berechne: \\(35+15\\).",
+      "answers": [
+        "\\(50\\)",
+        "\\(40\\)",
+        "\\(55\\)",
+        "\\(45\\)"
+      ],
+      "correct": 0,
+      "explanation": "35 + 15 = 50."
+    },
+    {
+      "id": "prim-01",
+      "type": "question",
+      "topic": "prim-01",
+      "question": "Welche Zahl ist eine Primzahl?",
+      "answers": [
+        "\\(7\\)",
+        "\\(8\\)",
+        "\\(9\\)",
+        "\\(10\\)"
+      ],
+      "correct": 0,
+      "explanation": "7 hat genau zwei Teiler: 1 und 7."
+    },
+    {
+      "id": "prim-02",
+      "type": "question",
+      "topic": "prim-02",
+      "question": "Welche Zahl ist eine Primzahl?",
+      "answers": [
+        "\\(11\\)",
+        "\\(12\\)",
+        "\\(15\\)",
+        "\\(21\\)"
+      ],
+      "correct": 0,
+      "explanation": "11 ist nur durch 1 und 11 teilbar."
+    },
+    {
+      "id": "prim-03",
+      "type": "question",
+      "topic": "prim-03",
+      "question": "Welche Zahl ist keine Primzahl?",
+      "answers": [
+        "\\(9\\)",
+        "\\(5\\)",
+        "\\(7\\)",
+        "\\(13\\)"
+      ],
+      "correct": 0,
+      "explanation": "9 ist durch 1, 3 und 9 teilbar. Es hat also mehr als zwei Teiler."
+    },
+    {
+      "id": "prim-04",
+      "type": "question",
+      "topic": "prim-04",
+      "question": "Wie viele Teiler hat eine Primzahl?",
+      "answers": [
+        "Genau zwei",
+        "Genau einen",
+        "Genau drei",
+        "Unendlich viele"
+      ],
+      "correct": 0,
+      "explanation": "Eine Primzahl hat genau zwei positive Teiler: 1 und sich selbst."
+    },
+    {
+      "id": "prim-05",
+      "type": "question",
+      "topic": "prim-05",
+      "question": "Ist die Zahl 1 eine Primzahl?",
+      "answers": [
+        "Nein, sie hat nur einen positiven Teiler.",
+        "Ja, sie ist die kleinste Primzahl.",
+        "Ja, jede ungerade Zahl ist prim.",
+        "Nein, sie ist eine gerade Zahl."
+      ],
+      "correct": 0,
+      "explanation": "Eine Primzahl hat genau zwei positive Teiler. Die 1 hat nur einen."
+    },
+    {
+      "id": "prim-06",
+      "type": "question",
+      "topic": "prim-06",
+      "question": "Welche Zahl ist eine Primzahl?",
+      "answers": [
+        "\\(2\\)",
+        "\\(4\\)",
+        "\\(6\\)",
+        "\\(8\\)"
+      ],
+      "correct": 0,
+      "explanation": "2 ist die kleinste Primzahl und die einzige gerade Primzahl."
+    }
+  ]
+}

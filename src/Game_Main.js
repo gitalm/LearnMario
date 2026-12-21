@@ -5,6 +5,7 @@ export default class GameMain {
         this.game = game;
         this.display = display;
         this.pauseStatus = false;
+        this.lastLearningX = 0;
 
 
         this.animate = this.animate.bind(this);
@@ -25,8 +26,6 @@ export default class GameMain {
 
         const controller = new Controller(this);
         controller.listenForInput();
-        const touchControls = document.querySelector(".input-controls-wrapper");
-        touchControls.style.display = "block";
         window.scrollTo(0, document.body.scrollHeight);
 
         //start fixed timestep of 1/60
@@ -50,15 +49,19 @@ export default class GameMain {
         cancelAnimationFrame(this.id);
     }
     animate(time) {
-        this.accumulatedTime += (time - this.lastTime) / 1000;
-        if (this.accumulatedTime > 1) this.accumulatedTime = 1;
-        while (this.accumulatedTime > this.deltaTime) {
-            if (!window.__marioQuizPaused) this.game.update(this.deltaTime);
-            this.display.drawWorld(this.game);
-            
+        // Verhindert lange Aufholschleifen nach Tab-Wechsel oder kurzem Stillstand.
+        const elapsed = this.lastTime ? Math.min((time - this.lastTime) / 1000, 0.1) : 0;
+        this.accumulatedTime = Math.min(this.accumulatedTime + elapsed, this.deltaTime * 5);
+
+        while (this.accumulatedTime >= this.deltaTime) {
+            if (!window.__marioQuizPaused) {
+                this.game.update(this.deltaTime);
+            }
             this.accumulatedTime -= this.deltaTime;
         }
 
+        // Zeichnen ist unabhängig von der Anzahl der Physik-Schritte genau einmal pro Frame nötig.
+        this.display.drawWorld(this.game);
         this.lastTime = time;
 
         this.id = requestAnimationFrame(this.animate);

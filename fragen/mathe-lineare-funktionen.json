@@ -1,0 +1,1222 @@
+{
+  "id": "mathe-lineare-funktionen",
+  "title": "Mathematik – Lineare Funktionen",
+  "subject": "Mathematik",
+  "grade": "Jahrgangsstufe 8–10",
+  "description": "Großer Übungssatz mit 55+ Variationen: Steigung, Achsenabschnitt, Nullstellen, Punkte, Tabellen, parallele Geraden, Graphenvergleich und Funktionsparameter.",
+  "items": [
+    {
+      "id": "lf-01",
+      "type": "question",
+      "topic": "grundlagen",
+      "question": "Welche Form hat eine lineare Funktion?",
+      "answers": [
+        "y = mx + t",
+        "y = ax² + b",
+        "y = 1/x",
+        "y = x³"
+      ],
+      "correct": 0,
+      "explanation": "Eine lineare Funktion hat die Form y = mx + t. Ihr Graph ist eine Gerade."
+    },
+    {
+      "id": "lf-02",
+      "type": "question",
+      "topic": "steigung",
+      "question": "Was beschreibt m in y = mx + t?",
+      "answers": [
+        "Die Steigung",
+        "Den y-Achsenabschnitt",
+        "Die Nullstelle",
+        "Den x-Wert"
+      ],
+      "correct": 0,
+      "explanation": "m gibt an, um wie viele Einheiten sich y ändert, wenn x um 1 zunimmt."
+    },
+    {
+      "id": "lf-03",
+      "type": "question",
+      "topic": "achsenabschnitt",
+      "question": "Wo schneidet y = 3x − 2 die y-Achse?",
+      "answers": [
+        "Bei y = −2",
+        "Bei y = 3",
+        "Bei x = −2",
+        "Bei y = 0"
+      ],
+      "correct": 0,
+      "explanation": "Der y-Achsenabschnitt ist t = −2. Der Schnittpunkt ist (0|−2)."
+    },
+    {
+      "id": "lf-04",
+      "type": "question",
+      "topic": "steigung",
+      "question": "Eine Gerade fällt von links nach rechts. Wie ist m?",
+      "answers": [
+        "Negativ",
+        "Positiv",
+        "Immer null",
+        "Immer eins"
+      ],
+      "correct": 0,
+      "explanation": "Bei einer fallenden Geraden ist die Steigung negativ."
+    },
+    {
+      "id": "lf-05",
+      "type": "question",
+      "topic": "nullstelle",
+      "question": "Was ist die Nullstelle einer Funktion?",
+      "answers": [
+        "Der x-Wert, bei dem y = 0 gilt",
+        "Der Schnittpunkt mit der y-Achse",
+        "Die Steigung",
+        "Der höchste Funktionswert"
+      ],
+      "correct": 0,
+      "explanation": "An der Nullstelle schneidet oder berührt der Graph die x-Achse."
+    },
+    {
+      "id": "lf-06",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = 2x + 1?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 2,
+          "t": 1
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "t": 2
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "t": 1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "t": -1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Gerade steigt steil an und schneidet die y-Achse bei 1.",
+      "level2": true
+    },
+    {
+      "id": "lf-07",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = −x + 2?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": -1,
+          "t": 2
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "t": 2
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "t": 1
+        },
+        {
+          "kind": "linear",
+          "m": -1,
+          "t": -2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung ist −1 und der y-Achsenabschnitt 2.",
+      "level2": true
+    },
+    {
+      "id": "lf-08",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = 0,5x − 1?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "t": -1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "t": -1
+        },
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "t": 1
+        },
+        {
+          "kind": "linear",
+          "m": -0.5,
+          "t": -1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Gerade steigt flach an und schneidet die y-Achse bei −1.",
+      "level2": true
+    },
+    {
+      "id": "lf-09",
+      "type": "question",
+      "topic": "funktion-zu-graph",
+      "question": "Welche Funktionsgleichung passt zum dargestellten Graphen? (Die Gerade schneidet die y-Achse bei 2 und steigt pro Schritt nach rechts um 3.)",
+      "answers": [
+        "y = 3x + 2",
+        "y = 2x + 3",
+        "y = −3x + 2",
+        "y = 3x − 2"
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung beträgt 3, der y-Achsenabschnitt 2."
+    },
+    {
+      "id": "lf-10",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die vollständige Funktion y = 4x − 3 ein. Passe Steigung m und y-Achsenabschnitt t an.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 4,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -3,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Der Faktor vor x ist die Steigung: m = 4. Die vollständige Funktionsgleichung ist y = 4x − 3."
+    },
+    {
+      "id": "lf-11",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die vollständige Funktion y = −2x + 1 ein. Passe Steigung m und y-Achsenabschnitt t an.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -2,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 1,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Der konstante Term ist t = 1. Die vollständige Funktionsgleichung ist y = -2x + 1."
+    },
+    {
+      "id": "lf-12",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Eine Gerade steigt bei Δx = 2 um Δy = 6. Stelle die Funktion y = 3x − 1 ein.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 3,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -1,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "m = Δy / Δx = 6 / 2 = 3. Die vollständige Funktionsgleichung ist y = 3x − 1."
+    },
+    {
+      "id": "lf-13",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Eine Gerade geht durch P(0|−1) und Q(2|3). Welche Gleichung gehört dazu?",
+      "answers": [
+        "y = 2x − 1",
+        "y = x − 1",
+        "y = 2x + 1",
+        "y = −2x − 1"
+      ],
+      "correct": 0,
+      "explanation": "m = (3 − (−1)) / (2 − 0) = 2. Der y-Achsenabschnitt ist −1.",
+      "hint": "Bestimme zuerst m = Δy / Δx. P liegt auf der y-Achse und verrät b.",
+      "level2": true
+    },
+    {
+      "id": "lf-14",
+      "type": "challenge",
+      "topic": "nullstelle",
+      "question": "Bestimme die Nullstelle von y = 2x − 6.",
+      "answers": [
+        "x = 3",
+        "x = −3",
+        "x = 6",
+        "x = 2"
+      ],
+      "correct": 0,
+      "explanation": "0 = 2x − 6 ⇒ 2x = 6 ⇒ x = 3.",
+      "hint": "Setze y = 0 und löse nach x auf.",
+      "level2": true
+    },
+    {
+      "id": "lf-15",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Eine Gerade hat m = −2 und geht durch (0|4). Welche Funktion ist richtig?",
+      "answers": [
+        "y = −2x + 4",
+        "y = 2x + 4",
+        "y = −2x − 4",
+        "y = 4x − 2"
+      ],
+      "correct": 0,
+      "explanation": "m = −2 und t = 4. Also y = −2x + 4.",
+      "level2": true
+    },
+    {
+      "id": "lf-16",
+      "type": "fact",
+      "topic": "merksatz",
+      "content": "📌 Merke: In y = mx + t ist m die Steigung und b der Schnittpunkt mit der y-Achse (genauer: dessen y-Koordinate)."
+    },
+    {
+      "id": "lf-17",
+      "type": "fact",
+      "topic": "steigung",
+      "content": "📈 Steigung berechnen: m = Δy / Δx = (y₂ − y₁) / (x₂ − x₁). Achte auf die Reihenfolge: oben und unten dieselbe Punktreihenfolge!"
+    },
+    {
+      "id": "lf-18",
+      "type": "hint",
+      "topic": "nullstelle",
+      "content": "💡 Für die Nullstelle setzt du y = 0. Bei mx + t = 0 folgt x = −b/m (für m ≠ 0)."
+    },
+    {
+      "id": "lf-19",
+      "type": "question",
+      "topic": "sonderfall",
+      "question": "Wie sieht der Graph von y = 5 aus?",
+      "answers": [
+        "Eine waagerechte Gerade bei y = 5",
+        "Eine senkrechte Gerade bei x = 5",
+        "Eine Gerade durch den Ursprung mit Steigung 5",
+        "Eine Parabel"
+      ],
+      "correct": 0,
+      "explanation": "y = 0x + 5. Die Steigung ist null."
+    },
+    {
+      "id": "lf-20",
+      "type": "question",
+      "topic": "proportional",
+      "question": "Wann ist eine lineare Funktion proportional?",
+      "answers": [
+        "Wenn t = 0",
+        "Wenn m = 0",
+        "Wenn t = 1",
+        "Immer"
+      ],
+      "correct": 0,
+      "explanation": "Bei t = 0 verläuft die Gerade durch den Ursprung: y = mx."
+    },
+    {
+      "id": "lf-21",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = 2x + 1 ein. Passe dafür sowohl die Steigung als auch den y-Achsenabschnitt an.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 0,
+          "correct": 2
+        },
+        "t": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 0,
+          "correct": 1
+        }
+      },
+      "explanation": "Die Gerade steigt pro Schritt nach rechts um 2. Sie schneidet die y-Achse bei 1.",
+      "level2": true
+    },
+    {
+      "id": "lf-22",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die fallende Gerade y = −x + 3 ein.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 1,
+          "correct": -1
+        },
+        "t": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 0,
+          "correct": 3
+        }
+      },
+      "explanation": "Die Steigung ist −1. Der Schnittpunkt mit der y-Achse liegt bei 3.",
+      "level2": true
+    },
+    {
+      "id": "lf-23",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = 0,5x − 2 ein.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 2,
+          "correct": 0.5
+        },
+        "t": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 2,
+          "correct": -2
+        }
+      },
+      "explanation": "Die Gerade steigt flach an (m = 0,5) und schneidet die y-Achse bei −2.",
+      "level2": true
+    },
+    {
+      "id": "lf-24",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die waagerechte Gerade y = 2 ein.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 1,
+          "correct": 0
+        },
+        "t": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 0,
+          "correct": 2
+        }
+      },
+      "explanation": "Eine waagerechte Gerade hat die Steigung m = 0 und liegt hier bei y = 2.",
+      "level2": true
+    },
+    {
+      "id": "lf-25",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade durch den Ursprung mit der Steigung 3 ein: y = 3x.",
+      "function": {
+        "m": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 1,
+          "correct": 3
+        },
+        "t": {
+          "min": -4,
+          "max": 4,
+          "step": 0.5,
+          "value": 1,
+          "correct": 0
+        }
+      },
+      "explanation": "Die Gerade hat die Steigung 3 und geht durch den Ursprung. Daher ist t = 0.",
+      "level2": true
+    },
+    {
+      "id": "lf-26",
+      "type": "question",
+      "topic": "steigung",
+      "question": "Eine Gerade geht bei einer Bewegung um 1 nach rechts um 4 nach oben. Wie groß ist m?",
+      "answers": [
+        "4",
+        "1",
+        "−4",
+        "0"
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung ist Δy/Δx = 4/1 = 4."
+    },
+    {
+      "id": "lf-27",
+      "type": "question",
+      "topic": "steigung",
+      "question": "Welche Steigung gehört zu einer fallenden Geraden?",
+      "answers": [
+        "m = −2",
+        "m = 2",
+        "m = 0",
+        "m = 1"
+      ],
+      "correct": 0,
+      "explanation": "Eine fallende Gerade hat eine negative Steigung."
+    },
+    {
+      "id": "lf-28",
+      "type": "question",
+      "topic": "achsenabschnitt",
+      "question": "Die Gerade y = −3x + 5 schneidet die y-Achse bei …",
+      "answers": [
+        "5",
+        "−3",
+        "−5",
+        "3"
+      ],
+      "correct": 0,
+      "explanation": "Setze x = 0. Dann ist y = 5."
+    },
+    {
+      "id": "lf-29",
+      "type": "question",
+      "topic": "nullstelle",
+      "question": "Welche Nullstelle hat y = x − 7?",
+      "answers": [
+        "x = 7",
+        "x = −7",
+        "x = 1",
+        "x = 0"
+      ],
+      "correct": 0,
+      "explanation": "0 = x − 7 führt zu x = 7."
+    },
+    {
+      "id": "lf-30",
+      "type": "question",
+      "topic": "proportional",
+      "question": "Welche Funktion ist proportional?",
+      "answers": [
+        "y = −2x",
+        "y = −2x + 3",
+        "y = 3",
+        "y = x + 1"
+      ],
+      "correct": 0,
+      "explanation": "Proportionale Funktionen verlaufen durch den Ursprung; t = 0."
+    },
+    {
+      "id": "lf-31",
+      "type": "question",
+      "topic": "sonderfall",
+      "question": "Welche Steigung hat die Gerade y = −4?",
+      "answers": [
+        "m = 0",
+        "m = −4",
+        "m = 4",
+        "m = 1"
+      ],
+      "correct": 0,
+      "explanation": "Eine waagerechte Gerade hat immer die Steigung null."
+    },
+    {
+      "id": "lf-32",
+      "type": "question",
+      "topic": "gleichung-bestimmen",
+      "question": "Eine Gerade hat m = 2 und den y-Achsenabschnitt −3. Wie lautet die Gleichung?",
+      "answers": [
+        "y = 2x − 3",
+        "y = −3x + 2",
+        "y = 2x + 3",
+        "y = −2x − 3"
+      ],
+      "correct": 0,
+      "explanation": "Setze m = 2 und t = −3 in y = mx + t ein."
+    },
+    {
+      "id": "lf-33",
+      "type": "question",
+      "topic": "steigung",
+      "question": "Welche Gerade ist am steilsten?",
+      "answers": [
+        "y = 4x + 1",
+        "y = 0,5x + 1",
+        "y = −x + 1",
+        "y = 2x + 1"
+      ],
+      "correct": 0,
+      "explanation": "Entscheidend ist der Betrag der Steigung. |4| ist am größten."
+    },
+    {
+      "id": "lf-34",
+      "type": "question",
+      "topic": "punkte",
+      "question": "Welche Aussage passt zur Geraden y = 2x + 1?",
+      "answers": [
+        "Der Punkt (2|5) liegt auf ihr.",
+        "Der Punkt (2|4) liegt auf ihr.",
+        "Der Punkt (1|1) liegt auf ihr.",
+        "Der Punkt (0|2) liegt auf ihr."
+      ],
+      "correct": 0,
+      "explanation": "Für x = 2 ergibt sich y = 2·2 + 1 = 5."
+    },
+    {
+      "id": "lf-35",
+      "type": "question",
+      "topic": "parallel",
+      "question": "Welche Gerade ist parallel zu y = −3x + 2?",
+      "answers": [
+        "y = −3x − 4",
+        "y = 3x + 2",
+        "y = −2x + 2",
+        "y = 3x − 4"
+      ],
+      "correct": 0,
+      "explanation": "Parallele Geraden haben dieselbe Steigung."
+    },
+    {
+      "id": "lf-36",
+      "type": "question",
+      "topic": "tabellen",
+      "question": "Für y = 3x − 2: Welcher Funktionswert gehört zu x = 2?",
+      "answers": [
+        "4",
+        "1",
+        "6",
+        "−4"
+      ],
+      "correct": 0,
+      "explanation": "y = 3·2 − 2 = 4."
+    },
+    {
+      "id": "lf-37",
+      "type": "question",
+      "topic": "nullstelle",
+      "question": "Wo schneidet y = −2x + 6 die x-Achse?",
+      "answers": [
+        "Bei x = 3",
+        "Bei x = −3",
+        "Bei x = 6",
+        "Bei x = 2"
+      ],
+      "correct": 0,
+      "explanation": "Setze y = 0: 0 = −2x + 6, also x = 3."
+    },
+    {
+      "id": "lf-38",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = 2x − 1?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 2,
+          "t": -1
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "t": -1
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "t": -1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "t": 1
+        }
+      ],
+      "correct": 0,
+      "explanation": "m = 2 und t = −1."
+    },
+    {
+      "id": "lf-39",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = -1x + 3?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": -1,
+          "t": 3
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "t": 3
+        },
+        {
+          "kind": "linear",
+          "m": -1,
+          "t": -3
+        },
+        {
+          "kind": "linear",
+          "m": -3,
+          "t": 1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Gerade fällt mit Steigung −1 und schneidet die y-Achse bei 3."
+    },
+    {
+      "id": "lf-40",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = 0,5x + 2?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "t": 2
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "t": 0.5
+        },
+        {
+          "kind": "linear",
+          "m": -0.5,
+          "t": 2
+        },
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "t": -2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Gerade steigt flach an; ihr y-Achsenabschnitt ist 2."
+    },
+    {
+      "id": "lf-41",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = -2x − 1?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": -2,
+          "t": -1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "t": -1
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "t": 1
+        },
+        {
+          "kind": "linear",
+          "m": -1,
+          "t": -2
+        }
+      ],
+      "correct": 0,
+      "explanation": "m = −2 und t = −1."
+    },
+    {
+      "id": "lf-42",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = 0x − 2?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0,
+          "t": -2
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "t": 2
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "t": 0
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "t": 0
+        }
+      ],
+      "correct": 0,
+      "explanation": "Eine waagerechte Gerade hat m = 0 und liegt hier bei y = −2."
+    },
+    {
+      "id": "lf-43",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = 3x + 0?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 3,
+          "t": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "t": 3
+        },
+        {
+          "kind": "linear",
+          "m": -3,
+          "t": 0
+        },
+        {
+          "kind": "linear",
+          "m": 3,
+          "t": 1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Gerade geht durch den Ursprung und hat Steigung 3."
+    },
+    {
+      "id": "lf-44",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = -0,5x + 1?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": -0.5,
+          "t": 1
+        },
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "t": 1
+        },
+        {
+          "kind": "linear",
+          "m": -1,
+          "t": 0.5
+        },
+        {
+          "kind": "linear",
+          "m": -0.5,
+          "t": -1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Gerade fällt pro 2 Schritte nach rechts um 1."
+    },
+    {
+      "id": "lf-45",
+      "type": "graph",
+      "topic": "graph-zu-funktion",
+      "question": "Welcher Graph gehört zu y = 1,5x − 2?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 1.5,
+          "t": -2
+        },
+        {
+          "kind": "linear",
+          "m": -1.5,
+          "t": -2
+        },
+        {
+          "kind": "linear",
+          "m": 1.5,
+          "t": 2
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "t": -1.5
+        }
+      ],
+      "correct": 0,
+      "explanation": "m = 1,5 und t = −2."
+    },
+    {
+      "id": "lf-46",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = 2x + 3 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 2,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 3,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = 2; der y-Achsenabschnitt ist t = 3."
+    },
+    {
+      "id": "lf-47",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = -3x + 2 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -3,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 2,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = -3; der y-Achsenabschnitt ist t = 2."
+    },
+    {
+      "id": "lf-48",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = 0.5x − 1 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 0.5,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -1,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = 0.5; der y-Achsenabschnitt ist t = -1."
+    },
+    {
+      "id": "lf-49",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = -1x − 2 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -1,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -2,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = -1; der y-Achsenabschnitt ist t = -2."
+    },
+    {
+      "id": "lf-50",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = 0x + 4 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 0,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 4,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = 0; der y-Achsenabschnitt ist t = 4."
+    },
+    {
+      "id": "lf-51",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = 3x + 0 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 3,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 0,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = 3; der y-Achsenabschnitt ist t = 0."
+    },
+    {
+      "id": "lf-52",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = -0.5x + 2 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -0.5,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 2,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = -0.5; der y-Achsenabschnitt ist t = 2."
+    },
+    {
+      "id": "lf-53",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = 1.5x − 3 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 1.5,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -3,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = 1.5; der y-Achsenabschnitt ist t = -3."
+    },
+    {
+      "id": "lf-54",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = 4x − 1 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": 4,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -1,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = 4; der y-Achsenabschnitt ist t = -1."
+    },
+    {
+      "id": "lf-55",
+      "type": "function",
+      "topic": "funktion-einstellen",
+      "question": "Stelle die Gerade y = -2x − 4 ein. Verändere Steigung m und y-Achsenabschnitt t.",
+      "function": {
+        "m": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -2,
+          "tolerance": 0.01
+        },
+        "t": {
+          "min": -5,
+          "max": 5,
+          "step": 0.5,
+          "value": 0,
+          "correct": -4,
+          "tolerance": 0.01
+        }
+      },
+      "explanation": "Die Steigung ist m = -2; der y-Achsenabschnitt ist t = -4."
+    },
+    {
+      "id": "lf-56",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Eine Gerade verläuft durch P(1|2) und Q(3|6). Wie groß ist ihre Steigung?",
+      "answers": [
+        "m = 2",
+        "m = 4",
+        "m = −2",
+        "m = 1"
+      ],
+      "correct": 0,
+      "explanation": "m = (6 − 2)/(3 − 1) = 2.",
+      "hint": "Setze die gegebenen Werte in y = mx + t ein oder nutze m = Δy/Δx."
+    },
+    {
+      "id": "lf-57",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Eine Gerade hat die Steigung −2 und geht durch (0|3). Welche Gleichung passt?",
+      "answers": [
+        "y = −2x + 3",
+        "y = 2x + 3",
+        "y = −2x − 3",
+        "y = 3x − 2"
+      ],
+      "correct": 0,
+      "explanation": "Der Punkt mit x = 0 gibt direkt t = 3 an.",
+      "hint": "Setze die gegebenen Werte in y = mx + t ein oder nutze m = Δy/Δx."
+    },
+    {
+      "id": "lf-58",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Eine Gerade geht durch (0|−2) und (2|0). Welche Gleichung passt?",
+      "answers": [
+        "y = x − 2",
+        "y = 2x − 2",
+        "y = −x − 2",
+        "y = x + 2"
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung ist 2/2 = 1 und t = −2.",
+      "hint": "Setze die gegebenen Werte in y = mx + t ein oder nutze m = Δy/Δx."
+    },
+    {
+      "id": "lf-59",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Welche Nullstelle hat y = −0,5x + 2?",
+      "answers": [
+        "x = 4",
+        "x = −4",
+        "x = 2",
+        "x = 0,5"
+      ],
+      "correct": 0,
+      "explanation": "0 = −0,5x + 2 ⇒ x = 4.",
+      "hint": "Setze die gegebenen Werte in y = mx + t ein oder nutze m = Δy/Δx."
+    },
+    {
+      "id": "lf-60",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Eine Gerade hat m = 3 und geht durch P(2|1). Wie lautet t?",
+      "answers": [
+        "t = −5",
+        "t = 5",
+        "t = −2",
+        "t = 1"
+      ],
+      "correct": 0,
+      "explanation": "1 = 3·2 + t ⇒ t = −5.",
+      "hint": "Setze die gegebenen Werte in y = mx + t ein oder nutze m = Δy/Δx."
+    },
+    {
+      "id": "lf-61",
+      "type": "challenge",
+      "topic": "gleichung-bestimmen",
+      "question": "Bei y = −2x + 4: Welcher Punkt liegt auf der Geraden?",
+      "answers": [
+        "(1|2)",
+        "(1|4)",
+        "(2|4)",
+        "(0|−4)"
+      ],
+      "correct": 0,
+      "explanation": "Für x = 1 ergibt sich y = −2 + 4 = 2.",
+      "hint": "Setze die gegebenen Werte in y = mx + t ein oder nutze m = Δy/Δx."
+    }
+  ]
+}

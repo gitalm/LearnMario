@@ -1,0 +1,1054 @@
+{
+  "id": "mathe-ableitungen-lineare-funktionen",
+  "title": "Mathematik – Funktionen, Rationalfunktionen & Ableitungen",
+  "subject": "Mathematik",
+  "grade": "Sekundarstufe II / Einstieg",
+  "description": "Übungssatz zu linearen Funktionen, Rationalfunktionen, ihren Ableitungen sowie Funktions- und Ableitungsgraphen. Mit Grundlagen, Rechenaufgaben und Graph-Zuordnungen.",
+  "items": [
+    {
+      "id": "abl-01",
+      "type": "question",
+      "topic": "ableitungsregel",
+      "question": "Was ist die Ableitung von f(x) = 3x + 2?",
+      "answers": [
+        "f'(x) = 3",
+        "f'(x) = 3x",
+        "f'(x) = 2",
+        "f'(x) = x + 3"
+      ],
+      "correct": 0,
+      "explanation": "Bei einer linearen Funktion f(x) = mx + b ist die Ableitung konstant: f'(x) = m."
+    },
+    {
+      "id": "abl-02",
+      "type": "question",
+      "topic": "ableitungsregel",
+      "question": "Was ist die Ableitung von f(x) = −5x + 7?",
+      "answers": [
+        "f'(x) = −5",
+        "f'(x) = 7",
+        "f'(x) = −5x",
+        "f'(x) = 5"
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung ist die Steigung der Geraden. Hier ist m = −5."
+    },
+    {
+      "id": "abl-03",
+      "type": "question",
+      "topic": "konstante-funktion",
+      "question": "Was ist die Ableitung der konstanten Funktion f(x) = 4?",
+      "answers": [
+        "f'(x) = 0",
+        "f'(x) = 4",
+        "f'(x) = x",
+        "f'(x) = 1"
+      ],
+      "correct": 0,
+      "explanation": "Eine konstante Funktion hat überall die Steigung null."
+    },
+    {
+      "id": "abl-04",
+      "type": "question",
+      "topic": "ableitungsregel",
+      "question": "Welche Aussage ist richtig?",
+      "answers": [
+        "Die Ableitung einer Geraden ist eine konstante Funktion.",
+        "Die Ableitung einer Geraden ist immer eine Parabel.",
+        "Die Ableitung ist immer gleich null.",
+        "Die Ableitung ist der y-Achsenabschnitt."
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung einer Geraden ist an jeder Stelle gleich. Deshalb ist f' eine waagerechte Gerade."
+    },
+    {
+      "id": "abl-05",
+      "type": "graph",
+      "topic": "f-zu-ableitung",
+      "question": "Gegeben ist f(x) = 2x + 1. Welcher Graph zeigt f'(x)?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung von f ist 2. Daher ist f'(x) = 2: eine waagerechte Gerade bei y = 2."
+    },
+    {
+      "id": "abl-06",
+      "type": "graph",
+      "topic": "f-zu-ableitung",
+      "question": "Gegeben ist f(x) = −3x + 2. Welcher Graph ist die Ableitungsfunktion?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -3
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 3
+        },
+        {
+          "kind": "linear",
+          "m": -3,
+          "b": 2
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung ist −3. Die Ableitungsfunktion lautet f'(x) = −3."
+    },
+    {
+      "id": "abl-07",
+      "type": "graph",
+      "topic": "f-zu-ableitung",
+      "question": "Gegeben ist f(x) = 0,5x − 4. Welcher Graph gehört zu f'?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 0.5
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -4
+        },
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -0.5
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung ist die Steigung 0,5 und daher eine waagerechte Gerade bei y = 0,5."
+    },
+    {
+      "id": "abl-08",
+      "type": "graph",
+      "topic": "ableitung-zu-f",
+      "question": "Die Ableitungsfunktion ist f'(x) = 3. Welche mögliche Funktion f passt? Wähle f(0) = 0.",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 3,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 3
+        },
+        {
+          "kind": "linear",
+          "m": -3,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 3,
+          "b": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Eine Stammfunktion zu 3 ist 3x + C. Wegen f(0) = 0 gilt C = 0."
+    },
+    {
+      "id": "abl-09",
+      "type": "graph",
+      "topic": "ableitung-zu-f",
+      "question": "Der Graph von f' ist die waagerechte Gerade y = −2. Welche Funktion f passt bei f(0) = 0?",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 2,
+          "b": 0
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -2
+        },
+        {
+          "kind": "linear",
+          "m": -2,
+          "b": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung von f beträgt −2. Mit f(0) = 0 folgt f(x) = −2x."
+    },
+    {
+      "id": "abl-10",
+      "type": "graph",
+      "topic": "ableitung-zu-f",
+      "question": "Gegeben ist f'(x) = 0,5. Welche Gerade kann f sein? Es gilt f(0) = 1.",
+      "graphs": [
+        {
+          "kind": "linear",
+          "m": 0.5,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "b": 0.5
+        },
+        {
+          "kind": "linear",
+          "m": -0.5,
+          "b": 1
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": 0.5
+        }
+      ],
+      "correct": 0,
+      "explanation": "f hat die Steigung 0,5. Der Punkt f(0) = 1 legt den y-Achsenabschnitt b = 1 fest."
+    },
+    {
+      "id": "abl-11",
+      "type": "slider",
+      "topic": "ableitungsregel",
+      "question": "f(x) = 7x − 3. Stelle den Wert der Ableitung f'(x) ein.",
+      "slider": {
+        "label": "f'(x)",
+        "min": -8,
+        "max": 8,
+        "step": 1,
+        "value": 0,
+        "correct": 7,
+        "tolerance": 0.01
+      },
+      "explanation": "Die Ableitung ist der Koeffizient vor x: f'(x) = 7."
+    },
+    {
+      "id": "abl-12",
+      "type": "slider",
+      "topic": "ableitungsregel",
+      "question": "f(x) = −2x + 6. Stelle die Ableitung ein.",
+      "slider": {
+        "label": "f'(x)",
+        "min": -6,
+        "max": 6,
+        "step": 0.5,
+        "value": 0,
+        "correct": -2,
+        "tolerance": 0.01
+      },
+      "explanation": "Die Steigung beträgt −2, also ist f'(x) = −2."
+    },
+    {
+      "id": "abl-13",
+      "type": "challenge",
+      "topic": "ableitungsregel",
+      "question": "f(x) = 4x − 9. Welchen Wert hat f'(5)?",
+      "answers": [
+        "4",
+        "5",
+        "−9",
+        "11"
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung ist überall gleich 4. Daher gilt auch f'(5) = 4.",
+      "hint": "Leite zuerst ab. Bei einer Geraden hängt die Ableitung nicht von x ab."
+    },
+    {
+      "id": "abl-14",
+      "type": "challenge",
+      "topic": "ableitungsregel",
+      "question": "Für welche Funktion gilt f'(x) = −1?",
+      "answers": [
+        "f(x) = −x + 8",
+        "f(x) = x − 1",
+        "f(x) = −1",
+        "f(x) = −2x"
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung der Funktion muss −1 sein. Der y-Achsenabschnitt darf beliebig sein."
+    },
+    {
+      "id": "abl-15",
+      "type": "question",
+      "topic": "graphen-verstehen",
+      "question": "Was bedeutet f'(x) = 2 bei einer linearen Funktion?",
+      "answers": [
+        "Der Graph von f steigt pro x-Schritt um 2.",
+        "Der Graph schneidet die y-Achse bei 2.",
+        "Der Funktionswert ist immer 2.",
+        "Die Funktion hat die Nullstelle 2."
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung gibt die Steigung an. Eine Steigung von 2 bedeutet: Δy = 2 bei Δx = 1."
+    },
+    {
+      "id": "abl-16",
+      "type": "fact",
+      "topic": "merksatz",
+      "content": "📌 Merke: Für f(x) = mx + b gilt immer f'(x) = m. Der y-Achsenabschnitt b verschwindet beim Ableiten."
+    },
+    {
+      "id": "abl-17",
+      "type": "fact",
+      "topic": "graphen-verstehen",
+      "content": "📈 Graphisch: Eine steigende Gerade hat eine positive Ableitung, eine fallende Gerade eine negative. Eine waagerechte Gerade hat die Ableitung 0."
+    },
+    {
+      "id": "abl-18",
+      "type": "hint",
+      "topic": "ableitung-zu-f",
+      "content": "💡 Wenn f'(x) = m bekannt ist, hat f die Form f(x) = mx + C. Der zusätzliche Wert f(0) legt C fest."
+    },
+    {
+      "id": "abl-19",
+      "type": "question",
+      "topic": "konstante-funktion",
+      "question": "f(x) = −6 ist eine waagerechte Gerade. Wie lautet f'(x)?",
+      "answers": [
+        "0",
+        "−6",
+        "6",
+        "x"
+      ],
+      "correct": 0,
+      "explanation": "Die Steigung einer waagerechten Geraden ist null."
+    },
+    {
+      "id": "abl-20",
+      "type": "question",
+      "topic": "ableitungsregel",
+      "question": "Welche Funktion hat die Ableitung f'(x) = 0?",
+      "answers": [
+        "f(x) = 8",
+        "f(x) = 2x",
+        "f(x) = −x + 1",
+        "f(x) = 0,5x"
+      ],
+      "correct": 0,
+      "explanation": "Eine konstante Funktion besitzt überall die Steigung null."
+    },
+    {
+      "id": "rat-01",
+      "type": "question",
+      "topic": "rationalfunktion",
+      "question": "Welche Definitionsmenge hat f(x) = 1/x?",
+      "answers": [
+        "Alle reellen Zahlen",
+        "Alle reellen Zahlen außer x = 0",
+        "Nur positive Zahlen",
+        "Nur ganze Zahlen"
+      ],
+      "correct": 1,
+      "explanation": "Bei x = 0 würde durch null geteilt. Deshalb ist x = 0 ausgeschlossen."
+    },
+    {
+      "id": "rat-02",
+      "type": "question",
+      "topic": "rationalfunktion",
+      "question": "Welche Asymptoten besitzt f(x) = 1/x?",
+      "answers": [
+        "x = 0 und y = 0",
+        "x = 1 und y = 1",
+        "Nur y = 1",
+        "Keine Asymptote"
+      ],
+      "correct": 0,
+      "explanation": "Die Achsen x = 0 und y = 0 sind die senkrechte beziehungsweise waagrechte Asymptote."
+    },
+    {
+      "id": "rat-03",
+      "type": "question",
+      "topic": "rationalfunktion",
+      "question": "Wie entsteht g(x) = 1/(x − 2) aus f(x) = 1/x?",
+      "answers": [
+        "2 nach links verschoben",
+        "2 nach rechts verschoben",
+        "2 nach oben verschoben",
+        "An der x-Achse gespiegelt"
+      ],
+      "correct": 1,
+      "explanation": "Der Term x − 2 verschiebt den Graphen um 2 Einheiten nach rechts."
+    },
+    {
+      "id": "rat-04",
+      "type": "question",
+      "topic": "rationalfunktion",
+      "question": "Was ist die waagrechte Asymptote von f(x) = 3/x + 2?",
+      "answers": [
+        "y = 0",
+        "x = 2",
+        "y = 2",
+        "x = 0"
+      ],
+      "correct": 2,
+      "explanation": "Für große |x| nähert sich 3/x der Null; der Summand +2 verschiebt die Asymptote auf y = 2."
+    },
+    {
+      "id": "rat-05",
+      "type": "question",
+      "topic": "ableitung-rational",
+      "question": "Welche Ableitung gehört zu f(x) = 1/x?",
+      "answers": [
+        "f'(x) = 1/x²",
+        "f'(x) = −1/x²",
+        "f'(x) = −1/x",
+        "f'(x) = 1"
+      ],
+      "correct": 1,
+      "explanation": "Schreibe 1/x als x⁻¹. Mit der Potenzregel folgt f'(x) = −x⁻²."
+    },
+    {
+      "id": "rat-06",
+      "type": "question",
+      "topic": "ableitung-rational",
+      "question": "Wie lautet die Ableitung von f(x) = 1/x²?",
+      "answers": [
+        "−2/x³",
+        "2/x",
+        "−1/x²",
+        "1/x³"
+      ],
+      "correct": 0,
+      "explanation": "f(x) = x⁻², daher f'(x) = −2x⁻³ = −2/x³."
+    },
+    {
+      "id": "rat-07",
+      "type": "question",
+      "topic": "ableitung-rational",
+      "question": "Leite f(x) = 5/x ab.",
+      "answers": [
+        "5/x²",
+        "−5/x²",
+        "−5/x",
+        "5"
+      ],
+      "correct": 1,
+      "explanation": "Der konstante Faktor bleibt erhalten: f'(x) = 5 · (−x⁻²) = −5/x²."
+    },
+    {
+      "id": "rat-08",
+      "type": "question",
+      "topic": "ableitung-rational",
+      "question": "Welche Ableitung hat f(x) = 3/(x − 1)?",
+      "answers": [
+        "−3/(x − 1)²",
+        "3/(x − 1)²",
+        "−3/(x − 1)",
+        "3"
+      ],
+      "correct": 0,
+      "explanation": "Mit der Potenzregel folgt −3 · (x − 1)⁻²."
+    },
+    {
+      "id": "rat-09",
+      "type": "question",
+      "topic": "ableitung-rational",
+      "question": "Welche Ableitung hat f(x) = 2 + 4/x?",
+      "answers": [
+        "2 − 4/x²",
+        "−4/x²",
+        "4/x²",
+        "−2/x²"
+      ],
+      "correct": 1,
+      "explanation": "Die Konstante 2 hat die Ableitung 0; 4/x wird zu −4/x²."
+    },
+    {
+      "id": "rat-10",
+      "type": "question",
+      "topic": "ableitung-rational",
+      "question": "Welche Aussage zur Ableitung von f(x) = 1/x² ist richtig?",
+      "answers": [
+        "Sie ist für x ≠ 0 stets negativ.",
+        "Sie ist für x > 0 negativ und für x < 0 positiv.",
+        "Sie ist konstant.",
+        "Sie ist bei x = 0 definiert."
+      ],
+      "correct": 1,
+      "explanation": "−2/x³ ist für positive x negativ und für negative x positiv; bei x = 0 ist die Funktion nicht definiert."
+    },
+    {
+      "id": "rat-11",
+      "type": "question",
+      "topic": "ableitung-rational",
+      "question": "Für f(x) = 1/x gilt: Wo ist f'(x) = 0?",
+      "answers": [
+        "Bei x = 1",
+        "Bei x = −1",
+        "Bei x = 0",
+        "Nirgends im Definitionsbereich"
+      ],
+      "correct": 3,
+      "explanation": "−1/x² wird nie null. Bei x = 0 ist die Funktion nicht definiert."
+    },
+    {
+      "id": "rat-12",
+      "type": "challenge",
+      "topic": "ableitung-rational",
+      "question": "Leite f(x) = 3x² + 2/x ab.",
+      "answers": [
+        "6x − 2/x²",
+        "6x + 2/x²",
+        "3x − 2/x",
+        "6x"
+      ],
+      "correct": 0,
+      "explanation": "Schreibe 2/x als 2x⁻¹. Dann gilt f'(x) = 6x − 2x⁻²."
+    },
+    {
+      "id": "rat-13",
+      "type": "challenge",
+      "topic": "ableitung-rational",
+      "question": "Leite f(x) = 4/x³ ab.",
+      "answers": [
+        "−12/x⁴",
+        "12/x⁴",
+        "−4/x²",
+        "−3/x⁴"
+      ],
+      "correct": 0,
+      "explanation": "4x⁻³ wird mit der Potenzregel zu −12x⁻⁴."
+    },
+    {
+      "id": "rat-14",
+      "type": "challenge",
+      "topic": "ableitung-rational",
+      "question": "Gegeben ist f(x) = (x + 1)/(x − 2). Welche Ableitung ist richtig?",
+      "answers": [
+        "−3/(x − 2)²",
+        "3/(x − 2)²",
+        "1/(x − 2)",
+        "−1/(x − 2)²"
+      ],
+      "correct": 0,
+      "explanation": "Umformen: f(x) = 1 + 3/(x − 2). Die Ableitung ist −3/(x − 2)²."
+    },
+    {
+      "id": "rat-15",
+      "type": "question",
+      "topic": "graph-rational",
+      "question": "Was zeigt eine senkrechte Asymptote x = 2?",
+      "answers": [
+        "Der Graph nähert sich x = 2; dort ist die Funktion nicht definiert.",
+        "Der Graph schneidet die x-Achse bei 2.",
+        "Der Funktionswert ist überall 2.",
+        "Der Graph ist eine Gerade."
+      ],
+      "correct": 0,
+      "explanation": "An einer Polstelle wächst der Betrag der Funktionswerte in der Nähe der senkrechten Asymptote unbegrenzt."
+    },
+    {
+      "id": "rat-16",
+      "type": "question",
+      "topic": "ableitungsgraph",
+      "question": "Was bedeutet f'(x) > 0 in einem Intervall?",
+      "answers": [
+        "f fällt dort.",
+        "f steigt dort.",
+        "f ist dort konstant.",
+        "f hat dort eine Polstelle."
+      ],
+      "correct": 1,
+      "explanation": "Positive Ableitungswerte bedeuten positive Tangentensteigungen: Die Funktion steigt."
+    },
+    {
+      "id": "rat-17",
+      "type": "question",
+      "topic": "ableitungsgraph",
+      "question": "Was lässt sich an einer Nullstelle von f' (bei differenzierbarem f) erkennen?",
+      "answers": [
+        "Eine waagrechte Tangente an f.",
+        "Eine senkrechte Asymptote.",
+        "Eine Nullstelle von f.",
+        "Immer ein Wendepunkt."
+      ],
+      "correct": 0,
+      "explanation": "f'(x) = 0 bedeutet, dass die Tangente an f dort waagrecht ist; möglich sind Extrem- oder Sattelpunkte."
+    },
+    {
+      "id": "rat-18",
+      "type": "fact",
+      "topic": "merksatz",
+      "content": "📌 Rationalfunktionen: Bei f(x) = a/(x − h) + k liegt die senkrechte Asymptote bei x = h und die waagrechte bei y = k."
+    },
+    {
+      "id": "rat-19",
+      "type": "fact",
+      "topic": "ableitungsregel",
+      "content": "📌 Potenzregel: (xⁿ)' = n·xⁿ⁻¹. Auch Brüche wie 1/x lassen sich als Potenzen schreiben: 1/x = x⁻¹."
+    },
+    {
+      "id": "rat-20",
+      "type": "fact",
+      "topic": "ableitungsgraph",
+      "content": "📈 Der Graph von f' zeigt die Steigung von f: oberhalb der x-Achse steigt f, unterhalb fällt f. Nullstellen von f' markieren Stellen mit waagrechter Tangente."
+    },
+    {
+      "id": "rat-g01",
+      "type": "graph",
+      "topic": "rationalfunktion-graph",
+      "question": "Welcher Graph zeigt f(x) = 1/x?",
+      "graphs": [
+        {
+          "kind": "rational",
+          "a": 1,
+          "h": 0,
+          "k": 0,
+          "power": 1
+        },
+        {
+          "kind": "rational",
+          "a": -1,
+          "h": 0,
+          "k": 0,
+          "power": 1
+        },
+        {
+          "kind": "rational",
+          "a": 1,
+          "h": 0,
+          "k": 1,
+          "power": 1
+        },
+        {
+          "kind": "linear",
+          "m": 1,
+          "b": 0
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Hyperbel hat die Asymptoten x = 0 und y = 0."
+    },
+    {
+      "id": "rat-g02",
+      "type": "graph",
+      "topic": "rationalfunktion-graph",
+      "question": "Welcher Graph zeigt f(x) = 1/x²?",
+      "graphs": [
+        {
+          "kind": "rational",
+          "a": 1,
+          "h": 0,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": -1,
+          "h": 0,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": 1,
+          "h": 0,
+          "k": 0,
+          "power": 1
+        },
+        {
+          "kind": "rational",
+          "a": 1,
+          "h": 0,
+          "k": 1,
+          "power": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "Beide Äste von 1/x² liegen oberhalb der x-Achse; bei x = 0 liegt eine Polstelle."
+    },
+    {
+      "id": "rat-g03",
+      "type": "graph",
+      "topic": "ableitungsgraph-rational",
+      "question": "Gegeben ist f(x) = 1/x. Welcher Graph zeigt f'(x) = −1/x²?",
+      "graphs": [
+        {
+          "kind": "rational",
+          "a": 1,
+          "h": 0,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": -1,
+          "h": 0,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": -1,
+          "h": 0,
+          "k": 0,
+          "power": 1
+        },
+        {
+          "kind": "linear",
+          "m": 0,
+          "b": -1
+        }
+      ],
+      "correct": 1,
+      "explanation": "Die Ableitung ist überall negativ und hat die Form −1/x²."
+    },
+    {
+      "id": "rat-g04",
+      "type": "graph",
+      "topic": "ableitungsgraph-rational",
+      "question": "Gegeben ist f(x) = 1/x². Welcher Graph zeigt f'(x) = −2/x³?",
+      "graphs": [
+        {
+          "kind": "rational",
+          "a": -2,
+          "h": 0,
+          "k": 0,
+          "power": 3
+        },
+        {
+          "kind": "rational",
+          "a": 2,
+          "h": 0,
+          "k": 0,
+          "power": 3
+        },
+        {
+          "kind": "rational",
+          "a": -2,
+          "h": 0,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": 2,
+          "h": 0,
+          "k": 0,
+          "power": 1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Links von null ist −2/x³ positiv, rechts von null negativ."
+    },
+    {
+      "id": "rat-g05",
+      "type": "graph",
+      "topic": "rationalfunktion-graph",
+      "question": "Welcher Graph gehört zu f(x) = 2 + 3/(x − 1)?",
+      "graphs": [
+        {
+          "kind": "rational",
+          "a": 3,
+          "h": 1,
+          "k": 2,
+          "power": 1
+        },
+        {
+          "kind": "rational",
+          "a": 3,
+          "h": -1,
+          "k": 2,
+          "power": 1
+        },
+        {
+          "kind": "rational",
+          "a": 3,
+          "h": 1,
+          "k": 0,
+          "power": 1
+        },
+        {
+          "kind": "rational",
+          "a": -3,
+          "h": 1,
+          "k": 2,
+          "power": 1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Asymptoten liegen bei x = 1 und y = 2."
+    },
+    {
+      "id": "rat-g06",
+      "type": "graph",
+      "topic": "ableitungsgraph-rational",
+      "question": "Gegeben ist f(x) = 1 + 3/(x − 2). Welcher Graph zeigt f'(x)?",
+      "graphs": [
+        {
+          "kind": "rational",
+          "a": -3,
+          "h": 2,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": 3,
+          "h": 2,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": -3,
+          "h": 0,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": 3,
+          "h": 2,
+          "k": 1,
+          "power": 1
+        }
+      ],
+      "correct": 0,
+      "explanation": "f'(x) = −3/(x − 2)². Die Verschiebung nach oben verschwindet beim Ableiten."
+    },
+    {
+      "id": "rat-21",
+      "type": "question",
+      "topic": "rationalfunktion",
+      "question": "Welche senkrechte Asymptote hat f(x) = 2/(x + 3) − 1?",
+      "answers": [
+        "x = −3",
+        "x = 3",
+        "y = −1",
+        "y = 2"
+      ],
+      "correct": 0,
+      "explanation": "Der Nenner wird bei x = −3 null. Dort liegt die senkrechte Asymptote."
+    },
+    {
+      "id": "rat-22",
+      "type": "question",
+      "topic": "rationalfunktion",
+      "question": "Welche waagrechte Asymptote hat f(x) = −4/(x − 2) + 3?",
+      "answers": [
+        "y = 3",
+        "y = −4",
+        "x = 2",
+        "y = 0"
+      ],
+      "correct": 0,
+      "explanation": "Der Bruchterm nähert sich für große |x| der null. Übrig bleibt y = 3."
+    },
+    {
+      "id": "rat-23",
+      "type": "question",
+      "topic": "rationalfunktion",
+      "question": "Wie ist f(x) = −2/(x − 1) gegenüber 1/x verändert?",
+      "answers": [
+        "An der x-Achse gespiegelt und 1 nach rechts verschoben; mit Faktor 2 gestreckt.",
+        "2 nach oben und 1 nach links verschoben.",
+        "Nur an der y-Achse gespiegelt.",
+        "Unverändert."
+      ],
+      "correct": 0,
+      "explanation": "Das Minus spiegelt an der x-Achse, der Faktor 2 streckt und x − 1 verschiebt nach rechts."
+    },
+    {
+      "id": "rat-24",
+      "type": "challenge",
+      "topic": "ableitung-rational",
+      "question": "Leite f(x) = 7 − 2/x ab.",
+      "answers": [
+        "2/x²",
+        "−2/x²",
+        "−2/x",
+        "7"
+      ],
+      "correct": 0,
+      "explanation": "f(x) = 7 − 2x⁻¹. Daher f'(x) = 2x⁻² = 2/x²."
+    },
+    {
+      "id": "rat-25",
+      "type": "challenge",
+      "topic": "ableitung-rational",
+      "question": "Welche Ableitung hat f(x) = 3/(x + 2)²?",
+      "answers": [
+        "−6/(x + 2)³",
+        "6/(x + 2)³",
+        "−3/(x + 2)",
+        "−6/(x + 2)²"
+      ],
+      "correct": 0,
+      "explanation": "Schreibe f(x) = 3(x + 2)⁻². Mit der Kettenregel folgt −6(x + 2)⁻³."
+    },
+    {
+      "id": "rat-26",
+      "type": "question",
+      "topic": "ableitungsgraph",
+      "question": "Für f(x) = 1/x gilt f'(x) = −1/x². Wo steigt f?",
+      "answers": [
+        "Für x < 0 und für x > 0",
+        "Nur für x > 0",
+        "Nur für x < 0",
+        "Nirgends"
+      ],
+      "correct": 2,
+      "explanation": "Die Ableitung −1/x² ist für alle x ≠ 0 negativ. Deshalb fällt f auf beiden Definitionsintervallen (−∞, 0) und (0, ∞)."
+    },
+    {
+      "id": "rat-27",
+      "type": "question",
+      "topic": "ableitungsgraph",
+      "question": "Für f(x) = 1/x² gilt f'(x) = −2/x³. In welchem Bereich steigt f?",
+      "answers": [
+        "Für x < 0",
+        "Für x > 0",
+        "Auf beiden Seiten",
+        "Nirgends"
+      ],
+      "correct": 0,
+      "explanation": "Für x < 0 ist f'(x) positiv, für x > 0 negativ."
+    },
+    {
+      "id": "rat-28",
+      "type": "question",
+      "topic": "ableitungsgraph",
+      "question": "Welche Aussage passt zu f'(x) = −3/(x − 2)²?",
+      "answers": [
+        "f fällt links und rechts von x = 2.",
+        "f steigt links und rechts von x = 2.",
+        "f hat bei x = 2 eine Nullstelle.",
+        "f ist bei x = 2 definiert."
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung ist auf beiden Seiten der Polstelle negativ. Deshalb fällt f auf beiden Definitionsintervallen."
+    },
+    {
+      "id": "rat-29",
+      "type": "graph",
+      "topic": "ableitungsgraph-rational",
+      "question": "Welche Ableitungsfunktion gehört zu f(x) = 2/(x + 1)?",
+      "graphs": [
+        {
+          "kind": "rational",
+          "a": -2,
+          "h": -1,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": 2,
+          "h": -1,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": -2,
+          "h": 1,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": -2,
+          "h": -1,
+          "k": 1,
+          "power": 1
+        }
+      ],
+      "correct": 0,
+      "explanation": "Die Ableitung von 2(x + 1)⁻¹ ist −2(x + 1)⁻²."
+    },
+    {
+      "id": "rat-30",
+      "type": "graph",
+      "topic": "ableitungsgraph-rational",
+      "question": "f(x) = 3 + 2/(x − 1). Welcher Graph gehört zu f'(x)?",
+      "graphs": [
+        {
+          "kind": "rational",
+          "a": -2,
+          "h": 1,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": 2,
+          "h": 1,
+          "k": 0,
+          "power": 2
+        },
+        {
+          "kind": "rational",
+          "a": -2,
+          "h": 1,
+          "k": 3,
+          "power": 1
+        },
+        {
+          "kind": "rational",
+          "a": -2,
+          "h": -1,
+          "k": 0,
+          "power": 2
+        }
+      ],
+      "correct": 0,
+      "explanation": "f'(x) = −2/(x − 1)². Die Konstante 3 hat die Ableitung null."
+    },
+    {
+      "id": "rat-31",
+      "type": "question",
+      "topic": "ableitungsregel",
+      "question": "Welche Regel ist für f(x) = 4/(x − 3)² besonders hilfreich?",
+      "answers": [
+        "Potenzregel zusammen mit Kettenregel",
+        "Nur Summenregel",
+        "Nur Produktregel",
+        "Ableitung einer konstanten Funktion"
+      ],
+      "correct": 0,
+      "explanation": "Schreibe den Bruch als 4(x − 3)⁻² und leite die innere Funktion x − 3 mit ab."
+    },
+    {
+      "id": "rat-32",
+      "type": "fact",
+      "topic": "merksatz",
+      "content": "📌 Für f(x) = a/(x − h) + k gilt f'(x) = −a/(x − h)². Die Verschiebung k beeinflusst die Ableitung nicht."
+    }
+  ]
+}

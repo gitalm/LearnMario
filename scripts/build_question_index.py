@@ -70,17 +70,39 @@ def main():
             seen_ids.add(item_id)
 
             kind = item.get("type", "question")
-            if kind in ("question", "quiz", "challenge"):
+            if kind in ("question", "quiz", "challenge", "graph"):
                 if not isinstance(item.get("question"), str) or not item["question"].strip():
                     fail(f"{prefix}: 'question' fehlt.")
-                answers = item.get("answers")
+                answers = item.get("graphs") if kind == "graph" else item.get("answers")
                 if not isinstance(answers, list) or len(answers) < 2:
                     fail(f"{prefix}: 'answers' braucht mindestens zwei Antwortmöglichkeiten.")
-                if not all(isinstance(a, str) and a.strip() for a in answers):
+                if kind == "graph":
+                    if not all(isinstance(a, dict) and a.get("kind") in ("linear", "quadratic", "rational") for a in answers):
+                        fail(f"{prefix}: Graphenoptionen müssen gültige Graph-Objekte sein.")
+                elif not all(isinstance(a, str) and a.strip() for a in answers):
                     fail(f"{prefix}: Alle Antworten müssen nicht-leere Texte sein.")
                 correct = item.get("correct")
                 if not isinstance(correct, int) or isinstance(correct, bool) or not 0 <= correct < len(answers):
                     fail(f"{prefix}: 'correct' muss ein gültiger nullbasierter Antwortindex sein.")
+                if kind == "graph" and (not isinstance(item.get("graphs"), list) or len(item["graphs"]) < 2):
+                    fail(f"{prefix}: 'graphs' braucht mindestens zwei Graphen.")
+            elif kind == "function":
+                function = item.get("function")
+                if not isinstance(item.get("question"), str) or not isinstance(function, dict):
+                    fail(f"{prefix}: 'function' braucht question und function-Daten.")
+                parameters = ("m", "t") if "t" in function else ("m", "b")
+                for parameter in parameters:
+                    values = function.get(parameter)
+                    if not isinstance(values, dict) or not all(key in values for key in ("min", "max", "step", "value", "correct")):
+                        fail(f"{prefix}: function.{parameter} benötigt min, max, step, value und correct.")
+                    if not all(isinstance(values[key], (int, float)) for key in ("min", "max", "step", "value", "correct")):
+                        fail(f"{prefix}: function.{parameter} Werte müssen Zahlen sein.")
+            elif kind == "slider":
+                slider = item.get("slider")
+                if not isinstance(item.get("question"), str) or not isinstance(slider, dict):
+                    fail(f"{prefix}: 'slider' braucht question und slider-Daten.")
+                if not all(key in slider for key in ("min", "max", "step", "value", "correct")):
+                    fail(f"{prefix}: slider benötigt min, max, step, value und correct.")
             elif kind in ("fact", "hint"):
                 content = item.get("content", item.get("text"))
                 if not isinstance(content, str) or not content.strip():

@@ -14,6 +14,7 @@ export default class Dragon extends GameObject {
         this.addBehavior(this.JumpOnLose);
         this.addBehavior(new AutoMove(moveLeftLimit, moveRightLimit));
         this.stompedCount = 0;
+        this.rewarded = false;
 
         this.dragon = "dragonRegular";
         this.facing = "left";
@@ -26,10 +27,16 @@ export default class Dragon extends GameObject {
         this.halfWalkRightFrames = ["halfFlattenedWalkRight1", "halfFlattenedWalkRight2"];
 
     }
-    collidesShell(shell){
+    awardCoin(mario) {
+        if (this.rewarded || !mario) return;
+        this.rewarded = true;
+        window.dispatchEvent(new CustomEvent("mario-enemy-reward", { detail: { mario, amount: 1, x: this.pos.x + 12, y: this.pos.y - 8 } }));
+    }
+    collidesShell(shell, mario){
         if (this.status === "ignoreCollisions") return;
         if (shell.getRight() > this.getLeft()) {
             this.jumpOnLose.start();
+            this.awardCoin(mario);
             if (!music.paused) {
                 stomp2Sound.currentTime = 0;
                 stomp2Sound.play();
@@ -37,6 +44,7 @@ export default class Dragon extends GameObject {
         }
         if (shell.getLeft() < this.getRight()) {
             this.jumpOnLose.start();
+            this.awardCoin(mario);
             if (!music.paused) {
                 stomp2Sound.currentTime = 0;
                 stomp2Sound.play();
@@ -44,12 +52,15 @@ export default class Dragon extends GameObject {
         }
     }
     collides(mario) {
-        if (mario.invinciblity || this.status ==="ignoreCollisions") return;
+        if (this.status === "ignoreCollisions") return;
         if (this.stompedCount !== 2) {
             if (mario.vel.y > this.vel.y && mario.getBottom() > this.getTop() && mario.getLastBottom() <= this.getTop()) {
                 
                 mario.stomp.bounce();
                 this.stompedCount += 1;
+                if (this.stompedCount === 2) {
+                    this.awardCoin(mario);
+                }
                 if (!music.paused) {
                     if ((this.stompedCount === 1)) {
                         stomp1Sound.currentTime = 0;
@@ -60,11 +71,9 @@ export default class Dragon extends GameObject {
                     }
                 }
 
-            } else {
+            } else if (!mario.invinciblity) {
                 if (mario.lives === 2 && !music.paused) mushroomMarioHitSound.play();
-                mario.lives -= 1;
-                mario.invincible.start();
-                mario.invinciblity = true;
+                mario.damage();
             }
         }
     }

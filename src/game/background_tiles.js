@@ -492,13 +492,24 @@ export default {
         {
             "tile": "mysteryBox",
             "type": "box",
-            "item": "mushroom",
+            "item": "question",
             "ranges": [
-                [
-                    19, 1,
-                    2, 1
-                ]
+                [19, 1, 9, 1],
+                [53, 1, 9, 1],
+                [70, 1, 6, 1],
+                [87, 1, 4, 1],
+                [121, 1, 3, 1],
+                [138, 1, 7, 1],
+                [155, 1, 3, 1],
+                [189, 1, 3, 1],
+                [206, 1, 9, 1]
             ]
+        },
+        {
+            "tile": "mysteryBox",
+            "type": "box",
+            "item": "heart",
+            "ranges": [[36, 1, 6, 1], [104, 1, 4, 1], [172, 1, 3, 1]]
         },
         {
             "tile": "grass1",

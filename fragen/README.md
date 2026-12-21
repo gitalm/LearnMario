@@ -1,19 +1,25 @@
 # Fragenkatalog
 
-Lege jede Quizsammlung als eigene JSON-Datei in diesem Ordner ab.
-`index.json` wird automatisch von GitHub Actions erzeugt und sollte nicht
-von Hand bearbeitet werden.
+Jede Quizsammlung liegt als eigene JSON-Datei in diesem Ordner.
+Der Katalog `index.json` wird beim Build automatisch aus den vorhandenen
+Fragensammlungen erzeugt. Bitte nicht von Hand bearbeiten.
 
 ## Aufbau einer Quizdatei
 
 - `id`: eindeutige ID der Quizsammlung
-- `title`: Titel
-- `subject`: Fach
-- `grade`: Jahrgangsstufe
-- `questions`: Liste der Fragen
-- `answers`: Antwortmöglichkeiten
+- `title`, `subject`, `grade`, `description`: Metadaten
+- `items`: Liste der Lernaufgaben und Merkkarten
+- `type`: z. B. `question`, `challenge`, `graph`, `slider`, `fact` oder `hint`
+- `answers`: Antwortmöglichkeiten bei Auswahlfragen
 - `correct`: nullbasierter Index der richtigen Antwort (0 = erste Antwort)
 - `explanation`: optionale Erklärung nach der Antwort
 
-Weitere optionale Felder wie `image`, `category` oder `difficulty` können
-ergänzt werden; der Validator lässt zusätzliche Felder zu.
+Graph-Aufgaben verwenden `graphs` mit Parametern für lineare,
+quadratische oder rationale Funktionen. Weitere optionale Felder werden
+vom Validator zugelassen.
+
+## Aktuell enthaltene Sammlungen
+
+- Mathematik: Lineare Funktionen
+- Mathematik: Lineare Funktionen, Rationalfunktionen und Ableitungen
+- Natur und Technik 7: Magnetismus und Dichte

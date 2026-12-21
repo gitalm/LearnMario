@@ -1,137 +1,79 @@
-# LearnMario – das Mario-Quiz-Lernspiel 🍄
+# LearnMario 🍄
 
-LearnMario verbindet ein klassisches Jump'n'Run mit kurzen Multiple-Choice-Fragen:
-Mario trifft einen Frageblock, eine Quizfrage erscheint und bei richtiger Antwort
-wird Mario groß.
+Ein Jump'n'Run mit eingebauten Lernfragen. **Frage- und Herzboxen werden durch Anspringen von unten aktiviert** – keine automatischen Lebensfragen oder Lernunterbrechungen.
 
-## ▶️ Spiel starten
+▶ **Spielen:** https://gitalm.github.io/LearnMario/
 
-**Aktuelle Spielversion:**  
-https://gitalm.github.io/LearnMario/
+## Steuerung
 
-Die Website wird automatisch aus dem Ordner `dist/` veröffentlicht. Nach einem
-Commit auf dem Branch `main` baut GitHub Actions das Spiel und veröffentlicht
-die neue Version.
+- **Touch:** ◀ / ▶ bewegen, **JUMP** springen, **DUCK** ducken
+- **Tastatur:** ← / → oder A / D bewegen, Leertaste springen, ↓ / S ducken
+- Am Tablet und Smartphone möglichst im Querformat spielen.
 
-## 🎮 Steuerung
+## Im Spiel
 
-### Touchscreen, Tablet und Smartphone
-- **◀ / ▶**: Mario nach links und rechts bewegen – Taste gedrückt halten.
-- **JUMP**: Springen.
-- Die großen Bildschirmtasten erscheinen auf Geräten mit Touch-Eingabe.
-- Das Spiel am besten im **Querformat** spielen.
-- Quizantworten und „Weiter spielen“ lassen sich direkt antippen.
+- **?‑Box:** Frage beantworten und Punkte sammeln.
+- **♥‑Box:** Frage richtig beantworten und ein Herz erhalten.
+- **Münzen:** Von besiegten Gegnern einsammeln.
+- **Herzen:** Bei null Herzen ist das Spiel vorbei; Herzboxen können Herzen auffüllen.
+- **Zieltür:** Am Levelende werden 500 Punkte benötigt. Danach folgt ein Abschlusstest mit fünf Fragen; mindestens vier müssen richtig sein. Für den Levelabschluss gibt es 1000 Bonuspunkte.
+- **Einstellungen ⚙:** Fragensatz wechseln, eigenes JSON laden oder das Mathe-Labor öffnen.
 
-### Tastatur
-- **← / →** oder **A / D**: bewegen
-- **↑**, **W** oder **Leertaste**: springen
-- **↓** oder **S**: ducken (falls im Level aktiviert)
+Bei einem Treffer oder Sturz erscheint **keine Quizfrage**. Stürze setzen Mario zum letzten sicheren Punkt zurück.
 
-## 📚 Eigene Fragen hinzufügen
+## Eigene Fragensätze
 
-Die Fragen liegen im Ordner `fragen/`. Jede Quizsammlung ist eine eigene
-JSON-Datei, zum Beispiel:
+Lege eine JSON-Datei im Ordner `fragen/` ab. Als Vorlage dienen:
+- `fragen/nt7-dichte-magnetismus.json`
+- `fragen/mathe-funktionen-graphen.json`
+- `fragen/mathe-lineare-funktionen.json` (Graphauswahl, Steigung, Nullstellen und vollständige Funktionseinstellung über m und t; 11 anspruchsvollere Aufgaben sind für Level 2 markiert)
+- `fragen/mathe-ableitungen-lineare-funktionen.json` (f- und f'-Graphen zuordnen, einfache Ableitungen)
 
-`fragen/physik-klasse-8.json`
+Die Datei `fragen/index.json` wird beim Build automatisch erzeugt. Der Aufgabentyp `function` bietet zwei Schieberegler für Steigung m und y-Achsenabschnitt t (Funktionsform y = mx + t) sowie einen Live-Graphen. Details zum Format und ein KI-Prompt stehen in `docs/JSON-ERSTELLUNG-MIT-KI.md`.
 
-Beispiel:
+## Lokal entwickeln
 
-```json
-{
-  "id": "physik-klasse-8",
-  "title": "Physik – Klasse 8",
-  "subject": "Physik",
-  "grade": "8",
-  "questions": [
-    {
-      "id": "kraft-01",
-      "question": "Welche Einheit hat die Kraft?",
-      "answers": ["Newton", "Joule", "Watt", "Pascal"],
-      "correct": 0,
-      "explanation": "Die Einheit der Kraft ist Newton (N)."
-    }
-  ]
-}
-```
-
-Wichtig:
-- `id` muss innerhalb der Quizsammlung eindeutig sein.
-- `answers` enthält mindestens zwei Antwortmöglichkeiten.
-- `correct` ist der **Index** der richtigen Antwort: `0` bedeutet die erste,
-  `1` die zweite Antwort usw.
-- `explanation` ist optional und wird nach einer falschen Antwort angezeigt.
-
-### Neue Fragen hochladen
-
-1. Im GitHub-Repository den Ordner `fragen/` öffnen.
-2. **Add file → Upload files** auswählen.
-3. Die neue JSON-Datei hochladen und committen.
-4. GitHub Actions prüft die Datei, erzeugt den Fragenkatalog und veröffentlicht
-   anschließend die Website.
-
-Die Datei `fragen/index.json` wird automatisch erzeugt. Bitte nicht von Hand
-bearbeiten.
-
-Alternativ können Lernende oder Lehrkräfte im Spiel über **JSON lokal laden**
-eine JSON-Datei vom eigenen Gerät auswählen. Diese lokale Auswahl verändert
-nicht den veröffentlichten Fragenkatalog.
-
-
-## 🧩 Unterschiedliche Lernmomente
-
-Eine Lernsammlung kann neben Quizfragen auch weitere Bausteine enthalten:
-
-- `question` / `quiz`: normale Quizfragen
-- `challenge`: Denk- und Rechenaufgaben
-- `fact`: kurze Merksätze und Erklärungen
-- `hint`: Tipps und Lernhilfen
-
-Die Oberfläche zeigt dafür unterschiedliche Kennzeichnungen. Formeln können mit KaTeX geschrieben werden, zum Beispiel `\\(\\rho=\\frac{m}{V}\\)`. Bei Rechenaufgaben sollte die Erklärung den vollständigen Rechenweg mit Einheiten enthalten.
-
-Eine ausführliche Anleitung mit JSON-Grundgerüst und kopierfertigem KI-Prompt liegt in  
-`docs/JSON-ERSTELLUNG-MIT-KI.md`.
-
-**Beispiel:** `fragen/nt7-dichte-magnetismus.json` enthält ein Lernabenteuer für Natur und Technik 7 mit Dichte, Messmethoden, Rechenaufgaben, Schwimmen und Sinken sowie einer Wiederholung der Magnetismus-Grundlagen.
-
-## ⚙️ Veröffentlichung und GitHub Actions
-
-Der Workflow unter `.github/workflows/pages.yml` erledigt automatisch:
-
-1. JSON-Fragen prüfen,
-2. den Katalog `fragen/index.json` erzeugen,
-3. das JavaScript-Spiel mit Webpack bauen,
-4. den Fragenordner nach `dist/fragen/` kopieren,
-5. den Inhalt von `dist/` mit GitHub Pages veröffentlichen.
-
-Ein fehlerhaftes JSON stoppt die Veröffentlichung. Die Fehlermeldung steht im
-GitHub-Reiter **Actions**.
-
-### Einmalige GitHub-Pages-Einstellung
-
-Im Repository unter **Settings → Pages → Build and deployment** als Source
-**GitHub Actions** auswählen.
-
-## 🖥️ Lokal entwickeln
-
-Voraussetzung: Node.js 18.
+Voraussetzung: Node.js 18 und Python 3.
 
 ```bash
 npm install
+python scripts/build_question_index.py
 npm run build
 ```
 
-Danach liegt die gebaute Version im Ordner `dist/`. Für die Entwicklung kann
-`npm start` verwendet werden.
-
-## Hinweis zum Datei-Upload
-
-GitHub Pages ist ein statischer Webhost. Das Spiel kann deshalb keine JSON-Datei
-dauerhaft in das Repository hochladen. Der Upload in den Fragenordner erfolgt
-über GitHub. Das Feld **JSON lokal laden** lädt eine Datei nur für die aktuelle
-Spielsitzung im Browser.
+GitHub Actions prüft die Fragen, baut das Spiel und veröffentlicht den Inhalt von `dist/` über GitHub Pages. In **Settings → Pages → Build and deployment** muss **GitHub Actions** als Quelle ausgewählt sein.
 
 ## Credits
 
-Das Spiel basiert auf dem Open-Source-Projekt
-[Super-Mario-World von jipham510](https://github.com/jipham510/Super-Mario-World).
-LearnMario ergänzt es um Quizfragen und eine Lernspiel-Oberfläche.
+Basierend auf [Super-Mario-World von jipham510](https://github.com/jipham510/Super-Mario-World).
+
+
+## Drei Level
+
+- **Level 1:** ursprüngliche Wiesenwelt mit dem ursprünglichen Hintergrund und dem bewährten Laufweg; Ziel: 500 Punkte.
+- **Level 2:** Burgruinen-Hintergrund bei Abendrot und derselbe durchgängige Laufweg; es werden 800 weitere Punkte ab dem Startstand von Level 2 benötigt.
+- **Level 3:** Naturwelt im Mario-Stil, gleiche gut spielbare Streckenführung, zwei zusätzliche Gegner und anspruchsvollere Aufgaben; es werden 1100 weitere Punkte ab dem Startstand von Level 3 benötigt.
+- Die Punktzahl einschließlich der 1000-Punkte-Abschlussprämie wird zwischen den Leveln übernommen.
+- Jedes Level endet mit einem eigenen Abschlusstest aus fünf Fragen. Mindestens vier Antworten müssen richtig sein.
+- Nach dem bestandenen Test führt die Abschlusskarte zum nächsten Level. Nach Level 3 ist das Lernabenteuer vollständig abgeschlossen.
+- Der ausgewählte Fragensatz bleibt erhalten. Für Level 2 werden bevorzugt Aufgaben mit `"level2": true`, für Level 3 Aufgaben mit `"level3": true` verwendet. Fehlt ein eigener Aufgabenpool, wird auf alle Aufgaben zurückgegriffen.
+- Level 2 und 3 können zum Testen mit `?level=2` bzw. `?level=3` direkt geöffnet werden.
+
+
+## SCORM-Pakete für Moodle
+
+Der GitHub-Pages-Workflow wird auch durch Änderungen im Ordner `fragen/` ausgelöst. Nach jedem erfolgreichen Build erstellt er für **jede Datei in `fragen/*.json` ein eigenes SCORM-1.2-Paket**. Eine neu hochgeladene JSON-Datei erhält dadurch automatisch ihr eigenes Moodle-Paket; die Pakete werden als Workflow-Artefakt und über GitHub Pages bereitgestellt. Die Pakete werden zusammen mit der Website veröffentlicht und liegen unter:
+
+- `https://gitalm.github.io/LearnMario/scorm-packages/`
+
+Dort gibt es eine Downloadübersicht. Alternativ sind die ZIP-Dateien direkt unter `scorm-packages/<dateiname>.zip` erreichbar. Die ZIP-Datei unverändert in Moodle als Aktivität **SCORM-Paket** hochladen.
+
+### Abschluss und Bewertung
+
+- Level 1 und Level 2 melden den SCORM-Kurs noch nicht als bestanden.
+- Für die Level gelten Punktziele von **500** Punkten in Level 1 sowie jeweils **800** und **1100** zusätzlichen Punkten in Level 2 und 3. Die Türschwelle jedes Levels wird dynamisch aus dem übernommenen Punktestand plus dem jeweiligen Zusatz-Ziel berechnet.
+- In jedem Level müssen mindestens **4 von 5 Fragen** des Abschlusstests richtig sein.
+- Erst nach erfolgreichem Abschluss von Level 3 meldet LearnMario an Moodle den SCORM-Status `passed` und überträgt die erreichte Spielpunktzahl als `cmi.core.score.raw`.
+- Nach Level 1 und Level 2 wird der Zwischenstand als `incomplete` gespeichert. Der Übergang zum nächsten Level behält die SCORM-Sitzung bei.
+
+In Moodle bei Bedarf die Aktivitätsabschlussbedingung auf den SCORM-Status **Bestanden** setzen. Die Punkte werden als Rohpunktzahl übertragen; die Darstellung als Moodle-Note hängt von der Bewertungsmethode der SCORM-Aktivität ab.

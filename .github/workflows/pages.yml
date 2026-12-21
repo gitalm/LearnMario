@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -57,6 +57,17 @@ jobs:
         run: |
           mkdir -p dist/fragen
           cp fragen/*.json dist/fragen/
+
+      - name: SCORM-1.2-Pakete je Fragensatz erstellen
+        run: python scripts/build_scorm_packages.py
+
+      - name: SCORM-Pakete als Workflow-Artefakt bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: LearnMario-SCORM-Pakete
+          path: dist/scorm-packages/*.zip
+          if-no-files-found: error
+          retention-days: 30
 
       - name: GitHub Pages vorbereiten
         uses: actions/configure-pages@v5

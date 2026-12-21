@@ -1,0 +1,38 @@
+{
+  "topics": [
+    {
+      "id": "linear",
+      "title": "Lineare Funktionen",
+      "description": "Wie verändern Steigung m und y-Achsenabschnitt b eine Gerade?",
+      "parameters": [
+        {"key":"m","label":"Steigung m","min":-4,"max":4,"step":0.1,"value":1},
+        {"key":"b","label":"y-Achsenabschnitt b","min":-5,"max":5,"step":0.5,"value":1}
+      ],
+      "hint": "m bestimmt die Steigung: positiv bedeutet steigend, negativ fallend. b verschiebt die Gerade nach oben oder unten.",
+      "learning": "Eine lineare Funktion hat die Form f(x) = mx + b. Die Steigung m gibt an, um wie viele Einheiten sich y ändert, wenn x um eine Einheit wächst. Der Parameter b ist der Schnittpunkt mit der y-Achse."
+    },
+    {
+      "id": "quadratic",
+      "title": "Quadratische Funktionen",
+      "description": "Entdecke, wie a, b und c die Parabel formen und verschieben.",
+      "parameters": [
+        {"key":"a","label":"Faktor a","min":-2,"max":2,"step":0.1,"value":1},
+        {"key":"b","label":"Parameter b","min":-4,"max":4,"step":0.2,"value":0},
+        {"key":"c","label":"y-Achsenabschnitt c","min":-5,"max":5,"step":0.5,"value":0}
+      ],
+      "hint": "a entscheidet über Öffnungsrichtung und Breite. b verändert die Lage des Scheitelpunkts, c verschiebt den Graphen vertikal.",
+      "learning": "Die quadratische Funktion f(x) = ax² + bx + c besitzt als Graphen eine Parabel. Bei a > 0 ist sie nach oben, bei a < 0 nach unten geöffnet. Der Betrag von a beeinflusst, wie breit oder schmal sie ist."
+    },
+    {
+      "id": "derivative",
+      "title": "Funktion und Ableitung",
+      "description": "Vergleiche f(x) = x³ − 3x mit ihrer Ableitungsfunktion.",
+      "parameters": [
+        {"key":"a","label":"Faktor vor x³","min":0.2,"max":2,"step":0.1,"value":1},
+        {"key":"c","label":"Faktor vor x","min":0.5,"max":5,"step":0.5,"value":3}
+      ],
+      "hint": "Die Ableitung gibt die Steigung der ursprünglichen Funktion an jeder Stelle an. Wo f' positiv ist, steigt f; wo f' negativ ist, fällt f.",
+      "learning": "Für f(x) = ax³ − cx lautet die Ableitung f'(x) = 3ax² − c. Die Nullstellen von f' markieren Stellen mit waagerechter Tangente. Sie helfen dabei, Hoch- und Tiefpunkte der ursprünglichen Funktion zu finden."
+    }
+  ]
+}

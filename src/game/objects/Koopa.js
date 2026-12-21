@@ -15,6 +15,7 @@ export default class Koopa extends GameObject {
         this.addBehavior(new AutoMove(moveLeftLimit, moveRightLimit));
         this.addBehavior(new JumpOnLose());
         this.stomped = false;
+        this.rewarded = false;
         this.lethalShell = false;
 
         this.koopa = "koopa";
@@ -25,16 +26,23 @@ export default class Koopa extends GameObject {
         this.shellFrames = ["shell1","shell2","shell3"]
 
     }
-    collidesShell(shell) {
+    awardCoin(mario) {
+        if (this.rewarded || !mario) return;
+        this.rewarded = true;
+        window.dispatchEvent(new CustomEvent("mario-enemy-reward", { detail: { mario, amount: 1, x: this.pos.x + 12, y: this.pos.y - 8 } }));
+    }
+    collidesShell(shell, mario) {
         if (this.status === "ignoreCollisions") return;
         if (shell.getRight() > this.getLeft()) {
             this.jumpOnLose.start();
+            this.awardCoin(mario);
             if (!music.paused) {
                 stomp2Sound.currentTime = 0;
                 stomp2Sound.play();
             }
         } else if (shell.getLeft() < this.getRight()) {
             this.jumpOnLose.start();
+            this.awardCoin(mario);
             if (!music.paused) {
                 stomp2Sound.currentTime = 0;
                 stomp2Sound.play();
@@ -43,7 +51,7 @@ export default class Koopa extends GameObject {
 
     }
     collides(mario) {
-        if (mario.invinciblity || this.status === "ignoreCollisions") return;
+        if (this.status === "ignoreCollisions") return;
         if (!this.stomped) {
             if (mario.vel.y > this.vel.y && mario.getBottom() > this.getTop() && mario.getLastBottom() <= this.getTop()) {
     
@@ -54,7 +62,7 @@ export default class Koopa extends GameObject {
                     stomp2Sound.play();
                 }
     
-            } else {
+            } else if (!mario.invinciblity) {
                 mario.damage();
             }
         } else if ( this.koopa === "koopaShell" ) {
@@ -73,7 +81,7 @@ export default class Koopa extends GameObject {
                         this.lethalShell = false;
                         this.vel.x = 0;
                         return ;
-                    } else {
+                    } else if (!mario.invinciblity) {
                         mario.damage();
                     }
                 }           
@@ -90,7 +98,7 @@ export default class Koopa extends GameObject {
                             stomp1Sound.currentTime = 0;
                             stomp1Sound.play();
                         }
-                    } else {
+                    } else if (!mario.invinciblity) {
                         mario.damage();
                     }
                 }
