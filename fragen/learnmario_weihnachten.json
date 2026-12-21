@@ -1,273 +1,513 @@
 {
-  "title": "🎄 Christmas",
-  "description": "24 lustige und leichte Weihnachtsfragen – inklusive Weihnachts-Popmusik.",
-  "questions": [
+  "id": "all_",
+  "title": "🎄 Weihnachten – Musik, Quatsch & Weihnachtswissen",
+  "subject": "Allgemein",
+  "grade": "Alle",
+  "description": "44 leichte und unterhaltsame Weihnachtsfragen: Klassiker, deutsche Weihnachtslieder, Popmusik und ein bisschen Weihnachtsquatsch.",
+  "items": [
     {
       "id": "xmas_01",
       "question": "Was macht der Weihnachtsmann, wenn sein Schlitten einen Platten hat?",
-      "options": [
+      "correct": 1,
+      "answers": [
         "Er nimmt den Bus",
         "Er ruft den Rentier-Pannendienst",
         "Er fährt rückwärts",
         "Er baut Räder aus Lebkuchen"
-      ],
-      "correct": 1
+      ]
     },
     {
       "id": "xmas_02",
       "question": "Welches Rentier hat in der Weihnachtsgeschichte die berühmte rote Nase?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Rudolf",
         "Horst",
         "Dieter",
         "Schneeflocke"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_03",
       "question": "Was hängt man klassischerweise an den Weihnachtsbaum?",
-      "options": [
+      "correct": 1,
+      "answers": [
         "Socken vom Sport",
         "Christbaumkugeln",
         "Fahrradhelme",
         "Suppenkellen"
-      ],
-      "correct": 1
+      ]
     },
     {
       "id": "xmas_04",
       "question": "Was sagt ein Schneemann, wenn er eine Karotte sieht?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Endlich ein Snack!",
         "Ist das ein Bleistift?",
         "Bitte nicht schon wieder Mathe!",
         "Ich bin im Urlaub."
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_05",
       "question": "Welches Gebäck ist zur Weihnachtszeit besonders beliebt?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Vanillekipferl",
         "Salzstangen mit Ketchup",
         "Gurkenkuchen",
         "Pizzabrötchen"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_06",
       "question": "Was passiert der Legende nach, wenn man an Heiligabend besonders laut singt?",
-      "options": [
+      "correct": 2,
+      "answers": [
         "Der Baum wächst",
         "Die Rentiere tanzen Polka",
         "Die Nachbarn singen mit – vielleicht",
         "Der Schnee wird lila"
-      ],
-      "correct": 2
+      ]
     },
     {
       "id": "xmas_07",
       "question": "Wie viele Türchen hat ein klassischer Adventskalender?",
-      "options": [
+      "correct": 2,
+      "answers": [
         "12",
         "20",
         "24",
         "31"
-      ],
-      "correct": 2
+      ]
     },
     {
       "id": "xmas_08",
       "question": "Was sollte man mit einem Geschenk machen, bevor man es auspackt?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Es schütteln und raten",
         "Es in den Kühlschrank legen",
         "Es zum Nachbarn werfen",
         "Es erst einmal verstecken"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_09",
       "question": "Was ist ein typisches Getränk auf dem Weihnachtsmarkt – in einer alkoholfreien Variante?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Kinderpunsch",
         "Gurkenlimonade",
         "Zwiebeltee",
         "Senfwasser"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_10",
       "question": "Warum haben Rentiere im Winter warme Hufe?",
-      "options": [
+      "correct": 1,
+      "answers": [
         "Damit sie Schlittschuh laufen können",
         "Damit sie auf Schnee gut zurechtkommen",
         "Damit sie Kakao umrühren",
         "Damit sie Glöckchen tragen können"
-      ],
-      "correct": 1
+      ]
     },
     {
       "id": "xmas_11",
       "question": "Welcher Baum wird besonders häufig als Weihnachtsbaum verwendet?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Tanne oder Fichte",
         "Apfelbaum",
         "Kaktus",
         "Palme"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_12",
       "question": "Was ist Lametta?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Glitzernder Baumschmuck",
         "Eine italienische Nudelsorte",
         "Ein Rentiername",
         "Ein Weihnachtskeks"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_13",
       "question": "Was könnte ein Elf in der Spielzeugwerkstatt am ehesten sagen?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Wo ist der Schraubenzieher?",
         "Der Schlitten braucht WLAN!",
         "Ich habe den Nordpol verlegt!",
         "Alle Geschenke sind aus Käse!"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_14",
       "question": "Welche Farbe hat die klassische Weihnachtsmann-Mütze?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Rot",
         "Türkis",
         "Lila",
         "Neongrün"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_15",
       "question": "Was feiern viele Menschen am 24. Dezember?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Heiligabend",
         "Ostermontag",
         "Sommeranfang",
         " den Tag des Regenschirms"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_16",
       "question": "Was sollte man tun, wenn der Lebkuchenmann wegläuft?",
-      "options": [
+      "correct": 3,
+      "answers": [
         "Ihm freundlich hinterherwinken",
         "Ihn zum Wettrennen herausfordern",
         "Ihn nach Hause begleiten",
         "Ihn zum Tee einladen"
-      ],
-      "correct": 3
+      ]
     },
     {
       "id": "xmas_17",
       "question": "Welches Tier zieht in vielen Weihnachtsgeschichten den Schlitten?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Rentiere",
         "Delfine",
         "Kängurus",
         "Pinguine"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_18",
       "question": "Was ist beim Schneeflocken-Zählen besonders schwierig?",
-      "options": [
+      "correct": 1,
+      "answers": [
         "Sie sind meistens gleich groß",
         "Keine Flocke sieht exakt wie die andere aus",
         "Sie sind nummeriert",
         "Sie fallen nur zu zweit"
-      ],
-      "correct": 1
+      ]
     },
     {
       "id": "xmas_19",
       "question": "Was gehört für viele Menschen zu einem gemütlichen Weihnachtsabend?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Lichter, Musik und gemeinsames Essen",
         "Ein Mathetest um Mitternacht",
         "Laub harken im Garten",
         "Ein Weitsprung-Wettbewerb"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_20",
       "question": "Was wünscht man sich häufig zu Weihnachten?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Frohe Weihnachten!",
         "Guten Rutsch ins Freibad!",
         "Schönen Weltuntergang!",
         "Gute Besserung zum Geburtstag!"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_21",
       "question": "Wer singt den Weihnachts-Pophit „Last Christmas“?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Wham!",
         "ABBA",
         "Queen",
         "The Beatles"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_22",
       "question": "Wer singt „Driving Home for Christmas“? Der Hinweis lautet: „I'm driving home for ...“",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Chris Rea",
         "George Michael",
         "Elton John",
         "Ed Sheeran"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_23",
       "question": "Wie nennt man die Tiere, die in vielen Weihnachtsgeschichten den Schlitten des Weihnachtsmanns ziehen?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "Rentiere",
         "Elche",
         "Alpakas",
         "Polarfüchse"
-      ],
-      "correct": 0
+      ]
     },
     {
       "id": "xmas_24",
       "question": "Wie heißt der Sänger, der „Last Christmas“ mit Wham! gesungen hat?",
-      "options": [
+      "correct": 0,
+      "answers": [
         "George Michael",
         "Chris Rea",
         "Freddie Mercury",
         "Mick Jagger"
+      ]
+    },
+    {
+      "id": "xmas_25",
+      "type": "question",
+      "question": "Wer hat das Lied „In der Weihnachtsbäckerei“ geschrieben und gesungen?",
+      "answers": [
+        "Rolf Zuckowski",
+        "Heino",
+        "Herbert Grönemeyer",
+        "Peter Maffay"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_26",
+      "type": "question",
+      "question": "Welches Instrument spielt in „Kling, Glöckchen, klingelingeling“ die Hauptrolle?",
+      "answers": [
+        "Eine Glocke",
+        "Eine Trompete",
+        "Eine Blockflöte",
+        "Ein Schlagzeug"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_27",
+      "type": "question",
+      "question": "„Feliz Navidad“ – was bedeutet der Titel ungefähr?",
+      "answers": [
+        "Frohe Weihnachten",
+        "Guten Morgen",
+        "Guten Appetit",
+        "Gute Reise"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_28",
+      "type": "question",
+      "question": "Wer komponierte die Melodie von „Stille Nacht, heilige Nacht“?",
+      "answers": [
+        "Franz Xaver Gruber",
+        "Ludwig van Beethoven",
+        "Johann Sebastian Bach",
+        "Wolfgang Amadeus Mozart"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_29",
+      "type": "question",
+      "question": "In welchem Lied wird ein Tannenbaum besungen?",
+      "answers": [
+        "O Tannenbaum",
+        "Alle meine Entchen",
+        "Hänschen klein",
+        "Die Vogelhochzeit"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_30",
+      "type": "question",
+      "question": "Was rieselt im Lied „Leise rieselt der Schnee“?",
+      "answers": [
+        "Schnee",
+        "Konfetti",
+        "Popcorn",
+        "Käse"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_31",
+      "type": "question",
+      "question": "Welche Jahreszeit passt zum Lied „Schneeflöckchen, Weißröckchen“?",
+      "answers": [
+        "Winter",
+        "Sommer",
+        "Frühling",
+        "Herbst"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_32",
+      "type": "question",
+      "question": "Wen lädt „Ihr Kinderlein kommet“ ein?",
+      "answers": [
+        "Die Kinder",
+        "Die Rentiere",
+        "Die Nachbarn zum Grillen",
+        "Die Osterhasen"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_33",
+      "type": "question",
+      "question": "Was soll im Lied „Macht hoch die Tür“ geöffnet werden?",
+      "answers": [
+        "Die Tür",
+        "Der Kühlschrank",
+        "Die Garage",
+        "Der Regenschirm"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_34",
+      "type": "question",
+      "question": "Welches Tier kommt in „Kommet, ihr Hirten“ besonders gut vor?",
+      "answers": [
+        "Schafe",
+        "Delfine",
+        "Krokodile",
+        "Pandas"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_35",
+      "type": "question",
+      "question": "Was brennt im Lied „Am Weihnachtsbaum die Lichter“?",
+      "answers": [
+        "Die Lichter",
+        "Die Plätzchen",
+        "Der Schlitten",
+        "Die Wollsocken"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_36",
+      "type": "question",
+      "question": "Was ist im Lied „Dicke rote Kerzen“ dick und rot?",
+      "answers": [
+        "Kerzen",
+        "Rentiere",
+        "Weihnachtsmützen",
+        "Lebkuchen"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_37",
+      "type": "question",
+      "question": "Welche Sprache hört man im Refrain von „Feliz Navidad“?",
+      "answers": [
+        "Spanisch",
+        "Französisch",
+        "Japanisch",
+        "Latein"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_38",
+      "type": "question",
+      "question": "Was klingt im Lied „Süßer die Glocken nie klingen“?",
+      "answers": [
+        "Glocken",
+        "Staubsauger",
+        "Fahrradklingeln im Stau",
+        "Wecker"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_39",
+      "type": "question",
+      "question": "Was kommt laut dem Lied „Morgen kommt der Weihnachtsmann“ morgen?",
+      "answers": [
+        "Der Weihnachtsmann",
+        "Der Osterhase",
+        "Der Paketbote mit Mathearbeit",
+        "Der Sommer"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_40",
+      "type": "question",
+      "question": "Was ist „Jingle Bells“ auf Deutsch?",
+      "answers": [
+        "Klingelnde Glöckchen",
+        "Leise Schneeflocken",
+        "Rote Kerzen",
+        "Süße Plätzchen"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_41",
+      "type": "question",
+      "question": "In welchem Jahrzehnt erschien „Last Christmas“ von Wham!?",
+      "answers": [
+        "In den 1980er-Jahren",
+        "In den 1960er-Jahren",
+        "In den 2000er-Jahren",
+        "In den 2020er-Jahren"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_42",
+      "type": "question",
+      "question": "Wer wird im Lied „Lasst uns froh und munter sein“ besonders gefeiert?",
+      "answers": [
+        "Der Nikolaus",
+        "Der Osterhase",
+        "Der Valentinstag",
+        "Der Geburtstag des Schneemanns"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_43",
+      "type": "question",
+      "question": "Was ist im Lied „Es ist ein Ros entsprungen“ entsprungen?",
+      "answers": [
+        "Eine Rose",
+        "Ein Rentier",
+        "Ein Schneemann",
+        "Ein Lebkuchen"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_44",
+      "type": "question",
+      "question": "Was sollte man bei „In der Weihnachtsbäckerei“ vermutlich dabeihaben?",
+      "answers": [
+        "Mehl und Plätzchenteig",
+        "Einen Fußball",
+        "Sonnencreme",
+        "Ein Surfbrett"
       ],
       "correct": 0
     }
-  ],
-  "id": "all_",
-  "subject": "Allgemein",
-  "grade": "Alle"
+  ]
 }
