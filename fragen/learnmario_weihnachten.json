@@ -1,6 +1,6 @@
 {
-  "title": "Weihnachten – Mario auf Geschenkmission",
-  "description": "20 lustige und leichte Weihnachtsfragen für LearnMario.",
+  "title": "🎄 Christmas",
+  "description": "24 lustige und leichte Weihnachtsfragen – inklusive Weihnachts-Popmusik.",
   "questions": [
     {
       "id": "xmas_01",
@@ -221,6 +221,53 @@
         "Gute Besserung zum Geburtstag!"
       ],
       "correct": 0
+    },
+    {
+      "id": "xmas_21",
+      "question": "Wer singt den Weihnachts-Pophit „Last Christmas“?",
+      "options": [
+        "Wham!",
+        "ABBA",
+        "Queen",
+        "The Beatles"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_22",
+      "question": "Wer singt „Driving Home for Christmas“? Der Hinweis lautet: „I'm driving home for ...“",
+      "options": [
+        "Chris Rea",
+        "George Michael",
+        "Elton John",
+        "Ed Sheeran"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_23",
+      "question": "Wie nennt man die Tiere, die in vielen Weihnachtsgeschichten den Schlitten des Weihnachtsmanns ziehen?",
+      "options": [
+        "Rentiere",
+        "Elche",
+        "Alpakas",
+        "Polarfüchse"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_24",
+      "question": "Wie heißt der Sänger, der „Last Christmas“ mit Wham! gesungen hat?",
+      "options": [
+        "George Michael",
+        "Chris Rea",
+        "Freddie Mercury",
+        "Mick Jagger"
+      ],
+      "correct": 0
     }
-  ]
+  ],
+  "id": "all_",
+  "subject": "Allgemein",
+  "grade": "Alle"
 }
