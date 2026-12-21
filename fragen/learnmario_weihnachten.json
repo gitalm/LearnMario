@@ -1,19 +1,19 @@
 {
   "id": "all_",
-  "title": "🎄 Weihnachten – Musik, Quatsch & Weihnachtswissen",
+  "title": "🎄 Weihnachten – Musik, Traditionen & Wissen",
   "subject": "Allgemein",
   "grade": "Alle",
-  "description": "44 leichte und unterhaltsame Weihnachtsfragen: Klassiker, deutsche Weihnachtslieder, Popmusik und ein bisschen Weihnachtsquatsch.",
+  "description": "48 unterhaltsame Weihnachtsfragen zu Liedern, Bräuchen, Natur und Weihnachtswissen – mit einer Prise Humor.",
   "items": [
     {
       "id": "xmas_01",
-      "question": "Was macht der Weihnachtsmann, wenn sein Schlitten einen Platten hat?",
-      "correct": 1,
+      "question": "Was sorgt bei einem Schlitten dafür, dass er gut über Schnee gleitet?",
+      "correct": 0,
       "answers": [
-        "Er nimmt den Bus",
-        "Er ruft den Rentier-Pannendienst",
-        "Er fährt rückwärts",
-        "Er baut Räder aus Lebkuchen"
+        "Kufen",
+        "Räder",
+        "Segel",
+        "Flügel"
       ]
     },
     {
@@ -40,13 +40,13 @@
     },
     {
       "id": "xmas_04",
-      "question": "Was sagt ein Schneemann, wenn er eine Karotte sieht?",
+      "question": "Welche Nase bekommt ein Schneemann traditionell?",
       "correct": 0,
       "answers": [
-        "Endlich ein Snack!",
-        "Ist das ein Bleistift?",
-        "Bitte nicht schon wieder Mathe!",
-        "Ich bin im Urlaub."
+        "Eine Karotte",
+        "Eine Kartoffel",
+        "Eine Kastanie",
+        "Eine Tannenzapfen"
       ]
     },
     {
@@ -62,13 +62,13 @@
     },
     {
       "id": "xmas_06",
-      "question": "Was passiert der Legende nach, wenn man an Heiligabend besonders laut singt?",
-      "correct": 2,
+      "question": "Warum werden Weihnachtslieder oft gemeinsam gesungen?",
+      "correct": 0,
       "answers": [
-        "Der Baum wächst",
-        "Die Rentiere tanzen Polka",
-        "Die Nachbarn singen mit – vielleicht",
-        "Der Schnee wird lila"
+        "Sie gehören für viele Menschen zur festlichen Tradition",
+        "Damit der Weihnachtsbaum länger hält",
+        "Damit es draußen schneit",
+        "Damit Geschenke schneller fertig werden"
       ]
     },
     {
@@ -84,13 +84,13 @@
     },
     {
       "id": "xmas_08",
-      "question": "Was sollte man mit einem Geschenk machen, bevor man es auspackt?",
+      "question": "Wie viele Türchen hat ein klassischer Adventskalender?",
       "correct": 0,
       "answers": [
-        "Es schütteln und raten",
-        "Es in den Kühlschrank legen",
-        "Es zum Nachbarn werfen",
-        "Es erst einmal verstecken"
+        "24",
+        "12",
+        "20",
+        "31"
       ]
     },
     {
@@ -106,13 +106,13 @@
     },
     {
       "id": "xmas_10",
-      "question": "Warum haben Rentiere im Winter warme Hufe?",
-      "correct": 1,
+      "question": "Welche Besonderheit haben die Hufe von Rentieren im Winter?",
+      "correct": 0,
       "answers": [
-        "Damit sie Schlittschuh laufen können",
-        "Damit sie auf Schnee gut zurechtkommen",
-        "Damit sie Kakao umrühren",
-        "Damit sie Glöckchen tragen können"
+        "Die Hufsohlen werden härter und geben auf Schnee und Eis besseren Halt",
+        "Sie leuchten im Dunkeln",
+        "Sie werden besonders weich und klebrig",
+        "Sie wachsen über Nacht"
       ]
     },
     {
@@ -139,13 +139,13 @@
     },
     {
       "id": "xmas_13",
-      "question": "Was könnte ein Elf in der Spielzeugwerkstatt am ehesten sagen?",
+      "question": "Welche Aufgabe haben die Wichtel in vielen Geschichten über den Weihnachtsmann?",
       "correct": 0,
       "answers": [
-        "Wo ist der Schraubenzieher?",
-        "Der Schlitten braucht WLAN!",
-        "Ich habe den Nordpol verlegt!",
-        "Alle Geschenke sind aus Käse!"
+        "Sie helfen bei der Vorbereitung der Geschenke",
+        "Sie ziehen den Schlitten",
+        "Sie verteilen die Geschenke am Nikolaustag",
+        "Sie schmücken ausschließlich die Tannenwälder"
       ]
     },
     {
@@ -166,19 +166,19 @@
       "answers": [
         "Heiligabend",
         "Ostermontag",
-        "Sommeranfang",
-        " den Tag des Regenschirms"
+        "Erntedank",
+        "Silvester"
       ]
     },
     {
       "id": "xmas_16",
-      "question": "Was sollte man tun, wenn der Lebkuchenmann wegläuft?",
-      "correct": 3,
+      "question": "Was ist Lebkuchen typischerweise?",
+      "correct": 0,
       "answers": [
-        "Ihm freundlich hinterherwinken",
-        "Ihn zum Wettrennen herausfordern",
-        "Ihn nach Hause begleiten",
-        "Ihn zum Tee einladen"
+        "Ein würziges Weihnachtsgebäck",
+        "Ein Getränk aus Äpfeln",
+        "Eine herzhafte Suppe",
+        "Eine Obstsorte"
       ]
     },
     {
@@ -194,13 +194,13 @@
     },
     {
       "id": "xmas_18",
-      "question": "Was ist beim Schneeflocken-Zählen besonders schwierig?",
-      "correct": 1,
+      "question": "Warum sind Schneeflocken für die Natur wichtig?",
+      "correct": 0,
       "answers": [
-        "Sie sind meistens gleich groß",
-        "Keine Flocke sieht exakt wie die andere aus",
-        "Sie sind nummeriert",
-        "Sie fallen nur zu zweit"
+        "Sie bilden eine schützende Schneedecke für Pflanzen und Boden",
+        "Sie erwärmen Flüsse",
+        "Sie verhindern jeden Frost",
+        "Sie erzeugen selbst Licht"
       ]
     },
     {
@@ -440,12 +440,12 @@
     {
       "id": "xmas_39",
       "type": "question",
-      "question": "Was kommt laut dem Lied „Morgen kommt der Weihnachtsmann“ morgen?",
+      "question": "Was wird im Lied „Morgen kommt der Weihnachtsmann“ angekündigt?",
       "answers": [
-        "Der Weihnachtsmann",
-        "Der Osterhase",
-        "Der Paketbote mit Mathearbeit",
-        "Der Sommer"
+        "Der Besuch des Weihnachtsmanns",
+        "Der Beginn des Frühlings",
+        "Der Nikolaustag",
+        "Der erste Schultag"
       ],
       "correct": 0
     },
@@ -500,12 +500,60 @@
     {
       "id": "xmas_44",
       "type": "question",
-      "question": "Was sollte man bei „In der Weihnachtsbäckerei“ vermutlich dabeihaben?",
+      "question": "Welche Zutaten verwendet man typischerweise für Plätzchenteig?",
       "answers": [
-        "Mehl und Plätzchenteig",
-        "Einen Fußball",
-        "Sonnencreme",
-        "Ein Surfbrett"
+        "Mehl, Butter und Zucker",
+        "Reis, Essig und Sojasauce",
+        "Kartoffeln, Käse und Pfeffer",
+        "Tomaten, Nudeln und Salz"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_45",
+      "type": "question",
+      "question": "An welchem Tag wird in Deutschland traditionell Nikolaus gefeiert?",
+      "answers": [
+        "Am 6. Dezember",
+        "Am 24. Dezember",
+        "Am 1. Januar",
+        "Am 2. Februar"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_46",
+      "type": "question",
+      "question": "Welche Gewürze sind typisch für Lebkuchen?",
+      "answers": [
+        "Zimt und Nelken",
+        "Basilikum und Oregano",
+        "Pfeffer und Curry",
+        "Dill und Kümmel"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_47",
+      "type": "question",
+      "question": "Was ist ein Räuchermännchen?",
+      "answers": [
+        "Eine traditionelle Holzfigur, aus der Räucherduft aufsteigt",
+        "Eine besondere Weihnachtskerze",
+        "Ein Gebäck aus dem Erzgebirge",
+        "Ein Instrument zum Spielen von Weihnachtsliedern"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_48",
+      "type": "question",
+      "question": "Welches dieser Tiere hält tatsächlich Winterschlaf?",
+      "answers": [
+        "Der Igel",
+        "Das Rentier",
+        "Der Fuchs",
+        "Der Hase"
       ],
       "correct": 0
     }
