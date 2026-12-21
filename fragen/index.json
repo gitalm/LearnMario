@@ -2,11 +2,11 @@
   "sets": [
     {
       "id": "all_",
-      "title": "🎄 Weihnachten – Musik, Quatsch & Weihnachtswissen",
+      "title": "🎄 Weihnachten – Musik, Traditionen & Wissen",
       "subject": "Allgemein",
       "grade": "Alle",
       "file": "learnmario_weihnachten.json",
-      "questionCount": 44
+      "questionCount": 48
     },
     {
       "id": "mathe-ableitungen-lineare-funktionen",
