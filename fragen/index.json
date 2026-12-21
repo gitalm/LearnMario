@@ -39,6 +39,14 @@
       "grade": "7",
       "file": "nt7-dichte-magnetismus.json",
       "questionCount": 48
+    },
+    {
+      "id": "allg_",
+      "title": "🎄 Christmas",
+      "subject": "Allgemein",
+      "grade": "Alle",
+      "file": "learnmario_weihnachten.json",
+      "questionCount": 20
     }
   ]
 }
