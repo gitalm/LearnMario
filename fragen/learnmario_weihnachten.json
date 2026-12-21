@@ -1,0 +1,226 @@
+{
+  "title": "Weihnachten – Mario auf Geschenkmission",
+  "description": "20 lustige und leichte Weihnachtsfragen für LearnMario.",
+  "questions": [
+    {
+      "id": "xmas_01",
+      "question": "Was macht der Weihnachtsmann, wenn sein Schlitten einen Platten hat?",
+      "options": [
+        "Er nimmt den Bus",
+        "Er ruft den Rentier-Pannendienst",
+        "Er fährt rückwärts",
+        "Er baut Räder aus Lebkuchen"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "xmas_02",
+      "question": "Welches Rentier hat in der Weihnachtsgeschichte die berühmte rote Nase?",
+      "options": [
+        "Rudolf",
+        "Horst",
+        "Dieter",
+        "Schneeflocke"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_03",
+      "question": "Was hängt man klassischerweise an den Weihnachtsbaum?",
+      "options": [
+        "Socken vom Sport",
+        "Christbaumkugeln",
+        "Fahrradhelme",
+        "Suppenkellen"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "xmas_04",
+      "question": "Was sagt ein Schneemann, wenn er eine Karotte sieht?",
+      "options": [
+        "Endlich ein Snack!",
+        "Ist das ein Bleistift?",
+        "Bitte nicht schon wieder Mathe!",
+        "Ich bin im Urlaub."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_05",
+      "question": "Welches Gebäck ist zur Weihnachtszeit besonders beliebt?",
+      "options": [
+        "Vanillekipferl",
+        "Salzstangen mit Ketchup",
+        "Gurkenkuchen",
+        "Pizzabrötchen"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_06",
+      "question": "Was passiert der Legende nach, wenn man an Heiligabend besonders laut singt?",
+      "options": [
+        "Der Baum wächst",
+        "Die Rentiere tanzen Polka",
+        "Die Nachbarn singen mit – vielleicht",
+        "Der Schnee wird lila"
+      ],
+      "correct": 2
+    },
+    {
+      "id": "xmas_07",
+      "question": "Wie viele Türchen hat ein klassischer Adventskalender?",
+      "options": [
+        "12",
+        "20",
+        "24",
+        "31"
+      ],
+      "correct": 2
+    },
+    {
+      "id": "xmas_08",
+      "question": "Was sollte man mit einem Geschenk machen, bevor man es auspackt?",
+      "options": [
+        "Es schütteln und raten",
+        "Es in den Kühlschrank legen",
+        "Es zum Nachbarn werfen",
+        "Es erst einmal verstecken"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_09",
+      "question": "Was ist ein typisches Getränk auf dem Weihnachtsmarkt – in einer alkoholfreien Variante?",
+      "options": [
+        "Kinderpunsch",
+        "Gurkenlimonade",
+        "Zwiebeltee",
+        "Senfwasser"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_10",
+      "question": "Warum haben Rentiere im Winter warme Hufe?",
+      "options": [
+        "Damit sie Schlittschuh laufen können",
+        "Damit sie auf Schnee gut zurechtkommen",
+        "Damit sie Kakao umrühren",
+        "Damit sie Glöckchen tragen können"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "xmas_11",
+      "question": "Welcher Baum wird besonders häufig als Weihnachtsbaum verwendet?",
+      "options": [
+        "Tanne oder Fichte",
+        "Apfelbaum",
+        "Kaktus",
+        "Palme"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_12",
+      "question": "Was ist Lametta?",
+      "options": [
+        "Glitzernder Baumschmuck",
+        "Eine italienische Nudelsorte",
+        "Ein Rentiername",
+        "Ein Weihnachtskeks"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_13",
+      "question": "Was könnte ein Elf in der Spielzeugwerkstatt am ehesten sagen?",
+      "options": [
+        "Wo ist der Schraubenzieher?",
+        "Der Schlitten braucht WLAN!",
+        "Ich habe den Nordpol verlegt!",
+        "Alle Geschenke sind aus Käse!"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_14",
+      "question": "Welche Farbe hat die klassische Weihnachtsmann-Mütze?",
+      "options": [
+        "Rot",
+        "Türkis",
+        "Lila",
+        "Neongrün"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_15",
+      "question": "Was feiern viele Menschen am 24. Dezember?",
+      "options": [
+        "Heiligabend",
+        "Ostermontag",
+        "Sommeranfang",
+        " den Tag des Regenschirms"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_16",
+      "question": "Was sollte man tun, wenn der Lebkuchenmann wegläuft?",
+      "options": [
+        "Ihm freundlich hinterherwinken",
+        "Ihn zum Wettrennen herausfordern",
+        "Ihn nach Hause begleiten",
+        "Ihn zum Tee einladen"
+      ],
+      "correct": 3
+    },
+    {
+      "id": "xmas_17",
+      "question": "Welches Tier zieht in vielen Weihnachtsgeschichten den Schlitten?",
+      "options": [
+        "Rentiere",
+        "Delfine",
+        "Kängurus",
+        "Pinguine"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_18",
+      "question": "Was ist beim Schneeflocken-Zählen besonders schwierig?",
+      "options": [
+        "Sie sind meistens gleich groß",
+        "Keine Flocke sieht exakt wie die andere aus",
+        "Sie sind nummeriert",
+        "Sie fallen nur zu zweit"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "xmas_19",
+      "question": "Was gehört für viele Menschen zu einem gemütlichen Weihnachtsabend?",
+      "options": [
+        "Lichter, Musik und gemeinsames Essen",
+        "Ein Mathetest um Mitternacht",
+        "Laub harken im Garten",
+        "Ein Weitsprung-Wettbewerb"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "xmas_20",
+      "question": "Was wünscht man sich häufig zu Weihnachten?",
+      "options": [
+        "Frohe Weihnachten!",
+        "Guten Rutsch ins Freibad!",
+        "Schönen Weltuntergang!",
+        "Gute Besserung zum Geburtstag!"
+      ],
+      "correct": 0
+    }
+  ]
+}
