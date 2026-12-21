@@ -1,28 +1,20 @@
 {
   "sets": [
     {
+      "id": "all_",
+      "title": "🎄 Weihnachten – Musik, Quatsch & Weihnachtswissen",
+      "subject": "Allgemein",
+      "grade": "Alle",
+      "file": "learnmario_weihnachten.json",
+      "questionCount": 44
+    },
+    {
       "id": "mathe-ableitungen-lineare-funktionen",
       "title": "Mathematik – Funktionen, Rationalfunktionen & Ableitungen",
       "subject": "Mathematik",
       "grade": "Sekundarstufe II / Einstieg",
       "file": "mathe-ableitungen-lineare-funktionen.json",
-      "questionCount": 40
-    },
-    {
-      "id": "mathe-funktionen-graphen",
-      "title": "Mathematik – Funktionen und Graphen",
-      "subject": "Mathematik",
-      "grade": "Sekundarstufe I / II",
-      "file": "mathe-funktionen-graphen.json",
-      "questionCount": 20
-    },
-    {
-      "id": "mathe-graphen",
-      "title": "Mathe-Abenteuer – Funktionen & Graphen",
-      "subject": "Mathematik",
-      "grade": "7–11",
-      "file": "mathe-graphen.json",
-      "questionCount": 14
+      "questionCount": 58
     },
     {
       "id": "mathe-lineare-funktionen",
@@ -33,20 +25,28 @@
       "questionCount": 61
     },
     {
+      "id": "mathe5-rechnen-zahlenmengen",
+      "title": "Mathematik 5 – Rechnen und Zahlenmengen",
+      "subject": "Mathematik",
+      "grade": "5",
+      "file": "mathe5-rechnen-zahlenmengen.json",
+      "questionCount": 33
+    },
+    {
+      "id": "mathe6-grundwissen-ganze-zahlen-brueche",
+      "title": "Mathematik 6 – Grundwissen, ganze Zahlen & Brüche",
+      "subject": "Mathematik",
+      "grade": "6",
+      "file": "mathe6-grundwissen-ganze-zahlen-brueche.json",
+      "questionCount": 41
+    },
+    {
       "id": "nt7-dichte-magnetismus",
       "title": "Natur und Technik 7 – Dichte & Magnetismus",
       "subject": "Natur und Technik",
       "grade": "7",
       "file": "nt7-dichte-magnetismus.json",
       "questionCount": 48
-    },
-    {
-      "id": "allg_",
-      "title": "🎄 Christmas",
-      "subject": "Allgemein",
-      "grade": "Alle",
-      "file": "learnmario_weihnachten.json",
-      "questionCount": 24
     }
   ]
 }
